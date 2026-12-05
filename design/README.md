@@ -1,6 +1,6 @@
 # Charte graphique — « Entre deux rives »
 
-> Version 1.0.2 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
+> Version 1.0.3 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
 
 Charte de **christophecraig.com**, direction « Entre deux rives ». Un développeur rigoureux qui relie deux mondes : la Loire et le Pacifique, Tours et Aotearoa. L'eau sert de fil conducteur. Le site est **précis, calme et fiable**, et l'histoire personnelle passe par les détails : le monogramme, le fond tuffeau, la signature du Footer.
 
@@ -65,7 +65,7 @@ Contrastes vérifiés (WCAG 2) : `ink` 12:1 à 14,6:1, `ink-muted` 6,2:1 minimum
 - **Instrument Sans** (Google Fonts, graisses 400, 500 et 600) pour tout le texte. C'est une grotesque de tradition suisse, nette et un peu plus singulière qu'Inter.
 - **JetBrains Mono** 400 pour le code uniquement.
 - Échelle : `display` 64px (Hero), `h1` 44px, `h2` 30px, `h3` 21px, `lead` 20px, `body` 17px, `small` 14px, `label` 12px en CAPITALES, `button` 15px, `code` 15px. Les détails sont dans `tokens.json` → `type`.
-- Les titres sont en 600 avec un interlettrage négatif (de -0,01em à -0,03em). Le texte courant est en 400, l'emphase en `body-strong` (600), jamais en italique.
+- Les titres sont en 600 avec un interlettrage négatif (de -0,01em à -0,03em). Le texte courant est en 400, l'emphase en `body-strong` (600). **Pas d'italique** : seules les versions droites d'Instrument Sans sont chargées, et le navigateur fabriquerait un faux italique penché, moins net et moins lisible. Pour distinguer une information secondaire (dates, métadonnées, légendes), utiliser `ink-muted` en caractères droits.
 - Longueur de ligne maximale : `measure` (68ch).
 - Sous 640px : `display` passe à 44px/48px et `h1` à 32px/36px.
 
