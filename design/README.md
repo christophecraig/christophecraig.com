@@ -1,6 +1,6 @@
 # Charte graphique — « Entre deux rives »
 
-> Version 1.0.1 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
+> Version 1.0.2 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
 
 Charte de **christophecraig.com**, direction « Entre deux rives ». Un développeur rigoureux qui relie deux mondes : la Loire et le Pacifique, Tours et Aotearoa. L'eau sert de fil conducteur. Le site est **précis, calme et fiable**, et l'histoire personnelle passe par les détails : le monogramme, le fond tuffeau, la signature du Footer.
 
@@ -37,7 +37,7 @@ Le monogramme **CC** est symbolique : deux C qui évoquent l'eau et les deux riv
 - Le nom « Christophe Craig » se compose en `font-sans` 600 à côté du monogramme, jamais à l'intérieur.
 
 ### Signature
-Le Footer porte la mention « Tours ⇄ Aotearoa », identique en FR et en EN. C'est le seul endroit où le concept est dit en toutes lettres. Ne pas le répéter ailleurs dans l'interface.
+Le Footer porte la mention « Tours ⇄ Aotearoa », identique en FR et en EN. C'est le seul endroit où le concept est dit en toutes lettres. Ne pas le répéter ailleurs dans l'interface : Christophe est basé à Tours, et la Nouvelle-Zélande reste un détail d'identité (pas d'accroche, de titre ni de chapô qui la mentionne).
 
 ## Fondations visuelles
 
@@ -103,7 +103,7 @@ Des micro-interactions, rien qui bouge seul :
 - Des phrases courtes et factuelles, sans superlatifs (« passionné », « expert ») ni jargon marketing.
 - La casse de phrase partout : « Projets à la une », pas « Projets À La Une ». Les CAPITALES viennent seulement du CSS (`label`).
 - Dates en toutes lettres selon la langue : « 12 mars 2026 », « 12 March 2026 ».
-- Exemples de ton : « Développeur web full stack. Je conçois des applications fiables, entre Tours et la Nouvelle-Zélande. » · « Toutes les réalisations → » · « 4 min de lecture ».
+- Exemples de ton : « Développeur web full stack basé à Tours. Je conçois des applications fiables. » · « Toutes les réalisations → » · « 4 min de lecture ».
 
 ## Composants
 Les composants de référence sont en HTML et CSS pur, avec le préfixe de classe `cc-` (à porter en composants Astro dans `src/components/`) :
