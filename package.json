@@ -10,11 +10,12 @@
     "design:build": "node design/scripts/build.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.15",
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/tailwind": "^6.0.2",
-    "astro": "^5.17.2",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^6.4.8",
+    "autoprefixer": "^10.4.24",
     "fuse.js": "^7.1.0",
+    "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19"
   }
 }
