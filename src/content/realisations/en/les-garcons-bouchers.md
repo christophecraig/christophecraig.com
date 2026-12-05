@@ -3,7 +3,7 @@ title: "Les Garçons Bouchers"
 description: "E-commerce website for a butcher shop in Cavalaire-sur-Mer, France."
 date: 2026-01-30
 tags: ["astro", "tailwind", "react", "stripe", "turso"]
-image: ""
+image: "/images/realisations/les-garcons-bouchers.png"
 url: "https://les-garcons-bouchers.pages.dev"
 repo: "https://github.com/christophecraig/les-garcons-bouchers"
 lang: en
