@@ -1,8 +1,6 @@
 ---
 ---
 
-# Christophe Craig
-
 **Web Developer**
 
 ---

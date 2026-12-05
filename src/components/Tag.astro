@@ -1,0 +1,22 @@
+---
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+
+interface Props {
+  tags: string[];
+  /** Rend chaque tag en lien vers /<lang>/tags/<tag>/ (seulement si la page de tag existe). */
+  linked?: boolean;
+}
+
+const { tags, linked = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+---
+
+<ul class="cc-tags">
+  {tags.map((tag) => (
+    <li>
+      {linked
+        ? <a class="cc-tag" href={getLocalizedPath(`/tags/${tag}/`, lang)}>{tag}</a>
+        : <span class="cc-tag">{tag}</span>}
+    </li>
+  ))}
+</ul>

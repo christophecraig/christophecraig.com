@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+  action?: { href: string; label: string };
+  id?: string;
+}
+
+const { title, eyebrow, action, id } = Astro.props;
+---
+
+<div class="cc-section-heading">
+  <div>
+    {eyebrow && <span class="cc-section-heading__eyebrow">{eyebrow}</span>}
+    <h2 class="cc-section-heading__title" id={id}>{title}</h2>
+  </div>
+  {action && (
+    <a class="cc-btn cc-btn--ghost" href={action.href}>{action.label} <span class="cc-btn__arrow" aria-hidden="true">→</span></a>
+  )}
+</div>

@@ -1,17 +1,24 @@
 ---
-import { getLangFromUrl, getAlternateLang } from '../i18n/utils';
-import { languages } from '../i18n/ui';
+import { getLangFromUrl, getAlternatePath } from '../i18n/utils';
+import { languages, type Lang } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
-const altLang = getAlternateLang(lang);
-const currentPath = Astro.url.pathname;
-const altPath = currentPath.replace(`/${lang}`, `/${altLang}`);
+const order: Lang[] = ['fr', 'en'];
+const links = order.map((code) => ({
+  code,
+  href: code === lang ? Astro.url.pathname : getAlternatePath(Astro.url.pathname, lang, code),
+  current: code === lang,
+}));
 ---
 
-<a
-  href={altPath}
-  class="font-sans text-sm px-2 py-1 rounded border border-text-light/20 dark:border-text-dark/20 hover:bg-accent-green/10 transition-colors"
-  aria-label={`Switch to ${altLang === 'fr' ? 'Français' : 'English'}`}
->
-  {altLang.toUpperCase()}
-</a>
+<span class="cc-lang">
+  {links.map(({ code, href, current }) => (
+    <a
+      href={href}
+      lang={code}
+      hreflang={code}
+      aria-label={languages[code]}
+      aria-current={current ? 'true' : undefined}
+    >{code.toUpperCase()}</a>
+  ))}
+</span>

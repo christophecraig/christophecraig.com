@@ -12,18 +12,20 @@ const projects = (await getCollection('realisations', ({ data }) => data.lang ==
 ---
 
 <BaseLayout title={`${t('projects.title')} — Christophe Craig`} description={t('projects.description')}>
-  <h1 class="text-3xl font-bold mb-2 scroll-reveal">{t('projects.title')}</h1>
-  <p class="font-sans text-text-light/70 dark:text-text-dark/70 mb-8 scroll-reveal">{t('projects.description')}</p>
-  <div class="grid md:grid-cols-2 gap-6">
+  <header class="page-header">
+    <h1 class="h1 page-title">{t('projects.title')}</h1>
+    <p class="lead">{t('projects.description')}</p>
+  </header>
+  <div class="card-grid">
     {projects.map((project) => (
       <ProjectCard
         title={project.data.title}
         description={project.data.description}
         slug={stripLangFromSlug(project.slug)}
+        date={project.data.date}
         tags={project.data.tags}
-        url={project.data.url}
-        repo={project.data.repo}
         image={project.data.image}
+        headingLevel={2}
       />
     ))}
   </div>

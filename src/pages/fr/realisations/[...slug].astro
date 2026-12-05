@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import TagList from '../../../components/TagList.astro';
+import Tag from '../../../components/Tag.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations, stripLangFromSlug } from '../../../i18n/utils';
 
@@ -16,31 +16,26 @@ const lang = 'fr';
 const t = useTranslations(lang);
 const { project } = Astro.props;
 const { Content } = await project.render();
+const { url, repo } = project.data;
 ---
 
 <BaseLayout title={`${project.data.title} — Christophe Craig`} description={project.data.description}>
-  <article class="scroll-reveal">
-    <header class="mb-8">
-      {project.data.image && (
-        <img src={project.data.image} alt={project.data.title} class="w-full rounded-lg mb-6" loading="lazy" />
-      )}
-      <h1 class="text-3xl md:text-4xl font-bold mb-4">{project.data.title}</h1>
-      {project.data.tags.length > 0 && <TagList tags={project.data.tags} />}
-      <div class="flex gap-4 mt-4 font-sans text-sm">
-        {project.data.url && (
-          <a href={project.data.url} target="_blank" rel="noopener" class="text-accent-green hover:text-accent-rose transition-colors">
-            {t('project.visit')} &rarr;
-          </a>
-        )}
-        {project.data.repo && (
-          <a href={project.data.repo} target="_blank" rel="noopener" class="text-accent-green hover:text-accent-rose transition-colors">
-            {t('project.source')} &rarr;
-          </a>
-        )}
+  <header class="page-header">
+    <p class="cc-card__eyebrow">{project.data.date.getFullYear()}</p>
+    <h1 class="h1 page-title mt-2">{project.data.title}</h1>
+    <p class="lead">{project.data.description}</p>
+    {project.data.tags.length > 0 && <div class="mt-6"><Tag tags={project.data.tags} /></div>}
+    {(url || repo) && (
+      <div class="flex flex-wrap gap-3 mt-8">
+        {url && <a class="cc-btn cc-btn--primary" href={url} target="_blank" rel="noopener">{t('project.visit')}</a>}
+        {repo && <a class={`cc-btn ${url ? 'cc-btn--secondary' : 'cc-btn--primary'}`} href={repo} target="_blank" rel="noopener">{t('project.source')}</a>}
       </div>
-    </header>
-    <div class="prose prose-lg dark:prose-invert max-w-none">
-      <Content />
-    </div>
+    )}
+  </header>
+  {project.data.image && (
+    <img src={project.data.image} alt={project.data.title} class="block w-full aspect-video object-cover rounded-sm border border-line bg-surface-tint mb-12" loading="lazy" />
+  )}
+  <article class="cc-prose">
+    <Content />
   </article>
 </BaseLayout>
