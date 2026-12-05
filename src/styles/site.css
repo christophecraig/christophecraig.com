@@ -56,3 +56,6 @@
   .cc-header { border-bottom: 0; }
   .page-header { padding-top: 0; }
 }
+
+/* CV : les dates (lignes en *italique* Markdown) passent en caractères droits, ink-muted — charte, Typographie. */
+.cv em { font-style: normal; color: var(--ink-muted); }
