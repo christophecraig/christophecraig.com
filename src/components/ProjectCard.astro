@@ -1,50 +1,31 @@
 ---
-import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
+import Tag from './Tag.astro';
 
 interface Props {
   title: string;
   description: string;
   slug: string;
+  date: Date;
   tags?: string[];
-  url?: string;
-  repo?: string;
   image?: string;
+  /** Niveau du titre : h3 sous un h2 de section (défaut), h2 directement sous le h1 de page. */
+  headingLevel?: 2 | 3;
 }
 
-const { title, description, slug, tags = [], url, repo, image } = Astro.props;
+const { title, description, slug, date, tags = [], image, headingLevel = 3 } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const Heading = `h${headingLevel}`;
 ---
 
-<article class="card-hover scroll-reveal p-6 rounded-lg border border-text-light/10 dark:border-text-dark/10 bg-white/50 dark:bg-white/5">
-  {image && (
-    <a href={getLocalizedPath(`/realisations/${slug}/`, lang)}>
-      <img src={image} alt={title} class="w-full h-48 object-cover rounded mb-4" loading="lazy" />
-    </a>
+<a class="cc-card" href={getLocalizedPath(`/realisations/${slug}/`, lang)}>
+  <div class="cc-card__media" aria-hidden="true">
+    {image && <img src={image} alt="" loading="lazy" />}
+  </div>
+  <p class="cc-card__eyebrow">{date.getFullYear()}</p>
+  <Heading class="cc-card__title">{title}</Heading>
+  <p class="cc-card__text">{description}</p>
+  {tags.length > 0 && (
+    <div class="cc-card__footer"><Tag tags={tags.slice(0, 5)} /></div>
   )}
-  <div class="flex flex-wrap gap-2 mb-3">
-    {tags.map((tag) => (
-      <span class="font-sans text-xs px-2 py-0.5 rounded-full bg-accent-cyan/30 dark:bg-accent-cyan/20">
-        {tag}
-      </span>
-    ))}
-  </div>
-  <h3 class="text-xl font-bold mb-2">
-    <a href={getLocalizedPath(`/realisations/${slug}/`, lang)} class="link-underline hover:text-accent-green transition-colors">
-      {title}
-    </a>
-  </h3>
-  <p class="font-sans text-sm text-text-light/70 dark:text-text-dark/70 mb-4">{description}</p>
-  <div class="flex gap-3 font-sans text-sm">
-    {url && (
-      <a href={url} target="_blank" rel="noopener" class="text-accent-green hover:text-accent-rose transition-colors">
-        {t('project.visit')} &rarr;
-      </a>
-    )}
-    {repo && (
-      <a href={repo} target="_blank" rel="noopener" class="text-accent-green hover:text-accent-rose transition-colors">
-        {t('project.source')} &rarr;
-      </a>
-    )}
-  </div>
-</article>
+</a>
