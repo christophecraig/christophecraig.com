@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
+## [1.0.3] — 2026-12-06
+
+### Modifié
+- Typographie : la règle « pas d'italique » est désormais justifiée (seules les versions droites d'Instrument Sans sont chargées, donc l'italique serait un faux italique synthétisé) et assortie de l'alternative : `ink-muted` en caractères droits pour les dates et métadonnées.
+
 ## [1.0.2] — 2026-12-06
 
 ### Modifié
