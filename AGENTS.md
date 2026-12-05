@@ -1,6 +1,6 @@
 # Consignes pour les agents (Claude, Codex, Copilot…)
 
-Site personnel bilingue FR/EN de Christophe Craig : Astro 5, Tailwind CSS 3, contenu en Markdown. Gestionnaire de paquets : **pnpm**.
+Site personnel bilingue FR/EN de Christophe Craig : Astro 6, Tailwind CSS 3 (via PostCSS), contenu en Markdown. Gestionnaire de paquets : **pnpm**.
 
 ## Design : lecture obligatoire avant toute modification visuelle
 

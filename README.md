@@ -4,7 +4,7 @@ Site personnel bilingue (FR/EN) construit avec Astro, Tailwind CSS et Markdown.
 
 ## Stack
 
-- **Astro** — Générateur de site statique
+- **Astro 6** — Générateur de site statique (Content Layer API)
 - **Tailwind CSS v3** — Styling utilitaire branché sur les tokens de la charte (`src/styles/tokens.css`)
 - **Markdown** — Contenu (articles, projets, CV)
 - **Fuse.js** — Recherche côté client
@@ -31,8 +31,8 @@ pnpm design:build   # Régénère design/tokens.css et design/gallery.html depui
 
 ```
 src/
-├── content/           # Collections de contenu (articles, réalisations)
-│   ├── config.ts      # Schémas Zod
+├── content.config.ts  # Collections (loaders glob + schémas Zod)
+├── content/           # Contenu Markdown (articles, réalisations)
 │   ├── articles/      # Articles FR et EN
 │   └── realisations/  # Projets FR et EN
 ├── data/              # CV en Markdown (cv-fr.md, cv-en.md)
