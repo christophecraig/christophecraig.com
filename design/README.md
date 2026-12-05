@@ -1,6 +1,6 @@
 # Charte graphique — « Entre deux rives »
 
-> Version 1.0.0 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
+> Version 1.0.1 · Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Référence publiée : [design system sur Claude](https://claude.ai/artifact/F8yZhowZNnZ6EsPKQVa7XU).
 
 Charte de **christophecraig.com**, direction « Entre deux rives ». Un développeur rigoureux qui relie deux mondes : la Loire et le Pacifique, Tours et Aotearoa. L'eau sert de fil conducteur. Le site est **précis, calme et fiable**, et l'histoire personnelle passe par les détails : le monogramme, le fond tuffeau, la signature du Footer.
 
@@ -30,7 +30,7 @@ Charte de **christophecraig.com**, direction « Entre deux rives ». Un dévelop
 ## Identité
 
 ### Monogramme
-Le monogramme **CC** est symbolique : deux C qui évoquent l'eau et les deux rives. Trois pistes sont dans `design/assets/monogramme/`. La piste retenue par défaut est **Ondes** (`cc-ondes.svg`) : deux C concentriques, comme des ronds dans l'eau. Elle est lisible dès 16px.
+Le monogramme **CC** est symbolique : deux C qui évoquent l'eau et les deux rives. Trois pistes sont dans `design/assets/monogramme/`. La piste **validée** est **Ondes** (`cc-ondes.svg`), seule utilisée dans le site. Les deux autres sont archivées : deux C concentriques, comme des ronds dans l'eau. Elle est lisible dès 16px.
 - Encre unique : `ink` (#0F2A44), déjà intégrée au SVG. Ne pas le recolorer, ne pas l'inverser sur un fond clair, ne pas ajouter de contour ou d'ombre.
 - Tailles : 16px (favicon), 32px (Header), 56px (Hero), 96px et plus (CV imprimé, cartes de visite).
 - Zone de protection : la moitié de la largeur du monogramme, sur tous les côtés.
