@@ -3,7 +3,8 @@
 Ouverture de la page d'accueil : monogramme, nom en `display`, chapô `lead` et deux boutons.
 
 ## Ce que le consommateur fournit
-- Le nom (« Christophe Craig »), une accroche d'une ou deux phrases et deux actions (`primary` + `secondary`).
+- Le nom (« Christophe Craig »), une accroche d'une ou deux phrases (métier et ville : Tours) et deux actions (`primary` + `secondary`).
+- L'accroche ne mentionne pas la Nouvelle-Zélande : c'est une part de l'identité, portée par la signature du Footer, pas un argument de présentation.
 
 ## Règles
 - Uniquement sur la page d'accueil, une seule fois.
