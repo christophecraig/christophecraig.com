@@ -5,7 +5,7 @@ Site personnel bilingue (FR/EN) construit avec Astro, Tailwind CSS et Markdown.
 ## Stack
 
 - **Astro** — Générateur de site statique
-- **Tailwind CSS v3** — Styling utilitaire avec `@tailwindcss/typography`
+- **Tailwind CSS v3** — Styling utilitaire branché sur les tokens de la charte (`src/styles/tokens.css`)
 - **Markdown** — Contenu (articles, projets, CV)
 - **Fuse.js** — Recherche côté client
 - **GitHub Actions** — Déploiement automatique sur VPS
@@ -100,13 +100,11 @@ Voir `nginx.conf.example` pour un exemple de configuration Nginx.
 
 ## Fonctionnalités
 
-- Bilingue FR/EN avec switcher de langue
-- Dark mode avec persistance localStorage
+- Bilingue FR/EN avec sélecteur de langue
+- Charte « Entre deux rives » (thème clair uniquement, Instrument Sans, monogramme Ondes)
 - Recherche côté client (Fuse.js)
-- Scroll infini sur la liste d'articles
 - Flux RSS (`/rss.xml`)
 - Sitemap automatique
-- CV avec bouton téléchargement PDF
-- Animations au scroll et hover
+- CV avec bouton téléchargement PDF (impression)
+- Apparition discrète des sections au scroll (`cc-reveal`, désactivée avec `prefers-reduced-motion`)
 - Design responsive
-- Typographie machine à écrire (Courier Prime)
