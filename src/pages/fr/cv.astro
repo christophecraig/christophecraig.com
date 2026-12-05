@@ -10,18 +10,11 @@ const Content = cvContent.default;
 ---
 
 <BaseLayout title={`${t('cv.title')} — Christophe Craig`}>
-  <div class="scroll-reveal">
-    <div class="flex justify-between items-center mb-8">
-      <h1 class="text-3xl font-bold">{t('cv.title')}</h1>
-      <button
-        onclick="window.print()"
-        class="no-print inline-block font-sans px-4 py-2 bg-accent-green text-white rounded-lg hover:bg-accent-green/90 transition-colors text-sm cursor-pointer"
-      >
-        {t('cv.download')}
-      </button>
-    </div>
-    <div class="prose prose-lg dark:prose-invert max-w-none">
-      <Content />
-    </div>
-  </div>
+  <header class="page-header flex flex-wrap items-center justify-between gap-6">
+    <h1 class="h1 page-title">{t('cv.title')}</h1>
+    <button type="button" class="cc-btn cc-btn--secondary no-print" onclick="window.print()">{t('cv.download')}</button>
+  </header>
+  <article class="cc-prose">
+    <Content />
+  </article>
 </BaseLayout>
