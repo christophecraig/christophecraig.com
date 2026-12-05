@@ -1,0 +1,73 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<div id="search-container" data-type-article={t('search.typeArticle')} data-type-project={t('search.typeProject')}>
+  <label class="cc-field"><span class="cc-field__label">{t('search.label')}</span>
+    <span class="cc-search"><svg class="cc-search__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M13 13l4.25 4.25"/></svg><input class="cc-input" type="search" id="search-input" placeholder={t('search.placeholder')} autocomplete="off"></span></label>
+  <div id="search-results" class="mt-8" hidden></div>
+  <p id="search-no-results" class="small text-ink-muted mt-8" aria-live="polite" hidden>{t('search.noResults')}</p>
+</div>
+
+<script>
+  import Fuse from 'fuse.js';
+
+  type SearchItem = { title: string; description: string; tags: string[]; url: string; lang: string; type: 'article' | 'project' };
+
+  const lang = document.documentElement.lang || 'fr';
+  const container = document.getElementById('search-container')!;
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const resultsEl = document.getElementById('search-results')!;
+  const noResultsEl = document.getElementById('search-no-results')!;
+  const typeLabels = {
+    article: container.dataset.typeArticle ?? '',
+    project: container.dataset.typeProject ?? '',
+  };
+
+  let fuse: Fuse<SearchItem> | null = null;
+  let loading: Promise<void> | null = null;
+
+  function escapeHtml(value: string): string {
+    return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  }
+
+  function initSearch(): Promise<void> {
+    loading ??= fetch('/search-index.json')
+      .then((res) => res.json())
+      .then((data: SearchItem[]) => {
+        fuse = new Fuse(data.filter((item) => item.lang === lang), {
+          keys: ['title', 'description', 'tags'],
+          threshold: 0.3,
+        });
+      });
+    return loading;
+  }
+
+  function render() {
+    const query = input.value.trim();
+    if (!query || !fuse) {
+      resultsEl.hidden = true;
+      noResultsEl.hidden = true;
+      return;
+    }
+
+    const results = fuse.search(query, { limit: 10 });
+    if (results.length === 0) {
+      resultsEl.hidden = true;
+      noResultsEl.hidden = false;
+      return;
+    }
+
+    noResultsEl.hidden = true;
+    resultsEl.hidden = false;
+    resultsEl.innerHTML = results
+      .map(({ item }) => `<a class="cc-card cc-card--article" href="${escapeHtml(item.url)}"><p class="cc-card__meta">${escapeHtml(typeLabels[item.type])}</p><h2 class="cc-card__title">${escapeHtml(item.title)}</h2><p class="cc-card__text">${escapeHtml(item.description)}</p></a>`)
+      .join('');
+  }
+
+  input?.addEventListener('focus', () => { initSearch(); });
+  input?.addEventListener('input', () => { initSearch().then(render); });
+</script>
