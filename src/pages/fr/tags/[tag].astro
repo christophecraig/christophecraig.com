@@ -29,7 +29,7 @@ const sorted = articles.sort((a: any, b: any) => b.data.date.valueOf() - a.data.
         title={article.data.title}
         description={article.data.description}
         date={article.data.date}
-        slug={stripLangFromSlug(article.slug)}
+        slug={stripLangFromSlug(article.id)}
         minutes={readingTime(article.body)}
         headingLevel={2}
       />
