@@ -23,7 +23,7 @@ const featuredProjects = (await getCollection('realisations', ({ data }) => data
     name="Christophe Craig"
     lead={t('hero.lead')}
     primary={{ href: getLocalizedPath('/cv/', lang), label: t('home.viewCV') }}
-    secondary={{ href: 'mailto:contact@christophecraig.com', label: t('home.contact') }}
+    secondary={{ href: 'https://www.linkedin.com/in/christophecraig', label: t('home.contact'), external: true }}
   />
 
   {featuredProjects.length > 0 && (
