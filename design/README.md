@@ -30,7 +30,7 @@ Charte de **christophecraig.com**, direction « Entre deux rives ». Un dévelop
 ## Identité
 
 ### Monogramme
-Le monogramme **CC** est symbolique : deux C qui évoquent l'eau et les deux rives. Trois pistes sont dans `design/assets/monogramme/`. La piste **validée** est **Ondes** (`cc-ondes.svg`), seule utilisée dans le site. Les deux autres sont archivées : deux C concentriques, comme des ronds dans l'eau. Elle est lisible dès 16px.
+Le monogramme **CC** est symbolique : deux C qui évoquent l'eau et les deux rives. Trois pistes sont dans `design/assets/monogramme/`. La piste **validée** est **Ondes** (`cc-ondes.svg`) : deux C concentriques, comme des ronds dans l'eau, lisibles dès 16px. C'est la seule utilisée dans le site ; les deux autres sont archivées.
 - Encre unique : `ink` (#0F2A44), déjà intégrée au SVG. Ne pas le recolorer, ne pas l'inverser sur un fond clair, ne pas ajouter de contour ou d'ombre.
 - Tailles : 16px (favicon), 32px (Header), 56px (Hero), 96px et plus (CV imprimé, cartes de visite).
 - Zone de protection : la moitié de la largeur du monogramme, sur tous les côtés.
