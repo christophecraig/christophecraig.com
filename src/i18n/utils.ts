@@ -20,7 +20,7 @@ export function getAlternateLang(lang: Lang): Lang {
   return lang === 'fr' ? 'en' : 'fr';
 }
 
-/** Strip the lang prefix from a content collection slug (e.g. "fr/my-article" → "my-article") */
+/** Strip the lang prefix from a content collection entry id (e.g. "fr/my-article" → "my-article") */
 export function stripLangFromSlug(slug: string): string {
   return slug.replace(/^(fr|en)\//, '');
 }

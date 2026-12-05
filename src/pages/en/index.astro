@@ -39,7 +39,7 @@ const featuredProjects = (await getCollection('realisations', ({ data }) => data
           <ProjectCard
             title={project.data.title}
             description={project.data.description}
-            slug={stripLangFromSlug(project.slug)}
+            slug={stripLangFromSlug(project.id)}
             date={project.data.date}
             tags={project.data.tags}
             image={project.data.image}
@@ -63,7 +63,7 @@ const featuredProjects = (await getCollection('realisations', ({ data }) => data
             title={article.data.title}
             description={article.data.description}
             date={article.data.date}
-            slug={stripLangFromSlug(article.slug)}
+            slug={stripLangFromSlug(article.id)}
             minutes={readingTime(article.body)}
           />
         ))}

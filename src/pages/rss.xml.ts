@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
       title: article.data.title,
       pubDate: article.data.date,
       description: article.data.description,
-      link: `/${article.data.lang}/articles/${stripLangFromSlug(article.slug)}/`,
+      link: `/${article.data.lang}/articles/${stripLangFromSlug(article.id)}/`,
     })),
   });
 }
