@@ -1,0 +1,58 @@
+/* Compléments de mise en page propres au site.
+   Uniquement des valeurs issues de tokens.css (var(--…)) ou de l'échelle typographique de design/tokens.json. */
+
+/* ---------- Conteneur de page ---------- */
+.page-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+
+/* ---------- En-tête de page (h1 + chapô) ---------- */
+.page-header { padding-top: var(--space-16); margin-bottom: var(--space-12); }
+.page-header .lead { color: var(--ink-muted); max-width: var(--measure); margin: var(--space-4) 0 0; }
+.page-title { margin: 0; max-width: var(--measure); }
+.page-meta { color: var(--ink-muted); margin: var(--space-4) 0 0; }
+
+/* ---------- Sections ---------- */
+.page-section { margin-top: var(--space-24); }
+
+/* ---------- Grille de cartes : 2 colonnes au-delà de 768px ---------- */
+.card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+@media (min-width: 768px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Header : bouton « Menu » sous 640px ---------- */
+.cc-header__menu { display: none; }
+
+/* ---------- Prose : rétablit ce que le reset de Tailwind (preflight) retire ---------- */
+.cc-prose a { text-decoration: underline; text-decoration-thickness: 1px; }
+.cc-prose a:hover { text-decoration-thickness: 2px; }
+.cc-prose a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cc-prose ul { list-style: disc; padding-left: var(--space-6); }
+.cc-prose ol { list-style: decimal; padding-left: var(--space-6); }
+
+/* ---------- Mobile (sous 640px) ---------- */
+@media (max-width: 639px) {
+  .page-container,
+  .cc-header__inner,
+  .cc-footer__inner { padding-left: var(--space-4); padding-right: var(--space-4); }
+
+  .h1 { font-size: 32px; line-height: 36px; }
+  .page-header { padding-top: var(--space-12); }
+  .page-section { margin-top: var(--space-16); }
+
+  .cc-header__inner { flex-wrap: wrap; }
+  .cc-header__menu { display: inline-flex; }
+  .cc-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: var(--space-6); padding-bottom: var(--space-2); }
+  .cc-nav.is-open { display: flex; }
+  .cc-nav ul { flex-direction: column; gap: var(--space-4); }
+}
+
+/* ---------- Impression (CV) ---------- */
+@media print {
+  body { background: var(--surface-raised); color: var(--ink); }
+  .cc-nav, .cc-header__menu, .cc-footer, .no-print { display: none !important; }
+  .cc-header { border-bottom: 0; }
+  .page-header { padding-top: 0; }
+}
