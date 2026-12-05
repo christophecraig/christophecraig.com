@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
+## [1.0.2] — 2026-12-06
+
+### Modifié
+- Ton : l'accroche de référence devient « Développeur web full stack basé à Tours. Je conçois des applications fiables. » La Nouvelle-Zélande reste un détail d'identité, portée par la seule signature du Footer.
+
 ## [1.0.1] — 2026-12-06
 
 ### Modifié
