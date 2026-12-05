@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "design:build": "node design/scripts/build.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.15",

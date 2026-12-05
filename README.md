@@ -19,6 +19,14 @@ pnpm build     # Build statique dans dist/
 pnpm preview   # Prévisualiser le build
 ```
 
+## Charte graphique
+
+La charte « Entre deux rives » (couleurs, typographie, composants, monogramme) est dans [`design/`](design/README.md). Elle fait autorité pour toute modification visuelle. Les consignes pour les agents IA sont dans [`AGENTS.md`](AGENTS.md).
+
+```bash
+pnpm design:build   # Régénère design/tokens.css et design/gallery.html depuis design/tokens.json
+```
+
 ## Structure
 
 ```
