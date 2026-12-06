@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^6.4.8",
+    "astro": "^7.4.7",
     "autoprefixer": "^10.4.24",
     "fuse.js": "^7.1.0",
     "postcss": "^8.5.6",
