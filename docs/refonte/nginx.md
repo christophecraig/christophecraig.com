@@ -38,10 +38,23 @@ location ~ ^/en/search/?$                            { return 301 /en/; }
 
 Si une adresse est ajoutée à `redirects` dans `astro.config.mjs`, l'ajouter ici aussi.
 
-## 3. Vérifier ensuite
+## 3. Cache longue durée des fichiers du site
+
+Les fichiers de `/_astro/` (CSS, JavaScript, polices, images) ont un nom qui change à chaque modification : on peut les garder en cache un an. Les polices ne sont alors téléchargées qu'à la première visite, ce qui compte depuis l'étranger (serveur en France).
+
+```nginx
+location /_astro/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}
+```
+
+Si la compression n'est pas déjà active : `gzip on; gzip_types text/css application/javascript image/svg+xml;` (les polices WOFF2 sont déjà compressées).
+
+## 4. Vérifier ensuite
 
 ```sh
 sudo nginx -t && sudo systemctl reload nginx
 curl -sI https://christophecraig.com/fr/realisations/ | head -3   # attendu : 301, Location: /fr/projets/
 curl -sI https://christophecraig.com/nimporte-quoi | head -1      # attendu : 404
+curl -sI https://christophecraig.com/fr/ | grep -o '/_astro/[^"]*css' # puis curl -sI sur ce fichier : Cache-Control immutable
 ```

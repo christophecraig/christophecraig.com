@@ -28,7 +28,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 
 ## À compléter plus tard (non bloquant)
 
-- [ ] Réglages nginx (page 404, redirections 301) : voir [`nginx.md`](nginx.md), à faire quand Christophe a accès au serveur
+- [ ] Réglages nginx (page 404, redirections 301, cache de `/_astro/`) : voir [`nginx.md`](nginx.md), à faire quand Christophe a accès au serveur
 - [ ] État de la bascule PHP 8.5 (au retour de Christophe)
 - [ ] Page publique d'un client Welogin avec le plan de salle
 - [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
@@ -108,6 +108,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 | 2026-12-07 | Hero : plus de retour des bulles au survol à la souris ; le bouton « Remettre le désordre » reste | Demande de Christophe |
 | 2026-12-07 | CV : poste chez Web Genius intitulé « Design and Implementation Support », en anglais dans les deux versions | Intitulé exact du poste, donné par Christophe |
 | 2026-12-07 | CV strictement du plus récent au plus ancien : le freelance (mi-2025) passe avant Welogin (mi-2022) ; À propos reste chronologique | Choix de Christophe |
+| 2026-12-07 | Polices : les 8 fichiers préchargés dès le `<head>`, et page masquée tant qu'ils ne sont pas chargés (3 s au plus, fondu `duration-fast`, rien sans JavaScript) ; cache longue durée de `/_astro/` ajouté à `nginx.md` | Christophe : texte affiché une demi-seconde dans une police de secours, depuis l'étranger. Vérifié avec une connexion simulée (300 ms de latence, 200 Ko/s) : plus aucune image affichée sans les bonnes polices |
 | 2026-12-07 | Bouton « Menu » mobile calé à droite (il flottait au milieu à cause du `<nav>` vide) | Vu sur les captures de recette |
 | 2026-12-07 | Chronos affichés tels que la montre les a enregistrés, avec la mention « Chronos relevés par ma montre, distances mesurées au GPS » | Les temps officiels peuvent différer de quelques secondes |
 

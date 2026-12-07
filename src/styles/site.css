@@ -321,3 +321,8 @@ img.photo { display: block; width: 100%; height: auto; border-radius: var(--radi
 
 /* Anneau de focus sur fond velours (charte 2.1.0). */
 .velvet :focus-visible { outline-color: var(--focus-inverse); }
+
+/* Chargement des polices (voir BaseLayout) : page masquée tant qu'elles ne sont pas prêtes. */
+html.wf body { opacity: 0; }
+body { transition: opacity var(--duration-fast) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
