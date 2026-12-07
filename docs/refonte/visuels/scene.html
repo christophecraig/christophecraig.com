@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Gabarit de mise en scène des captures (étape 4). Paramètres dans l'URL : ?d=<capture ordinateur>&m=<capture mobile>&c=<token pastel>&url=<adresse affichée> -->
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1200">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 750px; overflow: hidden; background: var(--c, var(--block-sky)); position: relative; font-family: var(--font-sans); }
+  .browser { position: absolute; left: 72px; top: 64px; width: 900px; border-radius: 24px; overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-lg); }
+  .bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; background: var(--surface-sunk); }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-strong); opacity: .45; }
+  .url { margin-left: 18px; flex: 1; height: 26px; border-radius: 13px; background: var(--surface-raised); font: 600 13px/26px var(--font-sans); color: var(--ink-muted); padding: 0 14px; }
+  .browser img { display: block; width: 900px; height: 562.5px; }
+  .phone { position: absolute; right: 64px; bottom: -40px; width: 250px; padding: 12px; border-radius: 46px; background: var(--ink); box-shadow: var(--shadow-lg); }
+  .phone img { display: block; width: 226px; height: 490px; border-radius: 34px; }
+  .solo .browser { left: 150px; top: 64px; }
+</style></head>
+<body>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url" id="url"></span></div><img id="d" alt=""></div>
+  <div class="phone" id="phone"><img id="m" alt=""></div>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  document.body.style.setProperty('--c', `var(--${q.get('c') || 'block-sky'})`);
+  document.getElementById('url').textContent = q.get('url') || '';
+  document.getElementById('d').src = q.get('d');
+  if (q.get('m')) document.getElementById('m').src = q.get('m'); else { document.getElementById('phone').remove(); document.body.classList.add('solo'); }
+}
+</script>
+</body></html>

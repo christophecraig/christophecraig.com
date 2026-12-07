@@ -5,7 +5,7 @@
 
 ## Où on en est
 
-**Étape en cours :** 4, visuels (en cours).
+**Étape en cours :** 5, intégration.
 **En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
@@ -15,7 +15,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
 - [x] **2. Charte v2** ⛔ (validée le 7 déc. 2026 ; [captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
 - [x] **3. Maquettes** ⛔ (validées le 7 déc. 2026 ; accueil = piste C) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
-- [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
+- [x] **4. Visuels** ([détail](visuels/README.md)) : captures réelles mises en scène pour Chez Dub!, Apprentis Agris et le carnet NZ ; schémas conservés pour les projets Welogin ; vidéos et photos en emplacements non bloquants.
 - [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
 - [ ] **6. Technique** : statistiques sans cookies (outil choisi par Christophe), SEO, Open Graph, performance.
 - [ ] **7. Notes** : collection, gabarits, RSS ; la section s'affiche à partir de 3 notes.
@@ -32,6 +32,9 @@ _Aucune pour l'instant._
 - [ ] Page publique d'un client Welogin avec le plan de salle
 - [ ] Photos dans `public/images/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
 - [ ] Témoignage du gérant de Chez Dub!
+- [ ] Vidéo en boucle du plan de salle (avec la page client)
+- [ ] Vidéo ou photo des écrans de Chez Dub!, à filmer sur place
+- [ ] Captures de Kindred (application privée)
 
 ## Journal des décisions
 
@@ -68,6 +71,9 @@ _Aucune pour l'instant._
 | 2026-12-07 | Accueil : piste C « Bulles en ordre », fusion de A (titre géant) et B (esthétique des bulles) ; le papier bulle seul est abandonné | Retours de Christophe : A semblait immobile (animation unique trop courte, survol absent sur téléphone), B jolie mais sans utilité |
 | 2026-12-07 | Carnet NZ (Labo) : stack relevée dans le dépôt `nz-journal` (JS sans framework, Netlify Functions + Blobs, Leaflet, PWA, sync Coros) | Christophe : vérifier soi-même plutôt que demander |
 | 2026-12-07 | Piste C validée, avec retour des bulles au survol (souris) | Demande de Christophe |
+| 2026-12-07 | Étape 4 : captures réelles de chezdub.fr, Apprentis Agris et nz-journal.netlify.app, mises en scène sur le pastel du projet (2400 × 1500) | Seuls projets dont le site est public |
+| 2026-12-07 | Plan de salle, migration PHP et cartes cadeaux gardent leur schéma SVG | Rien de public à capturer (application privée, code interne) ; plan de salle remplacé quand la page client arrive |
+| 2026-12-07 | Vidéos en boucle reportées en « À compléter plus tard » | Pas de source filmable aujourd'hui (page client absente, écrans Chez Dub! à filmer sur place) |
 
 ## Notes pour les étapes à venir
 
