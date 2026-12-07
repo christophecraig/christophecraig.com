@@ -87,6 +87,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Section « On en parle ? » de l'À propos et page optionnelle « Mes outils » non intégrées | Absentes des maquettes validées ; le pied de page porte déjà l'appel au contact |
 | 2026-12-07 | Images Open Graph 1200 × 630 générées au build (satori + sharp), une par page et par langue, au pastel de la page ; scène réelle pour Chez Dub! | SPEC § 13 : une vraie image par page |
 | 2026-12-07 | Performance relevée : accueil ≈ 230 Ko (dont 143 Ko de polices), LCP < 0,2 s en local ; images en WebP et en différé sous la ligne de flottaison | Pages légères (SPEC § 13), rien à optimiser en urgence |
+| 2026-12-07 | Scènes recomposées : cadre du téléphone corrigé (bord droit de 36 px contre 12 px à gauche) | Retour de Christophe : la capture mobile paraissait resserrée |
 
 ## Notes pour les étapes à venir
 
