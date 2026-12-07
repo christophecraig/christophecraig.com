@@ -46,4 +46,5 @@ integrations/typo-fr.mjs # Espaces fines insécables de la typographie français
 
 - **Photo** : déposer le fichier dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-1.jpg`…). Il remplace l'emplacement neutre au build suivant.
 - **Note** : un fichier Markdown dans `src/content/notes/fr/` ou `en/` (champs : `lang`, `title`, `description`, `date`, `rubrique`, `draft`).
+- **Course à pied** : ajouter une ligne en tête de `src/data/courses.ts` (date, nom, lieu, distance, temps).
 - **Étude de cas** : un fichier dans `src/content/projets/fr/` et un dans `en/`, avec le même nom.

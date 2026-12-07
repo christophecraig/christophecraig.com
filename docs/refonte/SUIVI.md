@@ -5,7 +5,7 @@
 
 ## Où on en est
 
-**Étape en cours :** 8, course à pied.
+**Étape en cours :** 9, recette (relecture indépendante).
 **En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
@@ -19,7 +19,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **5. Intégration** : composants, pages FR/EN (accueil, projets et 4 études de cas, offre, notes, à propos, CV, 404), retrait des contenus abandonnés (Les Garçons Bouchers, Coinchette, recherche et Fuse.js, Articles), PDF du CV généré au build, redirections des anciennes adresses.
 - [x] **6. Technique** : Umami Cloud branché et activé, SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
 - [x] **7. Notes** : collection, gabarits (liste, page de note), RSS, section « Notes récentes » de l'accueil à partir de 3 notes, modèle `src/content/notes/_modele.md`. Aucune note rédigée.
-- [ ] **8. Course à pied** : faisabilité Strava / Coros vérifiée et annoncée, puis intégration.
+- [x] **8. Course à pied** : faisabilité vérifiée (voir plus bas) ; saisie manuelle choisie ; 9 courses reprises de Strava (activités marquées « Course » uniquement) et validées par Christophe, dans `src/data/courses.ts`.
 - [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail, `pnpm build`, fusion de `refonte` dans `master`.
 
 ## Questions ouvertes pour Christophe
@@ -93,6 +93,9 @@ _Aucune pour l'instant._
 | 2026-12-07 | Notes : brouillons (`draft: true`) visibles en local seulement ; traduction liée par le même nom de fichier ; image de partage commune aux notes | Christophe relit avant publication (SPEC § 12) |
 | 2026-12-07 | Coloration syntaxique désactivée dans le Markdown | Les thèmes Shiki imposent des couleurs hors charte (fond sombre par défaut) |
 | 2026-12-07 | Gabarit vérifié avec 3 notes de test temporaires, retirées avant le commit | L'agent ne rédige pas de notes |
+| 2026-12-07 | Course à pied : saisie manuelle (`src/data/courses.ts`), pas de synchro automatique | Choix de Christophe après vérification : jetons Strava et Coros impossibles à conserver sur un site statique, contrat Strava restrictif |
+| 2026-12-07 | Première liste : les 9 activités Strava marquées « Course », toutes retenues ; course du 8 mars 2026 nommée « Foulées de l'IAE » par Christophe | Pas de sorties d'entraînement (demande de Christophe) ; aucun nom inventé |
+| 2026-12-07 | Chronos affichés tels que la montre les a enregistrés, avec la mention « Chronos relevés par ma montre, distances mesurées au GPS » | Les temps officiels peuvent différer de quelques secondes |
 
 ## Notes pour les étapes à venir
 

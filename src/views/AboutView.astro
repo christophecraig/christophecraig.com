@@ -2,6 +2,7 @@
 import { ogPath } from '../lib/content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
+import Races from '../components/Races.astro';
 import { about } from '../data/about';
 import { seo } from '../data/seo';
 import { routes, altLang, type Lang } from '../i18n/ui';
@@ -38,10 +39,13 @@ const a = about[lang];
   <section class="section section--tight">
     <div class="wrap">
       <div class="run" data-reveal>
-        <div><h2 class="h2">{a.runTitle}</h2></div>
-        <div class="run-slots">
-          {[1, 2, 3].map((n) => <PhotoSlot file={`course-${n}.jpg`} alt={a.runAlt} lang={lang} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
+        <div class="run-top">
+          <h2 class="h2">{a.runTitle}</h2>
+          <div class="run-slots">
+            {[1, 2, 3].map((n) => <PhotoSlot file={`course-${n}.jpg`} alt={a.runAlt} lang={lang} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
+          </div>
         </div>
+        <Races lang={lang} />
       </div>
     </div>
   </section>

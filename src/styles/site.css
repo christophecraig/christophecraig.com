@@ -294,3 +294,27 @@ img.photo { display: block; width: 100%; height: auto; border-radius: var(--radi
 .note-body pre { background: var(--surface-sunk); border-radius: var(--radius-sm); padding: var(--space-4) var(--space-6); overflow-x: auto; }
 .note-body pre code { background: none; padding: 0; }
 .note-body img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
+
+/* ---------- Courses (À propos) ---------- */
+.run { display: block; }
+.run-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-8); align-items: center; }
+.races-title { margin-top: var(--space-12); }
+@media (max-width: 900px) { .run-top { grid-template-columns: minmax(0, 1fr); } }
+.races { width: 100%; margin-top: var(--space-4); border-collapse: separate; border-spacing: 0; background: var(--surface-raised); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; font-size: 16px; }
+.races th, .races td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+.races thead th { border-top: 0; font: 800 14px/1.2 var(--font-sans); color: var(--ink-muted); }
+.races tbody th { font-weight: 700; }
+.r-name, .r-place { display: block; }
+.r-place { font: 500 14px/1.4 var(--font-sans); color: var(--ink-muted); }
+.r-date { white-space: nowrap; color: var(--ink-muted); }
+.r-time { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.races-note { margin-top: var(--space-3); font: 500 14px/1.45 var(--font-sans); }
+@media (max-width: 640px) {
+  .races thead { display: none; }
+  .races tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name time" "date dist"; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); }
+  .races tbody tr:first-child { border-top: 0; }
+  .races th, .races td { padding: 0; border: 0; }
+  .races tbody th { grid-area: name; } .races .r-time { grid-area: time; text-align: right; }
+  .races .r-date { grid-area: date; font-size: 14px; } .races td:nth-child(3) { grid-area: dist; text-align: right; font-size: 14px; }
+  .races td:nth-child(3) .r-place { display: inline; margin-left: var(--space-1); }
+}
