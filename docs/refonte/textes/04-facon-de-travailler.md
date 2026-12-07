@@ -38,6 +38,3 @@ I've used AI every day since 2024. I've tried Gemini, Mistral, Grok, Mammouth AI
 **4. Ship and hand over**
 I put it into production and leave you everything you need to run it without me. At Chez Dub!, for example, the bar has managed its own content since launch.
 
----
-
-> Note : « depuis la mise en ligne » / "since launch" s'appuie sur « le bar gère ses contenus seul » (SPEC § 4.4). À corriger si ce n'est pas le cas depuis le premier jour.

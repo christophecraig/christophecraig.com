@@ -5,14 +5,14 @@
 
 ## Où on en est
 
-**Étape en cours :** 1 terminée, ⛔ en attente de validation.
-**En attente de Christophe :** relire les textes de `docs/refonte/textes/` (commencer par le [README](textes/README.md)) et répondre aux questions ouvertes ci-dessous. L'étape 2 (charte v2) ne commence qu'après votre feu vert.
+**Étape en cours :** 2, charte v2 (en cours).
+**En attente de Christophe :** rien pour l'instant.
 
 ## Étapes
 
 Chaque étape marquée ⛔ se termine par une validation de Christophe avant la suivante.
 
-- [x] **1. Textes** ⛔ (rédigés, relus par un sous-agent, en attente de validation) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
+- [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
 - [ ] **2. Charte v2** ⛔ : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
 - [ ] **3. Maquettes** ⛔ : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
@@ -24,11 +24,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-1. **Carnet de bord NZ** : l'adresse `https://nz-journal.netlify.app` est-elle la bonne ? Quelle stack citer ?
-2. **Chez Dub!** : le bar gère-t-il ses contenus seul depuis la mise en ligne ? Peut-on parler de « bar de quartier » ?
-3. **Les Apprentis Agris** : la phrase « le kit pédagogique des métiers de l'agriculture » (ancien site) est-elle juste ?
-4. **CV** : chez PMB, avez-vous introduit Vue.js ou l'avez-vous adopté ? Faut-il remettre Symfony, Slim, CakePHP, React Native, MariaDB, GitLab CI, Rundeck/Ansible, absents des trois niveaux de compétences ?
-5. **Course à pied** : le titre « Quand je ne code pas, je cours » vous va-t-il ?
+_Aucune pour l'instant._
 
 ## À compléter plus tard (non bloquant)
 
@@ -52,6 +48,10 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Anglais britannique confirmé | Réponse de Christophe |
 | 2026-12-07 | Carnet de bord NZ affiché avec lien public | Réponse de Christophe |
 | 2026-12-07 | Outils du magasin : OSPOS et WooCommerce forkés de logiciels libres (installation, configuration, code, maintenance) ; liste de courses retirée | Réponse de Christophe |
+| 2026-12-07 | Étape 1 validée par Christophe | Réponses aux questions ouvertes |
+| 2026-12-07 | Chez Dub! présenté comme bar à bière artisanale (plats le midi, planches le soir) ; évolutions faites à la demande du bar | Réponse de Christophe |
+| 2026-12-07 | Vue.js chez PMB : introduit via une interface de planning interne de l'équipe de développement | Réponse de Christophe |
+| 2026-12-07 | CV : ligne discrète « Aussi pratiqué en entreprise » (Symfony, Slim, CakePHP, MariaDB, GitLab CI, Rundeck/Ansible) ; React Native retiré | Christophe hésitait ; utile pour l'offre de reprise et les mots-clés des recruteurs. Réversible |
 | 2026-12-07 | Date « avant fin 2026 » de la bascule PHP non citée | Objectif trop proche ; état réel attendu au retour de Christophe |
 
 ## Relectures par sous-agent

@@ -24,5 +24,4 @@ Section plus discrète de l'accueil : des cartes plus petites, sans page dédié
 - **FR** · Pour le magasin de mes parents : une caisse OSPOS et une boutique WooCommerce. Nous sommes partis de logiciels libres, que nous avons forkés : j'ai participé à l'installation et à la configuration, j'en ai codé une partie, et j'assure un peu de maintenance et de nouvelles fonctionnalités. · Étiquettes : OSPOS, WooCommerce, logiciels libres
 - **EN** · For my parents' shop: an OSPOS till system and a WooCommerce shop. We started from open-source software and forked it: I helped install and configure it, wrote part of the code, and still handle some maintenance and new features. · Tags: OSPOS, WooCommerce, open source
 
-> « Le kit pédagogique des métiers de l'agriculture » vient de l'ancien site : à vérifier.
-> Stack du carnet de bord à compléter. Adresse `nz-journal.netlify.app` à vérifier par Christophe.
+> « Le kit pédagogique des métiers de l'agriculture » est le slogan des Apprentis Agris (confirmé par Christophe).

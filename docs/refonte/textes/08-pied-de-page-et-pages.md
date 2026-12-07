@@ -16,10 +16,8 @@ L'année du © sera calculée au build.
 
 ## Page Projets
 
-- **FR** · Titre : Projets · Introduction : Quatre projets utilisés en production, sur un SaaS utilisé par plus de 350 clients et pour un bar de quartier. Pour chacun : le contexte, le problème, ce que j'ai fait et le résultat.
-- **EN** · Title: Projects · Intro: Four projects used in production, on a SaaS product used by more than 350 customers and for a neighbourhood bar. For each one: the context, the problem, what I did and the outcome.
-
-> « Bar de quartier » : à retirer si Chez Dub! n'est pas un bar de quartier.
+- **FR** · Titre : Projets · Introduction : Quatre projets utilisés en production, sur un SaaS utilisé par plus de 350 clients et pour un bar à bière. Pour chacun : le contexte, le problème, ce que j'ai fait et le résultat.
+- **EN** · Title: Projects · Intro: Four projects used in production, on a SaaS product used by more than 350 customers and for a craft beer bar. For each one: the context, the problem, what I did and the outcome.
 
 ## Page Notes
 
@@ -42,7 +40,7 @@ Format du titre : `<Titre de page> · Christophe Craig`.
 | Plan de salle | Réservation sur plan de salle · Christophe Craig | Un plan de salle interactif en React, Next.js et Konva, avec une interface optimiste pour masquer la latence d'un back-end historique. | Seat booking on a seating plan · Christophe Craig | An interactive seating plan in React, Next.js and Konva, with an optimistic interface to mask the latency of a legacy back end. |
 | Migration PHP | Migration de PHP 7.2 à PHP 8.5 · Christophe Craig | Basculer un SaaS utilisé par plus de 350 clients vers PHP 8.5, client par client, avec deux branches en parallèle. | PHP 7.2 to PHP 8.5 migration · Christophe Craig | Moving a SaaS product used by more than 350 customers to PHP 8.5, customer by customer, with two parallel branches. |
 | Cartes cadeaux | Cartes cadeaux et service de commandes · Christophe Craig | Reprise d'une branche ouverte depuis près d'un an, adaptée à la vente en ligne et livrée en production. | Gift cards and order service · Christophe Craig | Taking over a branch open for almost a year, adapting it for online sales and shipping it to production. |
-| Chez Dub! | Chez Dub! : CMS, site et écrans d'un bar · Christophe Craig | Un CMS Strapi sur mesure qui alimente le site et les écrans d'un bar, géré au quotidien par le bar lui-même. | Chez Dub!: CMS, website and screens for a bar · Christophe Craig | A custom Strapi CMS powering a bar's website and screens, run day to day by the bar itself. |
+| Chez Dub! | Chez Dub! : CMS, site et écrans d'un bar · Christophe Craig | Un CMS Strapi sur mesure qui alimente le site et les écrans d'un bar à bière, géré au quotidien par le bar lui-même. | Chez Dub!: CMS, website and screens for a bar · Christophe Craig | A custom Strapi CMS powering a craft beer bar's website and screens, run day to day by the bar itself. |
 | Offre | Voir [`03-offre.md`](03-offre.md) | | | |
 | Notes | Notes · Christophe Craig | Notes courtes sur le code historique, les refontes, le travail avec l'IA et les coulisses de projets. | Notes · Christophe Craig | Short notes on legacy code, rebuilds, working with AI and behind-the-scenes project stories. |
 | À propos | À propos · Christophe Craig | Développeur depuis 2015, de Tours à la Nouvelle-Zélande, et retour. Parcours, ce que j'aime, et la course à pied. | About · Christophe Craig | A developer since 2015, from Tours to New Zealand and back. My background, what I enjoy, and running. |

@@ -180,19 +180,19 @@ Laravel (WePanier) · PHP · cron script migration · front and back end
 
 ### Carte
 
-- **FR** · Titre : Chez Dub! : le bar qui gère ses écrans tout seul · Accroche : Un CMS sur mesure qui alimente à la fois le site du bar et ses écrans. · Étiquettes : Strapi, Vue.js, Next.js
-- **EN** · Title: Chez Dub!: a bar that runs its own screens · Summary: A custom CMS that powers both the bar's website and the screens in the bar. · Tags: Strapi, Vue.js, Next.js
+- **FR** · Titre : Chez Dub! : le bar à bière qui gère ses écrans tout seul · Accroche : Un CMS sur mesure qui alimente à la fois le site du bar et ses écrans. · Étiquettes : Strapi, Vue.js, Next.js
+- **EN** · Title: Chez Dub!: a craft beer bar that runs its own screens · Summary: A custom CMS that powers both the bar's website and the screens in the bar. · Tags: Strapi, Vue.js, Next.js
 
 ### Page (FR)
 
-**Chez Dub! : le bar qui gère ses écrans tout seul**
+**Chez Dub! : le bar à bière qui gère ses écrans tout seul**
 
 *Freelance · CMS, site et écrans · En production*
 
 [Emplacement : photo `chez-dub-ecran.jpg`, écran du bar en situation.]
 
 **Contexte**
-Chez Dub! est un bar. Il a un site public, et des écrans dans la salle.
+Chez Dub! est un bar à bière artisanale, qui sert aussi à manger : plats du jour et burgers le midi, tenders, frites et planches apéro le soir. Il a un site public, et des écrans dans la salle.
 
 **Le problème**
 Deux supports à alimenter avec les mêmes contenus : le site et les écrans. L'objectif : que le bar les mette à jour seul, depuis un seul endroit.
@@ -201,7 +201,7 @@ Deux supports à alimenter avec les mêmes contenus : le site et les écrans. L'
 J'ai construit un CMS sur mesure avec Strapi (MySQL). Le site public, en Vue.js, et l'application des écrans, en Next.js, lisent tous les deux ses contenus. Je me suis aussi occupé de l'hébergement et de l'infrastructure : un VPS, Nginx et pm2.
 
 **Résultat**
-Tout est en production et sert tous les jours. Le bar gère ses contenus seul, sans passer par moi.
+Tout est en production et sert tous les jours. Depuis la mise en ligne, le bar gère ses contenus seul, sans passer par moi. Quand il a eu besoin de nouvelles fonctionnalités, je les ai ajoutées à sa demande.
 
 [Emplacement : témoignage du gérant de Chez Dub!, à venir.]
 
@@ -212,14 +212,14 @@ Lien : [chezdub.fr](https://chezdub.fr)
 
 ### Page (EN)
 
-**Chez Dub!: a bar that runs its own screens**
+**Chez Dub!: a craft beer bar that runs its own screens**
 
 *Freelance · CMS, website and screens · In production*
 
 [Placeholder: photo `chez-dub-ecran.jpg`, one of the bar's screens in use.]
 
 **Context**
-Chez Dub! is a bar. It has a public website, and screens in the bar itself.
+Chez Dub! is a craft beer bar that also serves food: daily specials and burgers at lunchtime, tenders, chips and sharing boards in the evening. It has a public website, and screens in the bar itself.
 
 **The problem**
 Two things to keep up to date with the same content: the website and the screens. The goal: let the bar update everything itself, from one place.
@@ -228,7 +228,7 @@ Two things to keep up to date with the same content: the website and the screens
 I built a custom CMS with Strapi (MySQL). The public website, in Vue.js, and the screen app, in Next.js, both read from it. I also handled hosting and infrastructure: a VPS, Nginx and pm2.
 
 **Outcome**
-Everything is in production and used every day. The bar manages its own content, without going through me.
+Everything is in production and used every day. Since launch, the bar has managed its own content without going through me. When it needed new features, I added them on request.
 
 [Placeholder: testimonial from the manager of Chez Dub!, coming soon.]
 
