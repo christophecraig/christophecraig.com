@@ -53,7 +53,7 @@ Trame commune : **contexte · problème · ce que j'ai fait · résultat · stac
 - Le grand public choisit et réserve sa place sur un plan de salle, dans la boutique en ligne d'un client Welogin. En production.
 - Christophe a conçu et développé le front : React, Next.js, [Konva](https://konvajs.org/) (canvas).
 - Cadre : refonte du plan de salle de la vente en ligne, dans le cadre de la nouvelle boutique en ligne Welogin (V3). Ne présenter que du positif sur le logiciel (demande de Christophe, 7 déc. 2026).
-- Solution : une interface optimiste, pour un retour instantané, sans aucun délai : la place est marquée réservée dès le clic, ce qui est le résultat dans la plupart des cas ; plus rarement (place déjà prise entre-temps), le plan se met à jour et le visiteur est prévenu. À sa connaissance, une première dans l'entreprise.
+- Solution : une interface optimiste, pour un retour instantané, sans aucun délai : la place est marquée réservée dès le clic, ce qui est le résultat dans la plupart des cas ; plus rarement (place déjà prise entre-temps), le plan se met à jour et le visiteur est prévenu.
 - Visuels : capture et vidéo d'une page publique d'un client. **La page sera fournie au retour de vacances de Christophe : prévoir un emplacement, ne pas bloquer.**
 
 ### 4.2 Migration PHP 7.2 → PHP 8.5 (Welogin)

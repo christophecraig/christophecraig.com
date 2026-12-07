@@ -39,7 +39,7 @@ Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de g
 Dans le cadre de cette nouvelle boutique, le plan de salle de la vente en ligne était à refaire : c'est là que le grand public choisit sa place et la réserve directement dans la boutique en ligne d'un client.
 
 **Ce que j'ai fait**
-J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. J'ai choisi une interface optimiste, pour un retour instantané : la place passe en « réservée » dès le clic, sans aucun délai. Dans la plupart des cas, c'est exactement ce qui se passe, et le visiteur n'attend jamais. Si, plus rarement, quelqu'un d'autre a pris la place entre-temps, le plan se met à jour et le visiteur est prévenu. À ma connaissance, c'était une première dans l'entreprise.
+J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. J'ai choisi une interface optimiste, pour un retour instantané : la place passe en « réservée » dès le clic, sans aucun délai. Dans la plupart des cas, c'est exactement ce qui se passe, et le visiteur n'attend jamais. Si, plus rarement, quelqu'un d'autre a pris la place entre-temps, le plan se met à jour et le visiteur est prévenu.
 
 **Résultat**
 Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Chaque clic a un retour instantané, et le cas plus rare de la place déjà prise est traité proprement.
@@ -62,7 +62,7 @@ Welogin, built by Log'in Informatique, is ticketing and management software for 
 As part of the new shop, the online sales seating plan needed rebuilding: it's where members of the public choose a seat and book it straight from a customer's online shop.
 
 **What I did**
-I rebuilt the seating plan for online sales. I designed and built the front end in React and Next.js, drawing the plan on a canvas with Konva. I chose an optimistic interface for instant feedback: the seat shows as booked the moment you click, with no delay at all. In most cases that's exactly what happens, so the visitor never waits. In the rarer case where someone else took the seat in the meantime, the plan updates and the visitor is told. As far as I know, it was a first at the company.
+I rebuilt the seating plan for online sales. I designed and built the front end in React and Next.js, drawing the plan on a canvas with Konva. I chose an optimistic interface for instant feedback: the seat shows as booked the moment you click, with no delay at all. In most cases that's exactly what happens, so the visitor never waits. In the rarer case where someone else took the seat in the meantime, the plan updates and the visitor is told.
 
 **Outcome**
 The new seating plan is live in the V3 shop, used by the public on a customer's online shop. Every click gets instant feedback, and the rarer case of a seat that's already gone is handled cleanly.

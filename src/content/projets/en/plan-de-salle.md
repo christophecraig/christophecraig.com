@@ -17,7 +17,7 @@ problem: "As part of the new shop, the online sales seating plan needed rebuildi
 did: |
   I rebuilt the seating plan for online sales. I designed and built the front end in React and Next.js, drawing the plan on a canvas with Konva.
 
-  I chose an optimistic interface for instant feedback: the seat shows as booked the moment you click, with no delay at all. In most cases that's exactly what happens, so the visitor never waits. In the rarer case where someone else took the seat in the meantime, the plan updates and the visitor is told. As far as I know, it was a first at the company.
+  I chose an optimistic interface for instant feedback: the seat shows as booked the moment you click, with no delay at all. In most cases that's exactly what happens, so the visitor never waits. In the rarer case where someone else took the seat in the meantime, the plan updates and the visitor is told.
 result: "The new seating plan is live in the V3 shop, used by the public on a customer's online shop. Every click gets instant feedback, and the rarer case of a seat that's already gone is handled cleanly."
 stack: [React, Next.js, Konva (canvas), existing Laravel API]
 ---
