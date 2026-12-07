@@ -103,6 +103,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 | 2026-12-07 | Fusion dans `master` sans attendre nginx ; réglages notés dans `nginx.md` | Christophe n'a pas accès au serveur ce jour-là ; le site marche sans |
 | 2026-12-07 | Plan de salle : l'interface optimiste est présentée comme un choix pour un retour instantané, sans aucun délai, ce qui est le résultat dans la plupart des cas ; la place déjà prise devient le cas rare | Précision de Christophe |
 | 2026-12-07 | Plan de salle : phrase « une première dans l'entreprise » retirée (FR, EN, documents) | Demande de Christophe |
+| 2026-12-07 | Charte 2.1.1 : titre du hero (`display`) réduit de `clamp(44px, 7vw, 104px)` à `clamp(40px, 5.2vw, 76px)` | Retour de Christophe sur son portable : beaucoup trop gros |
 | 2026-12-07 | Bouton « Menu » mobile calé à droite (il flottait au milieu à cause du `<nav>` vide) | Vu sur les captures de recette |
 | 2026-12-07 | Chronos affichés tels que la montre les a enregistrés, avec la mention « Chronos relevés par ma montre, distances mesurées au GPS » | Les temps officiels peuvent différer de quelques secondes |
 

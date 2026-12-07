@@ -62,7 +62,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
   - Écartées : Fredoka (trop juvénile), Fraunces Soft (combinaison crème + serif + vert trop vue). Elles restent visibles dans la galerie pour mémoire.
 - **Texte courant** : Nunito (400 à 800), arrondie et très lisible.
 - **Code** : JetBrains Mono, pour le code uniquement.
-- Échelle : `display` jusqu'à 104px (hero seul), `h1` 64px, `h2` 44px, `h3` 22px, `stat` 64px (bande de preuves), `lead` 22px, `body` 18px, `small` 15px, `label` 14px, `button` 17px. Tailles fluides (`clamp`) détaillées dans `tokens.json`.
+- Échelle : `display` jusqu'à 76px (hero seul), `h1` 64px, `h2` 44px, `h3` 22px, `stat` 64px (bande de preuves), `lead` 22px, `body` 18px, `small` 15px, `label` 14px, `button` 17px. Tailles fluides (`clamp`) détaillées dans `tokens.json`.
 - Titres en casse de phrase, `text-wrap: balance`, une seule couleur (`ink`, ou `ink-inverse` sur velours). Pas de mot coloré dans un titre.
 - Polices : Google Fonts dans la galerie et les maquettes ; **auto-hébergées** sur le site (`@fontsource`), avec `font-display: swap`.
 
