@@ -21,6 +21,13 @@ export const cv: Record<Lang, Cv> = {
     profile: "Dans le web depuis 2015. Je reprends des applications existantes et je les fais avancer : migrations, refontes, intégrations complexes. Je sais avancer sans spécifications : on les définit ensemble. Je touche aussi au matériel, du code jusqu'au portique installé chez le client. Français natif, anglais courant après deux ans en Nouvelle-Zélande.",
     jobs: [
       {
+        title: 'Développeur web freelance · Auto-entrepreneur', when: "Mi-2025 → aujourd'hui · en parallèle du salariat",
+        items: [
+          { lead: 'Chez Dub!', text: " (bar à bière artisanale) : CMS sur mesure Strapi qui alimente le site public (Vue.js) et l'application des écrans du bar (Next.js) ; hébergement et infrastructure (VPS, Nginx, pm2). En production, utilisé tous les jours ; évolutions à la demande." },
+          { lead: 'Les Apprentis Agris', text: ' : mission en équipe avec un designer intégrateur et un chef de projet ; développement WordPress (plugin sur mesure, recherche à facettes, custom post types, droits par profil).' },
+        ],
+      },
+      {
         title: "Développeur web · Log'in Informatique, éditeur de Welogin", when: "Mi-2022 → aujourd'hui",
         context: 'Welogin est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne.',
         items: [
@@ -30,13 +37,6 @@ export const cv: Record<Lang, Cv> = {
           { text: 'Conçu et développé la facturation électronique (Factur-X, Chorus Pro) dans un cadre réglementaire encore mouvant.' },
           { text: "Référent des installations de contrôle d'accès (portiques, tripodes) chez les clients, et du support associé." },
           { text: 'Intervient sur les incidents de production et les serveurs ; plusieurs dizaines de milliers de lignes de code mort supprimées ; migration de jQuery vers JavaScript natif.' },
-        ],
-      },
-      {
-        title: 'Développeur web freelance · Auto-entrepreneur', when: "Mi-2025 → aujourd'hui · en parallèle du salariat",
-        items: [
-          { lead: 'Chez Dub!', text: " (bar à bière artisanale) : CMS sur mesure Strapi qui alimente le site public (Vue.js) et l'application des écrans du bar (Next.js) ; hébergement et infrastructure (VPS, Nginx, pm2). En production, utilisé tous les jours ; évolutions à la demande." },
-          { lead: 'Les Apprentis Agris', text: ' : mission en équipe avec un designer intégrateur et un chef de projet ; développement WordPress (plugin sur mesure, recherche à facettes, custom post types, droits par profil).' },
         ],
       },
       { title: 'Design and Implementation Support · Web Genius, Nouvelle-Zélande', when: 'Début 2021 → mi-2022', items: [{ text: 'Marketing web pour les petites entreprises locales : CSS, JavaScript, retouche photo.' }] },
@@ -72,6 +72,13 @@ export const cv: Record<Lang, Cv> = {
     profile: "Building for the web since 2015. I take over existing applications and move them forward: migrations, rebuilds, complex integrations. I'm comfortable working without a spec: we define it together. I also work with hardware, from the codebase to the turnstile installed on site. Native French speaker, fluent in English after two years in New Zealand.",
     jobs: [
       {
+        title: 'Freelance web developer · Sole trader', when: 'Mid-2025 to present · alongside my full-time role',
+        items: [
+          { lead: 'Chez Dub!', text: " (craft beer bar): custom Strapi CMS powering the public website (Vue.js) and the bar's screen app (Next.js); hosting and infrastructure (VPS, Nginx, pm2). In production, used every day; new features on request." },
+          { lead: 'Les Apprentis Agris', text: ': team project with a designer-integrator and a project manager; WordPress development (custom plugin, faceted search, custom post types, per-profile permissions).' },
+        ],
+      },
+      {
         title: "Web developer · Log'in Informatique, maker of Welogin", when: 'Mid-2022 to present',
         context: 'Welogin is ticketing and management software for tourism and culture: more than 350 customers, more than 950 points of sale and more than 240 online shops.',
         items: [
@@ -81,13 +88,6 @@ export const cv: Record<Lang, Cv> = {
           { text: 'Designed and built electronic invoicing (Factur-X, Chorus Pro) while the regulations were still taking shape.' },
           { text: 'Lead contact for access control installations (gates, turnstiles) at customer sites, and for the related support.' },
           { text: 'Handle production incidents and servers; removed tens of thousands of lines of dead code; migrated from jQuery to vanilla JavaScript.' },
-        ],
-      },
-      {
-        title: 'Freelance web developer · Sole trader', when: 'Mid-2025 to present · alongside my full-time role',
-        items: [
-          { lead: 'Chez Dub!', text: " (craft beer bar): custom Strapi CMS powering the public website (Vue.js) and the bar's screen app (Next.js); hosting and infrastructure (VPS, Nginx, pm2). In production, used every day; new features on request." },
-          { lead: 'Les Apprentis Agris', text: ': team project with a designer-integrator and a project manager; WordPress development (custom plugin, faceted search, custom post types, per-profile permissions).' },
         ],
       },
       { title: 'Design and Implementation Support · Web Genius, New Zealand', when: 'Early 2021 to mid-2022', items: [{ text: 'Web marketing for small local businesses: CSS, JavaScript, photo editing.' }] },
