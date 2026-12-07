@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Steps from '../components/Steps.astro';
+import { offers } from '../data/home';
+import { seo } from '../data/seo';
+import { routes, altLang, ui, MAIL, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = {
+  fr: {
+    h1: 'Développeur web à Tours, pour vos sites et vos outils',
+    lead: "Je prends quelques projets en freelance, le soir et le week-end, en parallèle de mon poste de développeur. Les créneaux sont limités : je préfère en faire peu et les mener jusqu'au bout.",
+    method: 'Comment ça se passe',
+    priceT: 'Tarifs', price: "Sur devis, après un premier échange pour comprendre votre besoin. Pas de forfait tout fait : chaque projet est chiffré pour ce qu'il est.",
+    availT: 'Disponibilité', avail: 'Créneaux limités, le soir et le week-end, en parallèle de mon poste. En français ou en anglais.',
+    contactT: 'Parlez-moi de votre projet.', contact: "Quelques lignes suffisent pour commencer : ce que vous avez aujourd'hui, ce que vous voudriez demain. En français ou en anglais.",
+  },
+  en: {
+    h1: 'A web developer in Tours, for your website and your tools',
+    lead: "I take on a few freelance projects in the evenings and at weekends, alongside my full-time developer role. Availability is limited, so I'd rather take on fewer projects and see each one through.",
+    method: 'How it works',
+    priceT: 'Pricing', price: 'Priced on request, after an initial conversation to understand what you need. No one-size-fits-all packages: each project is priced for what it is.',
+    availT: 'Availability', avail: 'Limited slots, in the evenings and at weekends, alongside my full-time role. In English or French.',
+    contactT: 'Tell me about your project.', contact: "A few lines are enough to start: what you have today, and what you'd like to have tomorrow. In English or French.",
+  },
+}[lang];
+---
+<BaseLayout lang={lang} title={seo[lang].offer.title} fullTitle description={seo[lang].offer.description} alt={routes.offer[altLang(lang)]} current="offer">
+  <section class="offre-hero">
+    <div class="wrap">
+      <h1 class="h1">{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      {offers[lang].map((o) => (
+        <article class="detail" style={`--c:var(--${o.color})`} data-reveal>
+          <div><h2 class="h2">{o.title}</h2><p class="who">{o.whoLong}</p></div>
+          <div><div class="prose"><p>{o.body}</p></div><p class="ex" set:html={o.exLong.replaceAll('{projects}', routes.projects[lang])} /></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section section--tight" aria-labelledby="t-methode">
+    <div class="wrap">
+      <div class="sh"><h2 class="h2" id="t-methode">{c.method}</h2></div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap price">
+      <div data-reveal><h2 class="h3">{c.priceT}</h2><p>{c.price}</p></div>
+      <div data-reveal><h2 class="h3">{c.availT}</h2><p>{c.avail}</p></div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="contact" data-reveal>
+        <div><h2 class="h2">{c.contactT}</h2><p>{c.contact}</p></div>
+        <a class="cc-btn cc-btn--primary" href={`mailto:${MAIL}`}>{ui[lang].emailMe}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

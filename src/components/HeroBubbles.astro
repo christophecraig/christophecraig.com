@@ -1,0 +1,58 @@
+---
+/**
+ * Interaction signature du hero (piste C, validée) : les mots « en désordre » sont des bulles.
+ * Touchée, une bulle éclate et le mot se remet en place ; sans action, elles éclatent seules
+ * à partir de 2,6 s. Au survol à la souris, elles reviennent. Sans JavaScript ou avec
+ * prefers-reduced-motion, le titre s'affiche dans l'ordre.
+ */
+import { hero } from '../data/home';
+import { routes, ui, MAIL, type Lang } from '../i18n/ui';
+import logo from '../../design/assets/monogramme/cc-bulle.svg?url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = hero[lang];
+const t = ui[lang];
+const seeds: [number, number, number, string][] = [[-4, 6, -5, 'block-sky'], [3, -8, 4, 'block-lemon'], [-2, 5, 3, 'block-pink'], [5, -4, -6, 'block-lilac'], [-6, 7, 4, 'block-forest'], [4, -6, -3, 'block-sky']];
+const words = h.messy.split(' ');
+---
+<section class="hero-c" aria-labelledby="t-hero">
+  <div class="wrap">
+    <p class="eyebrow">{h.eyebrow}</p>
+    <h1 class="display" id="t-hero">{h.before} <span id="messy">{words.map((w, i) => {
+      const s = seeds[i % seeds.length];
+      return <><button type="button" class="bw" tabindex="-1" style={`--x:${s[0]}px;--y:${s[1]}px;--r:${s[2]}deg;--c:var(--${s[3]});--d:-${(i * 0.4).toFixed(1)}s`}>{w}</button>{i < words.length - 1 ? ' ' : ''}</>;
+    })}</span> {h.after}</h1>
+    <div class="tools" id="tools" aria-live="polite" hidden><span id="hint" hidden>{h.hint}</span><button type="button" id="redo" hidden>{h.redo}</button></div>
+    <div class="row">
+      <div>
+        <p class="lead">{h.lead}</p>
+        <div class="ctas"><a class="cc-btn cc-btn--primary" href={`mailto:${MAIL}`}>{t.emailMe}</a><a class="cc-btn cc-btn--secondary" href={routes.cv[lang]}>{t.viewCv}</a></div>
+      </div>
+      <div class="sticker" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="18" fill="var(--ink)"><textPath href="#circ" textLength="470" lengthAdjust="spacing">{h.sticker}</textPath></text></svg><img src={logo} alt=""></div>
+    </div>
+  </div>
+</section>
+<script>
+  const box = document.getElementById('messy')!;
+  const words = [...box.querySelectorAll<HTMLElement>('.bw')];
+  const hint = document.getElementById('hint')!;
+  const redo = document.getElementById('redo')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    box.classList.add('messy');
+    document.getElementById('tools')!.hidden = false;
+    hint.hidden = false;
+    let timers: number[] = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const check = () => { if (words.every((w) => w.classList.contains('done'))) { hint.hidden = true; redo.hidden = false; } };
+    const pop = (w: HTMLElement) => { if (!w.classList.contains('done')) { w.classList.add('done'); check(); } };
+    const schedule = (start: number, step: number) => { clear(); timers = words.map((w, i) => window.setTimeout(() => pop(w), start + i * step)); };
+    const unpop = () => { clear(); words.forEach((w) => w.classList.remove('done')); hint.hidden = false; redo.hidden = true; };
+    box.addEventListener('click', (e) => { const w = (e.target as HTMLElement).closest<HTMLElement>('.bw'); if (w) pop(w); });
+    redo.addEventListener('click', () => { unpop(); schedule(2600, 450); });
+    // Au survol à la souris, les bulles reviennent ; elles se rangent quand la souris s'en va.
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') unpop(); });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') schedule(500, 180); });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(() => schedule(2600, 450)); io.disconnect(); } });
+    io.observe(box);
+  }
+</script>

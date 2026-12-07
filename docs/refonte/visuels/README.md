@@ -28,4 +28,4 @@ Captures réelles des projets, mises en scène sur le pastel du projet (charte v
 - **Vidéo ou photo des écrans de Chez Dub!** : à filmer sur place (`chez-dub-ecran.jpg` en attendant).
 - **Captures de Kindred** (Labo) : application privée, à fournir par Christophe. D'ici là, carte du Labo sans image.
 - **Magasin des parents** (Labo) : pas de visuel, carte texte.
-- **Photos de Christophe** : `public/images/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`). Tant qu'un fichier manque, l'emplacement s'affiche en `surface-sunk` avec un rayon `radius-lg`, sans casser la page.
+- **Photos de Christophe** : `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`). Tant qu'un fichier manque, l'emplacement s'affiche en `surface-sunk` avec un rayon `radius-lg`, sans casser la page (portrait et courses). `chez-dub-ecran.jpg` et `portique.jpg` n'apparaissent qu'une fois déposées.

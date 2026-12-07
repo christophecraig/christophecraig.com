@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { about } from '../data/about';
+import { seo } from '../data/seo';
+import { routes, altLang, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = about[lang];
+---
+<BaseLayout lang={lang} title={seo[lang].about.title} description={seo[lang].about.description} alt={routes.about[altLang(lang)]} current="about">
+  <section class="about-hero">
+    <div class="wrap grid">
+      <PhotoSlot file="portrait.jpg" alt={a.portraitAlt} lang={lang} class="portrait" widths={[360, 540, 720, 1080]} sizes="(max-width: 900px) 360px, 40vw" />
+      <div>
+        <h1 class="h1">{a.h1}</h1>
+        <p class="lead">{a.lead}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="route" data-reveal>
+        <h2 class="h2">{a.routeTitle}</h2>
+        <ol class="stops">
+          {a.stops.map((s) => <li><span class="when">{s.when}</span><h3 class="h3">{s.title}</h3><p>{s.text}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap chapters">
+      {a.chapters.map((c) => <article class:list={['chapter', { 'chapter--love': 'love' in c }]} data-reveal><h2 class="h3">{c.title}</h2><p>{c.text}</p></article>)}
+    </div>
+    <div class="wrap"><PhotoSlot file="portique.jpg" alt={a.portiqueAlt} lang={lang} class="wide-photo" hideIfMissing sizes="(max-width: 1240px) 100vw, 1176px" /></div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="run" data-reveal>
+        <div><h2 class="h2">{a.runTitle}</h2></div>
+        <div class="run-slots">
+          {[1, 2, 3].map((n) => <PhotoSlot file={`course-${n}.jpg`} alt={a.runAlt} lang={lang} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

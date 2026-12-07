@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, routes } from '../i18n/ui';
+---
+<BaseLayout lang="fr" title="404" description={ui.fr.notFound} alt={routes.home.en}>
+  <section class="nf">
+    <div class="wrap">
+      <h1 class="display">404</h1>
+      <p class="lead">{ui.fr.notFound} <a href={routes.home.fr}>{ui.fr.backHome}</a>.</p>
+      <p class="lead" lang="en">{ui.en.notFound} <a href={routes.home.en}>{ui.en.backHome}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

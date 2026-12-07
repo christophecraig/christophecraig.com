@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CaseVisual from './CaseVisual.astro';
+import { routes } from '../i18n/ui';
+interface Props { entry: CollectionEntry<'projets'> }
+const { data: d } = Astro.props.entry;
+---
+<a class="cc-case" href={`${routes.projects[d.lang]}${d.path}/`} style={`--case:var(--${d.color})`} data-reveal>
+  <CaseVisual visual={d.visual} alt={d.visualAlt} lang={d.lang} />
+  <span class="cc-case-body">
+    <span class="small">{d.org}</span>
+    <span class="h3">{d.title}</span>
+    <span class="case-hook">{d.hook}</span>
+    <ul class="cc-tags case-tags">{d.tags.map((t) => <li class="cc-tag">{t}</li>)}</ul>
+  </span>
+</a>

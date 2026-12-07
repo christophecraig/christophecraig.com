@@ -1,77 +1,87 @@
-export const languages = {
-  fr: 'Français',
-  en: 'English',
-} as const;
+// Libellés communs et routes du site, en français et en anglais.
+// Textes de référence : docs/refonte/textes/.
 
+export const languages = { fr: 'Français', en: 'English' } as const;
 export type Lang = keyof typeof languages;
-
 export const defaultLang: Lang = 'fr';
+
+export const MAIL = 'contact@christophecraig.com';
+export const LINKEDIN = 'https://www.linkedin.com/in/christophecraig';
+export const GITHUB = 'https://github.com/christophecraig';
+
+/** Chemins de chaque page dans les deux langues (le sélecteur de langue s'en sert). */
+export const routes = {
+  home: { fr: '/fr/', en: '/en/' },
+  projects: { fr: '/fr/projets/', en: '/en/projects/' },
+  offer: { fr: '/fr/offre/', en: '/en/services/' },
+  notes: { fr: '/fr/notes/', en: '/en/notes/' },
+  about: { fr: '/fr/a-propos/', en: '/en/about/' },
+  cv: { fr: '/fr/cv/', en: '/en/cv/' },
+  cvPdf: { fr: '/fr/christophe-craig-cv.pdf', en: '/en/christophe-craig-cv.pdf' },
+} as const;
+export type RouteKey = keyof typeof routes;
 
 export const ui = {
   fr: {
-    'nav.label': 'Principale',
-    'nav.menu': 'Menu',
-    'nav.articles': 'Articles',
-    'nav.projects': 'Réalisations',
-    'nav.cv': 'CV',
-    'nav.search': 'Recherche',
-    'hero.lead': 'Développeur web full stack basé à Tours. Je conçois des applications fiables.',
-    'home.featured': 'Projets à la une',
-    'home.latest': 'Derniers articles',
-    'home.viewAll': 'Tout voir',
-    'home.viewCV': 'Voir le CV',
-    'home.contact': 'Me contacter',
-    'articles.title': 'Articles',
-    'articles.description': 'Réflexions et tutoriels sur le développement web.',
-    'projects.title': 'Réalisations',
-    'projects.description': 'Une sélection de projets sur lesquels j\'ai travaillé.',
-    'cv.title': 'Curriculum vitae',
-    'cv.download': 'Télécharger en PDF',
-    'tags.title': 'Articles tagués',
-    'search.title': 'Recherche',
-    'search.label': 'Rechercher',
-    'search.placeholder': 'Un projet, un article, une techno…',
-    'search.noResults': 'Aucun résultat trouvé.',
-    'search.typeArticle': 'Article',
-    'search.typeProject': 'Réalisation',
-    'footer.links': 'Liens',
-    'article.published': 'Publié le',
-    'article.updated': 'Mis à jour le',
-    'article.readingTime': '{n} min de lecture',
-    'project.visit': 'Voir le site',
-    'project.source': 'Code source',
+    skip: 'Aller au contenu',
+    menu: 'Menu',
+    close: 'Fermer',
+    navLabel: 'Navigation principale',
+    nav: { projects: 'Projets', offer: 'Offre', notes: 'Notes', about: 'À propos', cv: 'CV' },
+    switchLabel: 'EN',
+    switchTitle: 'English version',
+    footerCta: 'Un projet, une refonte, un poste ? Écrivez-moi.',
+    footerOpen: 'Ouvert aux échanges',
+    footerBased: 'Basé à Tours',
+    newTab: '(s\'ouvre dans un nouvel onglet)',
+    photoSoon: 'Photo à venir',
+    emailMe: 'M\'écrire',
+    viewCv: 'Voir mon CV',
+    allProjects: 'Tous les projets',
+    backProjects: '← Tous les projets',
+    nextProject: 'Projet suivant',
+    visitSite: 'Voir le site',
+    caseLabels: { context: 'Contexte', problem: 'Le problème', did: 'Ce que j\'ai fait', result: 'Résultat', stack: 'Stack' },
+    notFound: 'Cette page n\'existe pas, ou plus.',
+    backHome: 'Retour à l\'accueil',
+    proofsLabel: 'En bref',
   },
   en: {
-    'nav.label': 'Main',
-    'nav.menu': 'Menu',
-    'nav.articles': 'Articles',
-    'nav.projects': 'Projects',
-    'nav.cv': 'CV',
-    'nav.search': 'Search',
-    'hero.lead': 'Full-stack web developer based in Tours. I build reliable applications.',
-    'home.featured': 'Featured projects',
-    'home.latest': 'Latest articles',
-    'home.viewAll': 'View all',
-    'home.viewCV': 'View my CV',
-    'home.contact': 'Contact me',
-    'articles.title': 'Articles',
-    'articles.description': 'Thoughts and tutorials about web development.',
-    'projects.title': 'Projects',
-    'projects.description': 'A selection of projects I\'ve worked on.',
-    'cv.title': 'Curriculum vitae',
-    'cv.download': 'Download PDF',
-    'tags.title': 'Tagged articles',
-    'search.title': 'Search',
-    'search.label': 'Search',
-    'search.placeholder': 'A project, an article, a technology…',
-    'search.noResults': 'No results found.',
-    'search.typeArticle': 'Article',
-    'search.typeProject': 'Project',
-    'footer.links': 'Links',
-    'article.published': 'Published on',
-    'article.updated': 'Updated on',
-    'article.readingTime': '{n} min read',
-    'project.visit': 'Visit site',
-    'project.source': 'Source code',
+    skip: 'Skip to content',
+    menu: 'Menu',
+    close: 'Close',
+    navLabel: 'Main navigation',
+    nav: { projects: 'Projects', offer: 'Services', notes: 'Notes', about: 'About', cv: 'CV' },
+    switchLabel: 'FR',
+    switchTitle: 'Version française',
+    footerCta: 'A project, a rebuild, a role? Drop me a line.',
+    footerOpen: 'Open to conversations',
+    footerBased: 'Based in Tours, France',
+    newTab: '(opens in a new tab)',
+    photoSoon: 'Photo coming soon',
+    emailMe: 'Email me',
+    viewCv: 'View my CV',
+    allProjects: 'All projects',
+    backProjects: '← All projects',
+    nextProject: 'Next project',
+    visitSite: 'Visit the site',
+    caseLabels: { context: 'Context', problem: 'The problem', did: 'What I did', result: 'Outcome', stack: 'Stack' },
+    notFound: 'This page doesn\'t exist, or no longer does.',
+    backHome: 'Back to the home page',
+    proofsLabel: 'At a glance',
   },
 } as const;
+
+export const altLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr');
+
+/** Découpe un texte en paragraphes (séparés par une ligne vide). */
+export const paragraphs = (text: string): string[] => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+export function formatDate(date: Date, lang: Lang): string {
+  return date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+/** Temps de lecture estimé (200 mots par minute, 1 minute minimum). */
+export function readingTime(body: string): number {
+  return Math.max(1, Math.round(body.trim().split(/\s+/).filter(Boolean).length / 200));
+}

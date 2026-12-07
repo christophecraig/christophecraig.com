@@ -1,0 +1,16 @@
+---
+import { offerCardLabels, type Offer } from '../data/home';
+import type { Lang } from '../i18n/ui';
+interface Props { offer: Offer; lang: Lang }
+const { offer: o, lang } = Astro.props;
+const l = offerCardLabels[lang];
+---
+<article class="offer" data-reveal>
+  <span class="offer-dot" style={`background:var(--${o.color})`} aria-hidden="true"></span>
+  <h3 class="h3">{o.title}</h3>
+  <dl>
+    <div><dt>{l.who}</dt><dd>{o.who}</dd></div>
+    <div><dt>{l.get}</dt><dd>{o.get}</dd></div>
+    <div><dt>{l.ex}</dt><dd>{o.ex}</dd></div>
+  </dl>
+</article>

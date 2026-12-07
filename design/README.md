@@ -89,7 +89,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 ## Images
 
 - Captures en haute définition, mises en scène dans un cadre de navigateur ou de téléphone sur le pastel du projet, composées pour leur emplacement (SPEC § 11).
-- Photos de Christophe : emplacement neutre en `surface-sunk` avec un rayon `radius-lg` tant que le fichier n'existe pas.
+- Photos de Christophe (`src/assets/photos/`) : emplacement neutre en `surface-sunk` avec un rayon `radius-lg` tant que le fichier n'existe pas.
 - Pas d'image de banque, pas d'illustration générée.
 
 ## Composants
@@ -102,7 +102,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 | Wave | `cc-wave` + `--wave` | Séparateur ondulé |
 | Reveal | `cc-reveal` / `is-in` | Apparition à ressort |
 
-Les autres (en-tête, hero, bande de preuves, pied de page, carte d'offre, carte du Labo) seront dessinés à l'étape 3 et ajoutés ici.
+Les autres (en-tête, hero à bulles, bande de preuves, pied de page, carte d'offre, carte du Labo, emplacement photo) ont été dessinés dans les maquettes (`docs/refonte/maquettes/`) et intégrés dans `src/components/` ; leurs styles sont dans `src/styles/site.css`.
 
 ## Modifier la charte
 

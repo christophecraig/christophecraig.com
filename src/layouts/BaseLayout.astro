@@ -1,65 +1,89 @@
 ---
+import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/unbounded/latin-700.css';
+import '@fontsource/unbounded/latin-800.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-600.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-800.css';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-import { getLangFromUrl } from '../i18n/utils';
+import { altLang, ui, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang: Lang;
+  /** Titre de la page, sans le suffixe « · Christophe Craig » (ajouté ici), sauf si fullTitle. */
   title: string;
-  description?: string;
+  fullTitle?: boolean;
+  description: string;
+  /** Chemin de la même page dans l'autre langue. */
+  alt: string;
+  current?: 'projects' | 'offer' | 'notes' | 'about' | 'cv';
+  /** Couleur de la dernière section, reprise par la vague du pied de page. */
+  footerBg?: string;
   image?: string;
 }
 
-const { title, description = 'Christophe Craig — Développeur web', image } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { lang, title, fullTitle = false, description, alt, current, footerBg = 'surface', image } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} · Christophe Craig`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = new URL(alt, Astro.site);
+const other = altLang(lang);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/cc-ondes.svg" />
-    <link rel="canonical" href={canonicalURL.href} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang={lang} href={canonical.href} />
+    <link rel="alternate" hreflang={other} href={altUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fr' ? canonical : altUrl).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-    <meta name="generator" content={Astro.generator} />
-    {image && <meta property="og:image" content={image} />}
-    <meta property="og:title" content={title} />
+    <link rel="alternate" type="application/rss+xml" title="Christophe Craig · Notes" href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Christophe Craig" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <title>{title}</title>
-    <noscript><style>.cc-reveal { opacity: 1; transform: none; }</style></noscript>
+    <meta property="og:url" content={canonical.href} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="generator" content={Astro.generator} />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <Header />
-    <main class="flex-1 w-full page-container pb-16 sm:pb-24">
+  <body>
+    <a class="skip" href="#contenu">{ui[lang].skip}</a>
+    <Header lang={lang} current={current} alt={alt} />
+    <main id="contenu">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} bg={footerBg} />
     <script>
-      // Apparition au scroll (charte : classe cc-reveal, une seule fois, sections uniquement).
-      const sections = document.querySelectorAll<HTMLElement>('.cc-reveal');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        sections.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1 }
-        );
-        sections.forEach((el) => observer.observe(el));
+      // Menu mobile
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.getElementById('nav');
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+          btn.textContent = open ? btn.dataset.close! : btn.dataset.open!;
+        });
+      }
+      // Apparition à ressort (cc-reveal), une fois par élément ; le contenu reste visible sans JavaScript.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const els = document.querySelectorAll('[data-reveal]');
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { threshold: 0.12 });
+        els.forEach((el) => { el.classList.add('cc-reveal'); io.observe(el); });
       }
     </script>
   </body>

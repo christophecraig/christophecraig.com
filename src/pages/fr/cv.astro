@@ -1,20 +1,4 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { useTranslations } from '../../i18n/utils';
-
-const lang = 'fr';
-const t = useTranslations(lang);
-
-const cvContent = await import('../../data/cv-fr.md');
-const Content = cvContent.default;
+import CvView from '../../views/CvView.astro';
 ---
-
-<BaseLayout title={`${t('cv.title')} — Christophe Craig`}>
-  <header class="page-header flex flex-wrap items-center justify-between gap-6">
-    <h1 class="h1 page-title">{t('cv.title')}</h1>
-    <button type="button" class="cc-btn cc-btn--secondary no-print" onclick="window.print()">{t('cv.download')}</button>
-  </header>
-  <article class="cc-prose cv">
-    <Content />
-  </article>
-</BaseLayout>
+<CvView lang="fr" />

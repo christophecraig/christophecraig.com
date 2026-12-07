@@ -1,46 +1,23 @@
 ---
-import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
-import LanguageSwitcher from './LanguageSwitcher.astro';
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const pathname = Astro.url.pathname;
-
-const navItems = [
-  { href: getLocalizedPath('/realisations/', lang), label: t('nav.projects') },
-  { href: getLocalizedPath('/articles/', lang), label: t('nav.articles') },
-  { href: getLocalizedPath('/cv/', lang), label: t('nav.cv') },
-  { href: getLocalizedPath(lang === 'fr' ? '/recherche/' : '/search/', lang), label: t('nav.search') },
-].map((item) => ({
-  ...item,
-  current: pathname === item.href || pathname.startsWith(item.href) || `${pathname}/` === item.href,
-}));
+import { ui, routes, altLang, type Lang } from '../i18n/ui';
+import logo from '../../design/assets/monogramme/cc-bulle.svg?url';
+interface Props { lang: Lang; current?: 'projects' | 'offer' | 'notes' | 'about' | 'cv'; alt: string }
+const { lang, current, alt } = Astro.props;
+const t = ui[lang];
+const keys = ['projects', 'offer', 'notes', 'about', 'cv'] as const;
+const other = altLang(lang);
 ---
-
-<header class="cc-header"><div class="cc-header__inner">
-  <a class="cc-header__brand" href={getLocalizedPath('/', lang)}><img src="/cc-ondes.svg" alt="" width="32" height="32">Christophe Craig</a>
-  <button
-    type="button"
-    class="cc-btn cc-btn--ghost cc-header__menu"
-    id="cc-menu-toggle"
-    aria-expanded="false"
-    aria-controls="cc-nav"
-  >{t('nav.menu')}</button>
-  <nav class="cc-nav" id="cc-nav" aria-label={t('nav.label')}>
-    <ul>
-      {navItems.map(({ href, label, current }) => (
-        <li><a href={href} aria-current={current ? 'page' : undefined}>{label}</a></li>
-      ))}
-    </ul>
-    <LanguageSwitcher />
-  </nav>
-</div></header>
-
-<script>
-  const toggle = document.getElementById('cc-menu-toggle');
-  const nav = document.getElementById('cc-nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('is-open') ?? false;
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-</script>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href={routes.home[lang]}><img src={logo} alt="" width="44" height="44">Christophe Craig</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-open={t.menu} data-close={t.close}>{t.menu}</button>
+    <nav aria-label={t.navLabel}>
+      <ul class="nav" id="nav">
+        {keys.map((k) => (
+          <li><a href={routes[k][lang]} aria-current={k === current ? 'page' : undefined}>{t.nav[k]}</a></li>
+        ))}
+        <li><a class="lang" href={alt} hreflang={other} lang={other} title={t.switchTitle}>{t.switchLabel}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

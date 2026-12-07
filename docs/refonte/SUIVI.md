@@ -5,7 +5,7 @@
 
 ## Où on en est
 
-**Étape en cours :** 5, intégration.
+**Étape en cours :** 6, technique.
 **En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
@@ -16,7 +16,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **2. Charte v2** ⛔ (validée le 7 déc. 2026 ; [captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
 - [x] **3. Maquettes** ⛔ (validées le 7 déc. 2026 ; accueil = piste C) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [x] **4. Visuels** ([détail](visuels/README.md)) : captures réelles mises en scène pour Chez Dub!, Apprentis Agris et le carnet NZ ; schémas conservés pour les projets Welogin ; vidéos et photos en emplacements non bloquants.
-- [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
+- [x] **5. Intégration** : composants, pages FR/EN (accueil, projets et 4 études de cas, offre, notes, à propos, CV, 404), retrait des contenus abandonnés (Les Garçons Bouchers, Coinchette, recherche et Fuse.js, Articles), PDF du CV généré au build, redirections des anciennes adresses.
 - [ ] **6. Technique** : statistiques sans cookies (outil choisi par Christophe), SEO, Open Graph, performance.
 - [ ] **7. Notes** : collection, gabarits, RSS ; la section s'affiche à partir de 3 notes.
 - [ ] **8. Course à pied** : faisabilité Strava / Coros vérifiée et annoncée, puis intégration.
@@ -30,7 +30,7 @@ _Aucune pour l'instant._
 
 - [ ] État de la bascule PHP 8.5 (au retour de Christophe)
 - [ ] Page publique d'un client Welogin avec le plan de salle
-- [ ] Photos dans `public/images/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
+- [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
 - [ ] Témoignage du gérant de Chez Dub!
 - [ ] Vidéo en boucle du plan de salle (avec la page client)
 - [ ] Vidéo ou photo des écrans de Chez Dub!, à filmer sur place
@@ -74,6 +74,17 @@ _Aucune pour l'instant._
 | 2026-12-07 | Étape 4 : captures réelles de chezdub.fr, Apprentis Agris et nz-journal.netlify.app, mises en scène sur le pastel du projet (2400 × 1500) | Seuls projets dont le site est public |
 | 2026-12-07 | Plan de salle, migration PHP et cartes cadeaux gardent leur schéma SVG | Rien de public à capturer (application privée, code interne) ; plan de salle remplacé quand la page client arrive |
 | 2026-12-07 | Vidéos en boucle reportées en « À compléter plus tard » | Pas de source filmable aujourd'hui (page client absente, écrans Chez Dub! à filmer sur place) |
+| 2026-12-07 | Tailwind et PostCSS retirés : CSS repris tel quel des maquettes validées, sur les variables de la charte | Le préflight de Tailwind aurait modifié le rendu validé ; aucune classe utilitaire n'était utilisée |
+| 2026-12-07 | Polices auto-hébergées avec `@fontsource` (Unbounded 600 à 800, Nunito 400 à 800, sous-ensemble latin) | Charte : pas de Google Fonts sur le site |
+| 2026-12-07 | Pages minces par langue, une vue partagée par page ; textes FR/EN dans `src/data/` et les études de cas en Markdown (`src/content/projets/`) | Parité FR/EN garantie : une seule mise en page pour les deux langues |
+| 2026-12-07 | Adresses EN : `/en/projects/`, `/en/services/`, `/en/about/` ; FR : `/fr/projets/`, `/fr/offre/`, `/fr/a-propos/` ; anciennes adresses (`realisations`, `articles`, `recherche`, `search`) redirigées | Adresses lisibles dans chaque langue, sans liens morts |
+| 2026-12-07 | Photos déposées dans `src/assets/photos/` au lieu de `public/images/photos/` (écart avec SPEC § 11) | `astro:assets` ne peut générer les versions allégées que pour les images de `src/` ; la SPEC demande les deux |
+| 2026-12-07 | `chez-dub-ecran.jpg` et `portique.jpg` s'affichent seulement une fois déposées ; portrait et courses gardent un emplacement neutre | Des cadres vides en plein milieu d'une étude de cas faisaient chantier ; le portrait et les courses étaient dessinés dans les maquettes |
+| 2026-12-07 | Kindred : mention « Projet privé, sans lien » au lieu de « captures uniquement, données floutées » tant qu'aucune capture n'existe | Ne pas annoncer des captures absentes ; à rétablir avec les captures |
+| 2026-12-07 | Scènes réelles des Apprentis Agris et du carnet NZ en tête de leur carte du Labo | Visuels de l'étape 4 disponibles |
+| 2026-12-07 | CV PDF généré par pdfkit au build (A4, 2 pages, couleurs lues dans `tokens.json`) | Pas de navigateur à installer dans GitHub Actions |
+| 2026-12-07 | Espaces fines insécables ajoutées au build dans les pages FR (`integrations/typo-fr.mjs`) | Un « ? » ou un « : » se retrouvait seul en début de ligne |
+| 2026-12-07 | Section « On en parle ? » de l'À propos et page optionnelle « Mes outils » non intégrées | Absentes des maquettes validées ; le pied de page porte déjà l'appel au contact |
 
 ## Notes pour les étapes à venir
 

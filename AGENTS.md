@@ -1,6 +1,6 @@
 # Consignes pour les agents (Claude, Codex, Copilot…)
 
-Site personnel bilingue FR/EN de Christophe Craig : Astro 6, Tailwind CSS 3 (via PostCSS), contenu en Markdown. Gestionnaire de paquets : **pnpm**.
+Site personnel bilingue FR/EN de Christophe Craig : Astro 6, CSS sur les variables de la charte (pas de framework CSS depuis la refonte), contenu en Markdown. Gestionnaire de paquets : **pnpm**. Structure du code : voir [`README.md`](README.md).
 
 ## Refonte en cours : à lire en premier
 
@@ -10,7 +10,7 @@ Les sections ci-dessous décrivent l'état avant refonte. Elles restent valables
 
 ## Design : lecture obligatoire avant toute modification visuelle
 
-La charte graphique v2 (« crème, pastel et velours ») est dans [`design/`](design/README.md). **Elle fait autorité**, dans le cadre de `docs/refonte/SPEC.md`. Avant de toucher à un composant, une page, du CSS ou la config Tailwind :
+La charte graphique v2 (« crème, pastel et velours ») est dans [`design/`](design/README.md). **Elle fait autorité**, dans le cadre de `docs/refonte/SPEC.md`. Avant de toucher à un composant, une page ou du CSS :
 
 1. Lire `design/README.md` en entier (en particulier les « Règles non négociables »).
 2. Lire `design/components/<Nom>/README.md` du composant concerné et reprendre le balisage de `preview.html`.
@@ -29,4 +29,4 @@ Résumé des interdits (liste complète dans `design/README.md`) : pas de thème
 
 - Lancer la checklist « Vérification avant livraison » de `design/README.md`.
 - Lancer `pnpm build` sans erreur.
-- Mettre à jour les pages FR **et** EN (`src/pages/fr`, `src/pages/en`, `src/content/*/fr|en`).
+- Mettre à jour les contenus FR **et** EN (`src/data/*.ts`, `src/i18n/ui.ts`, `src/content/*/fr|en`). Les pages de `src/pages/fr` et `src/pages/en` sont minces : elles appellent une vue de `src/views/` avec leur langue.

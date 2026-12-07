@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cv } from '../data/cv';
+import { seo } from '../data/seo';
+import { routes, altLang, MAIL, LINKEDIN, GITHUB, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = cv[lang];
+---
+<BaseLayout lang={lang} title={seo[lang].cv.title} description={seo[lang].cv.description} alt={routes.cv[altLang(lang)]} current="cv">
+  <section class="wrap">
+    <div class="cv-top">
+      <div class="cv-id">
+        <h1 class="h1">{c.name}</h1>
+        <p>{c.headline}</p>
+        <p class="small">{c.location} · <a href={`mailto:${MAIL}`}>{MAIL}</a> · <a href={LINKEDIN}>LinkedIn</a> · <a href={GITHUB}>GitHub</a></p>
+      </div>
+      <a class="cc-btn cc-btn--primary" href={routes.cvPdf[lang]} download>{c.labels.download}</a>
+    </div>
+    <article class="sheet" data-reveal>
+      <p class="profile">{c.profile}</p>
+      <div>
+        <h2>{c.labels.experience}</h2>
+        {c.jobs.map((j) => (
+          <div class="job">
+            <h3>{j.title}</h3>
+            <p class="when">{j.when}</p>
+            {j.context && <p class="ctx">{j.context}</p>}
+            <ul>{j.items.map((it) => <li>{it.lead && <strong>{it.lead}</strong>}{it.text}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="side">
+        <section>
+          <h2>{c.labels.skills}</h2>
+          <p class="intro-skill">{c.skillsIntro}</p>
+          {c.skills.map((g) => <div class="chip-group"><p class="lvl">{g.level}</p><ul class="cc-tags">{g.items.map((s) => <li class="cc-tag">{s}</li>)}</ul></div>)}
+        </section>
+        <section>
+          <h2>{c.labels.education}</h2>
+          <ul class="plain">{c.education.map((e) => <li><strong>{e.title}</strong><br />{e.detail}</li>)}</ul>
+        </section>
+        <section>
+          <h2>{c.labels.languages}</h2>
+          <ul class="plain">{c.languages.map((l) => <li><strong>{l.name}</strong>{lang === 'fr' ? ' : ' : ': '}{l.level}</li>)}</ul>
+        </section>
+      </div>
+    </article>
+  </section>
+  <div style="height:var(--space-24)"></div>
+</BaseLayout>
