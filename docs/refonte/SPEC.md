@@ -49,11 +49,11 @@ N'utiliser que ces faits. **Ne jamais inventer de chiffre, de client, de résult
 
 Trame commune : **contexte · problème · ce que j'ai fait · résultat · stack**. Rédigées du point de vue produit et utilisateur, avec des faits.
 
-### 4.1 Réservation sur plan de salle (Welogin)
+### 4.1 Refonte du plan de salle de la boutique en ligne (Welogin)
 - Le grand public choisit et réserve sa place sur un plan de salle, dans la boutique en ligne d'un client Welogin. En production.
 - Christophe a conçu et développé le front : React, Next.js, [Konva](https://konvajs.org/) (canvas).
-- Contrainte : le back-end Laravel répond lentement à cause d'une architecture de base de données historique, quelle que soit la propreté du code.
-- Solution : une interface optimiste. La place est marquée réservée dès l'envoi de la requête ; en cas d'erreur (place déjà prise), l'interface recharge et affiche l'erreur. À sa connaissance, une première dans l'entreprise.
+- Cadre : refonte du plan de salle de la vente en ligne, dans le cadre de la nouvelle boutique en ligne Welogin (V3). Ne présenter que du positif sur le logiciel (demande de Christophe, 7 déc. 2026).
+- Solution : une interface optimiste, pour un retour instantané, sans aucun délai : la place est marquée réservée dès le clic, ce qui est le résultat dans la plupart des cas ; plus rarement (place déjà prise entre-temps), le plan se met à jour et le visiteur est prévenu.
 - Visuels : capture et vidéo d'une page publique d'un client. **La page sera fournie au retour de vacances de Christophe : prévoir un emplacement, ne pas bloquer.**
 
 ### 4.2 Migration PHP 7.2 → PHP 8.5 (Welogin)
@@ -151,7 +151,7 @@ Les Garçons Bouchers (abandonné), Coinchette, la page Recherche (et Fuse.js s'
 - « Log'in Informatique, éditeur de Welogin ». PHP 7.2 → **8.5** (et non 8.2).
 - Lignes Welogin (verbe + contexte + résultat) :
   - Pilote la migration de PHP 7.2 vers PHP 8.5 d'un SaaS utilisé par plus de 350 clients : deux branches maintenues en parallèle, bascule progressive des clients en production.
-  - Conçu et développé le front de la réservation sur plan de salle (React, Next.js, Konva), utilisée par le grand public ; interface optimiste pour masquer la latence d'un back-end historique.
+  - Refonte du plan de salle de la vente en ligne pour la nouvelle boutique (V3) : front conçu et développé en React, Next.js et Konva, utilisé par le grand public ; retour instantané au choix de place (interface optimiste).
   - Repris une branche cartes cadeaux ouverte depuis près d'un an, adaptée à la vente en ligne et livrée en production ; logique déplacée vers le service de commandes en Laravel et scripts cron migrés : moins d'appels, traitements plus rapides.
   - Conçu et développé la facturation électronique (Factur-X, Chorus Pro) dans un cadre réglementaire encore mouvant.
   - Référent des installations de contrôle d'accès (portiques, tripodes) chez les clients, et du support associé.
@@ -196,7 +196,7 @@ Repartir de zéro. La nouvelle charte remplace `design/` v1.0.3 : en faire la **
 - Rubriques : legacy et refontes, travailler avec l'IA pour de vrai, coulisses de projets, billets d'humeur.
 - Premiers sujets :
   1. Deux branches PHP en parallèle : basculer un SaaS vers PHP 8.5, client par client.
-  2. L'interface optimiste quand le back-end est lent : le cas du plan de salle.
+  2. L'interface optimiste : le cas du plan de salle de la boutique V3.
   3. Reprendre une branche ouverte depuis un an.
   4. La spécification que j'écris avant de lancer un agent IA.
   5. Ce que l'IA fait mal sur du code historique.

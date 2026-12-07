@@ -7,17 +7,17 @@ visual: seats
 visualAlt: "Schéma d'un plan de salle : des places libres, prises et sélectionnées"
 org: Welogin
 meta: Welogin · Front-end · En production
-title: Choisir sa place sur un plan de salle
-hook: Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps.
+title: "Refondre le plan de salle de la boutique en ligne"
+hook: "Dans le cadre de la nouvelle boutique en ligne Welogin (V3), la refonte du plan de salle de la vente en ligne."
 tags: [React, Next.js, Konva]
-seoTitle: Réservation sur plan de salle
-seoDescription: Un plan de salle interactif en React, Next.js et Konva, avec une interface optimiste pour masquer la latence d'un back-end historique.
-context: "Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Le grand public devait pouvoir choisir sa place sur un plan de salle et la réserver directement dans la boutique en ligne d'un client."
-problem: "Le back-end Laravel répond lentement. La cause est une architecture de base de données historique : même avec un code propre, une réservation prend du temps. Sur un plan de salle, ce délai se remarque tout de suite, parce que chaque clic attend une réponse."
+seoTitle: "Refonte du plan de salle de la boutique en ligne"
+seoDescription: "Refonte du plan de salle de la vente en ligne pour la nouvelle boutique Welogin (V3), en React, Next.js et Konva."
+context: "Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Welogin a développé une nouvelle version de sa boutique en ligne, la V3."
+problem: "Dans le cadre de cette nouvelle boutique, le plan de salle de la vente en ligne était à refaire : c'est là que le grand public choisit sa place et la réserve directement dans la boutique en ligne d'un client."
 did: |
-  J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. Plutôt que de faire attendre le visiteur, j'ai mis en place une interface optimiste : la place passe en « réservée » dès l'envoi de la requête.
+  J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva.
 
-  Si elle a été prise entre-temps par quelqu'un d'autre, l'interface recharge le plan et affiche l'erreur. À ma connaissance, c'était une première dans l'entreprise.
-result: "Le plan de salle est en production, utilisé par le grand public sur la boutique en ligne d'un client. Le clic a un effet immédiat, et le cas de la place déjà prise reste traité proprement."
+  J'ai choisi une interface optimiste, pour un retour instantané : la place passe en « réservée » dès le clic, sans aucun délai. Dans la plupart des cas, c'est exactement ce qui se passe, et le visiteur n'attend jamais. Si, plus rarement, quelqu'un d'autre a pris la place entre-temps, le plan se met à jour et le visiteur est prévenu.
+result: "Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Chaque clic a un retour instantané, et le cas plus rare de la place déjà prise est traité proprement."
 stack: [React, Next.js, Konva (canvas), API Laravel existante]
 ---

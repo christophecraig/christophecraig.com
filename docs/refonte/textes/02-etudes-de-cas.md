@@ -17,55 +17,55 @@ Libellés de la trame :
 
 ---
 
-## 4.1 Réservation sur plan de salle (Welogin)
+## 4.1 Refonte du plan de salle de la boutique en ligne (Welogin)
 
 ### Carte
 
-- **FR** · Titre : Choisir sa place sur un plan de salle · Accroche : Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps. · Étiquettes : React, Next.js, Konva
-- **EN** · Title: Choosing your seat on a seating plan · Summary: An interactive seating plan for the public that responds instantly, even when the server takes its time. · Tags: React, Next.js, Konva
+- **FR** · Titre : Refondre le plan de salle de la boutique en ligne · Accroche : Dans le cadre de la nouvelle boutique en ligne Welogin (V3), la refonte du plan de salle de la vente en ligne. · Étiquettes : React, Next.js, Konva
+- **EN** · Title: Rebuilding the seating plan for the online shop · Summary: Part of Welogin's new online shop (V3): a rebuild of the seating plan for online sales. · Tags: React, Next.js, Konva
 
 ### Page (FR)
 
-**Choisir sa place sur un plan de salle**
+**Refondre le plan de salle de la boutique en ligne**
 
 *Welogin · Front-end · En production*
 
 [Emplacement : capture et vidéo courte de la page publique d'un client Welogin, à fournir par Christophe.]
 
 **Contexte**
-Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Le grand public devait pouvoir choisir sa place sur un plan de salle et la réserver directement dans la boutique en ligne d'un client.
+Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Welogin a développé une nouvelle version de sa boutique en ligne, la V3.
 
 **Le problème**
-Le back-end Laravel répond lentement. La cause est une architecture de base de données historique : même avec un code propre, une réservation prend du temps. Sur un plan de salle, ce délai se remarque tout de suite, parce que chaque clic attend une réponse.
+Dans le cadre de cette nouvelle boutique, le plan de salle de la vente en ligne était à refaire : c'est là que le grand public choisit sa place et la réserve directement dans la boutique en ligne d'un client.
 
 **Ce que j'ai fait**
-J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. Plutôt que de faire attendre le visiteur, j'ai mis en place une interface optimiste : la place passe en « réservée » dès l'envoi de la requête. Si elle a été prise entre-temps par quelqu'un d'autre, l'interface recharge le plan et affiche l'erreur. À ma connaissance, c'était une première dans l'entreprise.
+J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. J'ai choisi une interface optimiste, pour un retour instantané : la place passe en « réservée » dès le clic, sans aucun délai. Dans la plupart des cas, c'est exactement ce qui se passe, et le visiteur n'attend jamais. Si, plus rarement, quelqu'un d'autre a pris la place entre-temps, le plan se met à jour et le visiteur est prévenu.
 
 **Résultat**
-Le plan de salle est en production, utilisé par le grand public sur la boutique en ligne d'un client. Le clic a un effet immédiat, et le cas de la place déjà prise reste traité proprement.
+Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Chaque clic a un retour instantané, et le cas plus rare de la place déjà prise est traité proprement.
 
 **Stack**
 React · Next.js · Konva (canvas) · API Laravel existante
 
 ### Page (EN)
 
-**Choosing your seat on a seating plan**
+**Rebuilding the seating plan for the online shop**
 
 *Welogin · Front end · In production*
 
 [Placeholder: screenshot and short video of a Welogin customer's public page, to be supplied by Christophe.]
 
 **Context**
-Welogin, built by Log'in Informatique, is ticketing and management software for tourism and culture: more than 350 customers, more than 950 points of sale and more than 240 online shops. Members of the public needed to choose a seat on a seating plan and book it straight from a customer's online shop.
+Welogin, built by Log'in Informatique, is ticketing and management software for tourism and culture: more than 350 customers, more than 950 points of sale and more than 240 online shops. Welogin built a new version of its online shop, V3.
 
 **The problem**
-The Laravel back end is slow to respond. The cause is a legacy database architecture: however clean the code, a booking takes time. On a seating plan that delay shows immediately, because every click waits for an answer.
+As part of the new shop, the online sales seating plan needed rebuilding: it's where members of the public choose a seat and book it straight from a customer's online shop.
 
 **What I did**
-I designed and built the front end in React and Next.js, drawing the plan on a canvas with Konva. Instead of making visitors wait, I built an optimistic interface: the seat shows as booked the moment the request is sent. If someone else grabbed it in the meantime, the plan reloads and displays the error. As far as I know, it was a first at the company.
+I rebuilt the seating plan for online sales. I designed and built the front end in React and Next.js, drawing the plan on a canvas with Konva. I chose an optimistic interface for instant feedback: the seat shows as booked the moment you click, with no delay at all. In most cases that's exactly what happens, so the visitor never waits. In the rarer case where someone else took the seat in the meantime, the plan updates and the visitor is told.
 
 **Outcome**
-The seating plan is live and used by the public on a customer's online shop. Clicks take effect instantly, and a seat that's already gone is still handled cleanly.
+The new seating plan is live in the V3 shop, used by the public on a customer's online shop. Every click gets instant feedback, and the rarer case of a seat that's already gone is handled cleanly.
 
 **Stack**
 React · Next.js · Konva (canvas) · existing Laravel API
