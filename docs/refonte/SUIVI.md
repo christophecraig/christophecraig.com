@@ -99,6 +99,13 @@ _Aucune pour l'instant._
 - **Étape 6, statistiques** : le carnet NZ utilise déjà **GoatCounter** (sans cookie). À ajouter aux options proposées à Christophe (Plausible, Umami, Cloudflare Web Analytics, GoatCounter).
 - **Étape 8, course à pied** : le carnet NZ synchronise déjà les courses Coros via le serveur MCP de Coros (OAuth 2.0, `netlify/functions/coros-sync.mjs`, toutes les 30 min, au plus 3 nouvelles courses par passage). Le site est statique (déployé sur un VPS) : il faudra soit une synchro au build, soit réutiliser les données du carnet. Limites à annoncer avant de promettre quoi que ce soit.
 
+## Étape 8 : faisabilité course à pied (vérifiée le 7 déc. 2026)
+
+- **Coros** : pas d'API publique classique. Le carnet NZ passe par le serveur MCP de Coros (OAuth 2.0, `mcp.coros.com`), avec un jeton de renouvellement réécrit après chaque usage dans Netlify Blobs (`netlify/lib/coros.mjs`). Le site est statique et construit par GitHub Actions : il n'a nulle part où garder ce jeton entre deux builds sans un service en plus.
+- **Carnet NZ** : expose ses courses en lecture publique (`/api/activities`), mais seulement celles du voyage (2 au 7 déc.). Pas une source durable.
+- **Strava** : depuis la mise à jour du contrat API, une application tierce ne peut afficher les données d'un sportif qu'à ce sportif ; le cas « mes propres courses sur mon site » n'est pas tranché officiellement (contrat 2026 sur strava.com/legal/api, discussions sur le forum développeurs). Même problème de jeton de renouvellement que Coros.
+- **Saisie manuelle** : un fichier de courses (nom, date, distance, chrono, lien éventuel) et les photos `course-*.jpg`. Aucune dépendance, rien qui casse.
+
 ## Relectures par sous-agent
 
 **Étape 1, textes (7 déc. 2026)**. Relecteur indépendant, sur SPEC § 2 à 9. Conclusions et suites :
