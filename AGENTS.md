@@ -2,6 +2,12 @@
 
 Site personnel bilingue FR/EN de Christophe Craig : Astro 6, Tailwind CSS 3 (via PostCSS), contenu en Markdown. Gestionnaire de paquets : **pnpm**.
 
+## Refonte en cours : à lire en premier
+
+Une refonte complète est lancée (décembre 2026). **[`docs/refonte/SPEC.md`](docs/refonte/SPEC.md) fait autorité sur tout ce qui suit dans ce fichier**, en particulier sur la charte « Entre deux rives », abandonnée à la demande de Christophe. L'avancement est dans [`docs/refonte/SUIVI.md`](docs/refonte/SUIVI.md), à mettre à jour à chaque commit. Le prompt de lancement est dans [`docs/refonte/PROMPT.md`](docs/refonte/PROMPT.md). Le travail se fait sur la branche `refonte` : un push sur `master` déploie en production.
+
+Les sections ci-dessous décrivent l'état avant refonte. Elles restent valables pour le processus (build, FR/EN, versionnage de la charte), mais pas pour les règles visuelles.
+
 ## Design : lecture obligatoire avant toute modification visuelle
 
 La charte graphique « Entre deux rives » est dans [`design/`](design/README.md). **Elle fait autorité.** Avant de toucher à un composant, une page, du CSS ou la config Tailwind :
