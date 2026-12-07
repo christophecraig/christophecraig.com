@@ -37,7 +37,7 @@ N'utiliser que ces faits. **Ne jamais inventer de chiffre, de client, de résult
 - Parcours :
   - **Log'in Informatique, éditeur de Welogin** (mi-2022 → aujourd'hui), développeur web. Welogin est un logiciel de billetterie et de gestion pour le tourisme et la culture. Chiffres publics de [welogin.fr](https://www.welogin.fr/) : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne.
   - **Freelance, auto-entrepreneur** (mi-2025 → aujourd'hui), en parallèle du salariat.
-  - **Web Genius, Nouvelle-Zélande** (début 2021 → mi-2022) : marketing web pour petites entreprises locales ; CSS, JavaScript, retouche photo.
+  - **Design and Implementation Support · Web Genius, Nouvelle-Zélande** (début 2021 → mi-2022 ; intitulé exact du poste, gardé en anglais dans les deux langues) : marketing web pour petites entreprises locales ; CSS, JavaScript, retouche photo.
   - **PMB Services, apprentissage** (2015 → 2019) : web concepteur (maquettes, intégration, Vue.js), puis développeur (PHP, MySQL, JS, Node.js).
   - **Formation** : CESI Alternance, titres RNCP Web Concepteur (2015-2017) et Responsable en Ingénierie des Logiciels (2017-2019).
 - Rôle réel chez Welogin : incidents et serveurs, refonte et portage de legacy, intégrations complexes (contrôle d'accès, paiement, facturation), estimations et cadrage, grosses features, corrections de bugs. Il propose des choix techniques qui sont adoptés. Il répond parfois à des clients quand personne d'autre ne le fait.

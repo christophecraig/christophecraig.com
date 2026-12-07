@@ -471,7 +471,7 @@ ${header('cv', 'CV')}
           <li><strong>Chez Dub!</strong> (bar à bière artisanale) : CMS sur mesure Strapi qui alimente le site public (Vue.js) et l'application des écrans du bar (Next.js) ; hébergement et infrastructure (VPS, Nginx, pm2). En production, utilisé tous les jours ; évolutions à la demande.</li>
           <li><strong>Les Apprentis Agris</strong> : mission en équipe avec un designer intégrateur et un chef de projet ; développement WordPress (plugin sur mesure, recherche à facettes, custom post types, droits par profil).</li>
         </ul></div>
-      <div class="job"><h3>Développeur web · Web Genius, Nouvelle-Zélande</h3><p class="when">Début 2021 → mi-2022</p><ul><li>Marketing web pour les petites entreprises locales : CSS, JavaScript, retouche photo.</li></ul></div>
+      <div class="job"><h3>Design and Implementation Support · Web Genius, Nouvelle-Zélande</h3><p class="when">Début 2021 → mi-2022</p><ul><li>Marketing web pour les petites entreprises locales : CSS, JavaScript, retouche photo.</li></ul></div>
       <div class="job"><h3>Web concepteur puis développeur · PMB Services (apprentissage)</h3><p class="when">2015 → 2019</p><ul><li>2015-2017 : web concepteur. Maquettes, intégration ; introduction de Vue.js avec une interface de planning interne (disponibilités et tâches de l'équipe de développement).</li><li>2017-2019 : développeur. PHP, MySQL, JavaScript, Node.js.</li></ul></div>
     </div>
     <div class="side">
