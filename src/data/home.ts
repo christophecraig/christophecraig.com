@@ -6,7 +6,7 @@ export type Block = 'block-forest' | 'block-sky' | 'block-pink' | 'block-lilac' 
 
 export const hero = {
   fr: {
-    eyebrow: 'Christophe Craig · Développeur full stack senior, orienté produit',
+    role: 'Développeur full stack senior, orienté produit.',
     before: 'Je transforme',
     messy: "le code que personne n'ose toucher",
     after: 'en produit qui avance.',
@@ -16,7 +16,7 @@ export const hero = {
     sticker: 'Tours · français · english · Tours · français · english · ',
   },
   en: {
-    eyebrow: 'Christophe Craig · Senior full stack developer, product-minded',
+    role: 'Senior full stack developer, product-minded.',
     before: 'I turn',
     messy: 'the code nobody dares touch',
     after: 'into a product that keeps moving.',
