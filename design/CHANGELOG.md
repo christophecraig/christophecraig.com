@@ -3,7 +3,9 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
-## [2.0.0] · 2026-12-07 · en attente de validation
+## [2.0.0] · 2026-12-07
+
+Validée par Christophe : palette, police Unbounded, monogramme « bulle » comme logo et favicon, toujours accompagné du nom.
 
 Nouvelle charte « crème, pastel et velours », qui remplace « Entre deux rives » (SPEC de la refonte, § 10).
 
@@ -18,7 +20,7 @@ Nouvelle charte « crème, pastel et velours », qui remplace « Entre deux rive
 - Typographie : `--font-display` (Unbounded, recommandée) et Nunito pour le texte ; 3 polices de titrage comparées (`type.candidates`) ; styles `display` et `stat`, tailles fluides.
 - Rayons 12, 20, 32 et 48px ; ombres douces superposées teintées de vert (`shadow-sm`, `-md`, `-lg`, `-bubble`, `-press`) ; durées `duration-slow` ; nouvelle famille `easing` (`ease-out`, `ease-spring`, `ease-squish`) ; `space-32`.
 - Composants v2 : Button, Tag, CaseCard, Wave, et la classe d'apparition `cc-reveal`.
-- Proposition de monogramme `cc-bulle.svg`.
+- Monogramme officiel `cc-bulle.svg` (logo et favicon), toujours accompagné du nom « Christophe Craig ».
 - Galerie réécrite : palette et contrastes, typographies comparées, formes, ombres, démonstrations d'animation.
 
 ### Modifié

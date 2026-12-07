@@ -52,7 +52,7 @@ const pairs = t.color.pairs.map(([fg, bg]) => {
 }).join('\n');
 
 const candidates = t.type.candidates.map((c, i) => `<article class="g-font${i === 0 ? ' g-font--pick' : ''}" style="--f:${esc(c.family)};--w:${c.weight};--ls:${c.letterSpacing};${c.variation ? `--v:${esc(c.variation)}` : ''}">
-  <p class="label g-font-name">${esc(c.name)}${i === 0 ? ' · recommandée' : ''}</p>
+  <p class="label g-font-name">${esc(c.name)}${i === 0 ? ' · retenue' : ' · écartée'}</p>
   <p class="g-font-hero">Je transforme le code que personne n'ose toucher en produit qui avance.</p>
   <p class="g-font-h2">Ce que je peux faire pour vous</p>
   <p class="g-font-stat">350+ <span>2015</span></p>
@@ -159,7 +159,7 @@ const gallery = `<!doctype html>
 <header class="g-head">
   <div class="g-wrap g-hero">
     <div>
-      <p class="label" style="color:var(--accent-inverse)">Charte ${esc(t.version)} · à valider</p>
+      <p class="label" style="color:var(--accent-inverse)">Charte ${esc(t.version)} · validée</p>
       <h1 class="h1">Crème, pastel et velours.</h1>
       <p class="lead">La nouvelle charte de christophecraig.com : fond crème, blocs pastel, gros arrondis et animations à ressort. Règles complètes dans le <a href="README.md">README</a>.</p>
     </div>
@@ -219,11 +219,11 @@ ${motion}
   </div>
 </div></section>
 <section class="g-band"><div class="g-wrap">
-  <h2 class="h2 g-h2">Monogramme (proposition)</h2>
+  <h2 class="h2 g-h2">Monogramme</h2>
   <div class="g-mono">
     <img src="assets/monogramme/cc-bulle.svg" alt="Monogramme CC bulle">
     <div>
-      <p class="g-intro" style="margin-bottom:0">Deux « c » épais et arrondis qui se chevauchent comme deux bulles, crème et citron sur le vert velours. Il remplace « Ondes » si vous le validez ; sinon on part sur le nom seul en titrage.</p>
+      <p class="g-intro" style="margin-bottom:0">Deux « c » épais et arrondis qui se chevauchent comme deux bulles, crème et citron sur le vert velours. C'est le logo et le favicon du site. Dans l'en-tête, il est toujours suivi du nom « Christophe Craig » en toutes lettres.</p>
       <div class="g-mono-sizes"><img src="assets/monogramme/cc-bulle.svg" alt="" width="64" height="64"><img src="assets/monogramme/cc-bulle.svg" alt="" width="32" height="32"><img src="assets/monogramme/cc-bulle.svg" alt="" width="16" height="16"></div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 # Charte graphique v2 : crème, pastel et velours
 
-> Version 2.0.0 · **en attente de validation par Christophe** (étape 2 de la refonte). Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
+> Version 2.0.0 · validée par Christophe le 7 décembre 2026. Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
 > Remplace la charte « Entre deux rives » (v1.0.3), abandonnée à la demande de Christophe. Cadre : [`docs/refonte/SPEC.md`](../docs/refonte/SPEC.md) § 10.
 
 Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image de départ : une basket en velours côtelé, avec une empeigne en pastels (vert forêt, bleu, rose, violet, jaune citron) et une semelle crème. On en garde les couleurs, les coutures, les ondulations et le côté « bulle » ; **jamais la marque** : aucune mention de Nike ni de chaussure sur le site.
@@ -57,9 +57,8 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 ## Typographie
 
 - **Titrage** : police arrondie, très grosse, interlettrage serré. Trois candidates comparées dans la galerie :
-  - **Unbounded** (recommandée, valeur par défaut de `--font-display`) : large, géométrique, arrondie. Présente sans être enfantine.
-  - **Fredoka** : la plus « bulle », risque de faire juvénile.
-  - **Fraunces Soft** : serif molle et rétro, mais crème + serif + vert est une combinaison très vue.
+  - **Unbounded**, retenue par Christophe : large, géométrique, arrondie. Présente sans être enfantine.
+  - Écartées : Fredoka (trop juvénile), Fraunces Soft (combinaison crème + serif + vert trop vue). Elles restent visibles dans la galerie pour mémoire.
 - **Texte courant** : Nunito (400 à 800), arrondie et très lisible.
 - **Code** : JetBrains Mono, pour le code uniquement.
 - Échelle : `display` jusqu'à 104px (hero seul), `h1` 64px, `h2` 44px, `h3` 22px, `stat` 64px (bande de preuves), `lead` 22px, `body` 18px, `small` 15px, `label` 14px, `button` 17px. Tailles fluides (`clamp`) détaillées dans `tokens.json`.
@@ -83,7 +82,8 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 
 ## Identité
 
-- Proposition de monogramme : [`assets/monogramme/cc-bulle.svg`](assets/monogramme/cc-bulle.svg), deux « c » épais qui se chevauchent comme deux bulles, crème et citron sur un carré velours arrondi. **À valider.** Lisible de 16px à 160px. Ne pas le recolorer.
+- Monogramme officiel : [`assets/monogramme/cc-bulle.svg`](assets/monogramme/cc-bulle.svg), deux « c » épais qui se chevauchent comme deux bulles, crème et citron sur un carré velours arrondi. C'est le logo et le favicon du site. Lisible de 16px à 160px. Ne pas le recolorer ni le déformer.
+- **Le nom « Christophe Craig » reste toujours visible** : dans l'en-tête, le monogramme est suivi du nom en toutes lettres (`font-display`, 600). Le monogramme seul n'est permis que pour le favicon et les très petites tailles.
 - Les monogrammes v1 (`cc-ondes.svg`, `cc-ligne-eau.svg`, `cc-deux-rives.svg`) sont archivés et ne sont plus utilisés.
 
 ## Images

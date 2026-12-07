@@ -5,15 +5,15 @@
 
 ## Où on en est
 
-**Étape en cours :** 2 terminée, ⛔ en attente de validation.
-**En attente de Christophe :** valider la charte v2 ([captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) et répondre aux questions ci-dessous. L'étape 3 (maquettes) commence après votre feu vert.
+**Étape en cours :** 3, maquettes (en cours).
+**En attente de Christophe :** rien pour l'instant.
 
 ## Étapes
 
 Chaque étape marquée ⛔ se termine par une validation de Christophe avant la suivante.
 
 - [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
-- [x] **2. Charte v2** ⛔ (livrée le 7 déc. 2026, en attente de validation) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
+- [x] **2. Charte v2** ⛔ (validée le 7 déc. 2026 ; [captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
 - [ ] **3. Maquettes** ⛔ : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
 - [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
@@ -24,9 +24,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-1. **Police de titrage** : Unbounded (recommandée), Fredoka ou Fraunces Soft ? Comparaison en haut de la galerie.
-2. **Monogramme** : la proposition « bulle » (deux c crème et citron sur velours) vous plaît-elle, ou préférez-vous le nom seul ?
-3. **Palette** : les cinq pastels et le vert velours vous conviennent-ils tels quels ?
+_Aucune pour l'instant._
 
 ## À compléter plus tard (non bloquant)
 
@@ -60,6 +58,8 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Composants v1 supprimés, 4 composants v2 de base (Button, Tag, CaseCard, Wave) ; les autres viendront avec les maquettes | Les maquettes de l'étape 3 décideront de leur forme |
 | 2026-12-07 | Galerie publiée comme page Claude en plus des captures découpées en morceaux | Animations testables sur téléphone ; captures pleine page trop hautes pour l'appli GitHub |
 | 2026-12-07 | AGENTS.md : section Design pointée sur la charte v2 | L'ancienne section interdisait les pastels |
+| 2026-12-07 | Charte v2 validée : Unbounded, monogramme « bulle » comme logo et favicon, palette telle quelle | Réponses de Christophe |
+| 2026-12-07 | Le nom « Christophe Craig » toujours visible à côté du monogramme dans l'en-tête | Demande de Christophe |
 
 ## Relectures par sous-agent
 
