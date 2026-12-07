@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { seo } from '../data/seo';
 import { notesUi } from '../data/notes';
 import { routes, altLang, formatDate, readingTime, type Lang } from '../i18n/ui';
-import { getNotes, noteSlug } from '../lib/content';
+import { getNotes, noteSlug, ogPath } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const n = notesUi[lang];
 const notes = await getNotes(lang);
 ---
-<BaseLayout lang={lang} title={seo[lang].notes.title} description={seo[lang].notes.description} alt={routes.notes[altLang(lang)]} current="notes">
+<BaseLayout lang={lang} title={seo[lang].notes.title} description={seo[lang].notes.description} alt={routes.notes[altLang(lang)]} current="notes" image={ogPath(lang, 'notes')}>
   <section class="page-hero">
     <div class="wrap">
       <h1 class="h1">{seo[lang].notes.title}</h1>

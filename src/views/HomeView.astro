@@ -10,14 +10,14 @@ import Labo from '../components/Labo.astro';
 import { offers, sections } from '../data/home';
 import { seo } from '../data/seo';
 import { routes, altLang, formatDate, ui, type Lang } from '../i18n/ui';
-import { getCases, getNotes, noteSlug } from '../lib/content';
+import { getCases, getNotes, noteSlug, ogPath } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = sections[lang];
 const cases = await getCases(lang);
 const notes = (await getNotes(lang)).slice(0, 3);
 ---
-<BaseLayout lang={lang} title={seo[lang].home.title} fullTitle description={seo[lang].home.description} alt={routes.home[altLang(lang)]}>
+<BaseLayout lang={lang} title={seo[lang].home.title} fullTitle description={seo[lang].home.description} alt={routes.home[altLang(lang)]} image={ogPath(lang, 'home')}>
   <HeroBubbles lang={lang} />
   <Wave color="surface-deep" />
   <Proofs lang={lang} />

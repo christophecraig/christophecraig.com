@@ -24,7 +24,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-_Aucune pour l'instant._
+- Outil de statistiques sans cookies (étape 6) : Cloudflare Web Analytics, Umami, GoatCounter ou Plausible. Question posée le 7 déc.
 
 ## À compléter plus tard (non bloquant)
 
@@ -85,6 +85,8 @@ _Aucune pour l'instant._
 | 2026-12-07 | CV PDF généré par pdfkit au build (A4, 2 pages, couleurs lues dans `tokens.json`) | Pas de navigateur à installer dans GitHub Actions |
 | 2026-12-07 | Espaces fines insécables ajoutées au build dans les pages FR (`integrations/typo-fr.mjs`) | Un « ? » ou un « : » se retrouvait seul en début de ligne |
 | 2026-12-07 | Section « On en parle ? » de l'À propos et page optionnelle « Mes outils » non intégrées | Absentes des maquettes validées ; le pied de page porte déjà l'appel au contact |
+| 2026-12-07 | Images Open Graph 1200 × 630 générées au build (satori + sharp), une par page et par langue, au pastel de la page ; scène réelle pour Chez Dub! | SPEC § 13 : une vraie image par page |
+| 2026-12-07 | Performance relevée : accueil ≈ 230 Ko (dont 143 Ko de polices), LCP < 0,2 s en local ; images en WebP et en différé sous la ligne de flottaison | Pages légères (SPEC § 13), rien à optimiser en urgence |
 
 ## Notes pour les étapes à venir
 

@@ -1,4 +1,5 @@
 ---
+import { ogPath } from '../lib/content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import { about } from '../data/about';
@@ -8,7 +9,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const a = about[lang];
 ---
-<BaseLayout lang={lang} title={seo[lang].about.title} description={seo[lang].about.description} alt={routes.about[altLang(lang)]} current="about">
+<BaseLayout lang={lang} title={seo[lang].about.title} description={seo[lang].about.description} alt={routes.about[altLang(lang)]} current="about" image={ogPath(lang, 'about')}>
   <section class="about-hero">
     <div class="wrap grid">
       <PhotoSlot file="portrait.jpg" alt={a.portraitAlt} lang={lang} class="portrait" widths={[360, 540, 720, 1080]} sizes="(max-width: 900px) 360px, 40vw" />

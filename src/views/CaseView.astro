@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseVisual from '../components/CaseVisual.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import { routes, altLang, ui, paragraphs } from '../i18n/ui';
-import { getCases, caseKey } from '../lib/content';
+import { getCases, caseKey, ogPath } from '../lib/content';
 interface Props { entry: CollectionEntry<'projets'> }
 const { entry } = Astro.props;
 const d = entry.data;
@@ -22,7 +22,7 @@ const rows: [string, string[]][] = [
   [t.caseLabels.did, paragraphs(d.did)],
 ];
 ---
-<BaseLayout lang={lang} title={d.seoTitle} description={d.seoDescription} alt={alt} current="projects">
+<BaseLayout lang={lang} title={d.seoTitle} description={d.seoDescription} alt={alt} current="projects" image={ogPath(lang, `projet-${caseKey(entry.id)}`)}>
   <section class="case-hero" style={`background:var(--${d.color})`}>
     <div class="wrap grid">
       <div>

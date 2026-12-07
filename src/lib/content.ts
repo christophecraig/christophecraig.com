@@ -14,3 +14,6 @@ export async function getNotes(lang: Lang) {
 }
 
 export const noteSlug = (id: string) => id.replace(/^(fr|en)\//, '');
+
+/** Image Open Graph d'une page (générée par src/pages/og/[lang]/[page].png.ts). */
+export const ogPath = (lang: Lang, page: string) => `/og/${lang}/${page}.png`;
