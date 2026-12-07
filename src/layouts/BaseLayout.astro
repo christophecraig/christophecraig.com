@@ -8,6 +8,15 @@ import '@fontsource/nunito/latin-600.css';
 import '@fontsource/nunito/latin-700.css';
 import '@fontsource/nunito/latin-800.css';
 import '../styles/global.css';
+// Fichiers des polices, préchargés dans le <head> (mêmes fichiers que ceux des @font-face ci-dessus).
+import f0 from '@fontsource/unbounded/files/unbounded-latin-600-normal.woff2?url';
+import f1 from '@fontsource/unbounded/files/unbounded-latin-700-normal.woff2?url';
+import f2 from '@fontsource/unbounded/files/unbounded-latin-800-normal.woff2?url';
+import f3 from '@fontsource/nunito/files/nunito-latin-400-normal.woff2?url';
+import f4 from '@fontsource/nunito/files/nunito-latin-500-normal.woff2?url';
+import f5 from '@fontsource/nunito/files/nunito-latin-600-normal.woff2?url';
+import f6 from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url';
+import f7 from '@fontsource/nunito/files/nunito-latin-800-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { altLang, ui, UMAMI, type Lang } from '../i18n/ui';
@@ -36,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alt, Astro.site);
 const other = altLang(lang);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const fontFiles = [f0, f1, f2, f3, f4, f5, f6, f7];
 ---
 
 <!doctype html>
@@ -44,6 +54,26 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    {fontFiles.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <script is:inline>
+      // Pas de texte dans une police de secours : la page reste masquée jusqu'à ce que les polices
+      // du site soient chargées (3 s au plus). Sans JavaScript, la classe n'est jamais posée.
+      (function () {
+        var d = document.documentElement;
+        if (!document.fonts || !document.fonts.load) return;
+        d.classList.add('wf');
+        var faces = ['600 1em Unbounded', '700 1em Unbounded', '800 1em Unbounded', '400 1em Nunito', '500 1em Nunito', '600 1em Nunito', '700 1em Nunito', '800 1em Nunito'];
+        var show = function () { d.classList.remove('wf'); };
+        setTimeout(show, 3000);
+        // Ce script passe avant la feuille de style : on attend que ses @font-face soient déclarés
+        // (sinon fonts.load se résout tout de suite, sans rien charger), puis que les fichiers arrivent.
+        var wait = function () {
+          if (document.fonts.size < faces.length) return setTimeout(wait, 20);
+          Promise.all(faces.map(function (f) { return document.fonts.load(f); })).then(show, show);
+        };
+        wait();
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
