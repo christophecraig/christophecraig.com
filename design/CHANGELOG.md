@@ -1,7 +1,29 @@
-# Changelog — charte « Entre deux rives »
+# Changelog de la charte graphique
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
+
+## [2.0.0] · 2026-12-07 · en attente de validation
+
+Nouvelle charte « crème, pastel et velours », qui remplace « Entre deux rives » (SPEC de la refonte, § 10).
+
+### Retiré
+- Tous les tokens de couleur v1 (`surface-tint`, `surface-soft`, `surface-inverse`) et la règle « que des bleus ».
+- Instrument Sans ; l'ombre unique `shadow-hover`.
+- Les 12 composants v1 (`Button`, `Link`, `Tag`, `SearchInput`, `ProjectCard`, `ArticleCard`, `SectionHeading`, `Header`, `LanguageSwitcher`, `Hero`, `Prose`, `Footer`) : ils seront redessinés à l'étape 3.
+- Le monogramme Ondes comme identité officielle (fichier conservé, archivé).
+
+### Ajouté
+- 18 couleurs : crème, lait, semelle, cinq blocs pastel (forêt, ciel, rose, lilas, citron), velours, encres, citron sur velours, focus violet. Paires de contraste vérifiées au build (`color.pairs`), qui échoue sous le seuil AA.
+- Typographie : `--font-display` (Unbounded, recommandée) et Nunito pour le texte ; 3 polices de titrage comparées (`type.candidates`) ; styles `display` et `stat`, tailles fluides.
+- Rayons 12, 20, 32 et 48px ; ombres douces superposées teintées de vert (`shadow-sm`, `-md`, `-lg`, `-bubble`, `-press`) ; durées `duration-slow` ; nouvelle famille `easing` (`ease-out`, `ease-spring`, `ease-squish`) ; `space-32`.
+- Composants v2 : Button, Tag, CaseCard, Wave, et la classe d'apparition `cc-reveal`.
+- Proposition de monogramme `cc-bulle.svg`.
+- Galerie réécrite : palette et contrastes, typographies comparées, formes, ombres, démonstrations d'animation.
+
+### Modifié
+- `name` et `version` de `tokens.json` (version en SemVer).
+- `container` passe à 1240px, `measure` à 66ch.
 
 ## [1.0.3] — 2026-12-06
 

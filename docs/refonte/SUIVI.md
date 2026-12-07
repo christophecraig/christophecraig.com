@@ -5,15 +5,15 @@
 
 ## Où on en est
 
-**Étape en cours :** 2, charte v2 (en cours).
-**En attente de Christophe :** rien pour l'instant.
+**Étape en cours :** 2 terminée, ⛔ en attente de validation.
+**En attente de Christophe :** valider la charte v2 ([captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) et répondre aux questions ci-dessous. L'étape 3 (maquettes) commence après votre feu vert.
 
 ## Étapes
 
 Chaque étape marquée ⛔ se termine par une validation de Christophe avant la suivante.
 
 - [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
-- [ ] **2. Charte v2** ⛔ : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
+- [x] **2. Charte v2** ⛔ (livrée le 7 déc. 2026, en attente de validation) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
 - [ ] **3. Maquettes** ⛔ : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
 - [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
@@ -24,7 +24,9 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-_Aucune pour l'instant._
+1. **Police de titrage** : Unbounded (recommandée), Fredoka ou Fraunces Soft ? Comparaison en haut de la galerie.
+2. **Monogramme** : la proposition « bulle » (deux c crème et citron sur velours) vous plaît-elle, ou préférez-vous le nom seul ?
+3. **Palette** : les cinq pastels et le vert velours vous conviennent-ils tels quels ?
 
 ## À compléter plus tard (non bloquant)
 
@@ -53,6 +55,11 @@ _Aucune pour l'instant._
 | 2026-12-07 | Vue.js chez PMB : introduit via une interface de planning interne de l'équipe de développement | Réponse de Christophe |
 | 2026-12-07 | CV : ligne discrète « Aussi pratiqué en entreprise » (Symfony, Slim, CakePHP, MariaDB, GitLab CI, Rundeck/Ansible) ; React Native retiré | Christophe hésitait ; utile pour l'offre de reprise et les mots-clés des recruteurs. Réversible |
 | 2026-12-07 | Date « avant fin 2026 » de la bascule PHP non citée | Objectif trop proche ; état réel attendu au retour de Christophe |
+| 2026-12-07 | Charte v2.0.0 : fond crème, 5 blocs pastel (un par projet), vert velours + citron pour les moments forts, focus violet | SPEC § 10 ; tous les contrastes texte ≥ 4,5:1, vérifiés au build |
+| 2026-12-07 | Titrage Unbounded par défaut (à valider), texte Nunito, 3 polices comparées | Arrondie et présente sans faire enfantin |
+| 2026-12-07 | Composants v1 supprimés, 4 composants v2 de base (Button, Tag, CaseCard, Wave) ; les autres viendront avec les maquettes | Les maquettes de l'étape 3 décideront de leur forme |
+| 2026-12-07 | Galerie publiée comme page Claude en plus des captures découpées en morceaux | Animations testables sur téléphone ; captures pleine page trop hautes pour l'appli GitHub |
+| 2026-12-07 | AGENTS.md : section Design pointée sur la charte v2 | L'ancienne section interdisait les pastels |
 
 ## Relectures par sous-agent
 
