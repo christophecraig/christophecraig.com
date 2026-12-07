@@ -278,6 +278,7 @@ img.photo { display: block; width: 100%; height: auto; border-radius: var(--radi
 @media (max-width: 900px) { .about-hero .portrait { max-width: 360px; } }
 .wide-photo { margin-top: var(--space-8); }
 .run-slots img.photo { aspect-ratio: 1; object-fit: cover; }
+.run-credit { grid-column: 1 / -1; color: var(--ink); }
 .nowrap { white-space: nowrap; }
 
 /* ---------- Note ---------- */

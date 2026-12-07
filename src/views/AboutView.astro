@@ -43,6 +43,7 @@ const a = about[lang];
           <h2 class="h2">{a.runTitle}</h2>
           <div class="run-slots">
             {[1, 2, 3].map((n) => <PhotoSlot file={`course-${n}.jpg`} alt={a.runAlt} lang={lang} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
+            <p class="note run-credit">{a.runCredit}</p>
           </div>
         </div>
         <Races lang={lang} />

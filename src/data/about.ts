@@ -22,6 +22,7 @@ export const about = {
     portiqueAlt: 'Un portique de contrôle d\'accès installé chez un client',
     runTitle: 'Quand je ne code pas, je cours',
     runAlt: 'Christophe pendant une course à pied',
+    runCredit: 'Photo du WAI2K : Brent Robinson',
   },
   en: {
     h1: "Hi, I'm Christophe.",
@@ -43,5 +44,6 @@ export const about = {
     portiqueAlt: 'An access control gate installed at a customer site',
     runTitle: "When I'm not coding, I'm running",
     runAlt: 'Christophe out on a run',
+    runCredit: 'WAI2K photo: Brent Robinson',
   },
 } satisfies Record<Lang, unknown>;
