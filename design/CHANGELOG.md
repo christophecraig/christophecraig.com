@@ -3,6 +3,13 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
+## [2.1.0] · 2026-12-07
+
+Validée par Christophe à la recette.
+
+### Ajouté
+- Token `focus-inverse` (#F5EC8E, la valeur de `accent-inverse`) : anneau de focus sur `surface-deep`. Le violet `focus` n'y atteint que 1,2:1. Paire `focus-inverse` / `surface-deep` contrôlée au build.
+
 ## [2.0.0] · 2026-12-07
 
 Validée par Christophe : palette, police Unbounded, monogramme « bulle » comme logo et favicon, toujours accompagné du nom.

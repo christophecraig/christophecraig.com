@@ -18,7 +18,7 @@ export const cv: Record<Lang, Cv> = {
     headline: 'Développeur full stack senior, orienté produit',
     location: 'Tours, France · sur site ou à distance',
     labels: { profile: 'Profil', experience: 'Expérience', skills: 'Compétences', education: 'Formation', languages: 'Langues', download: 'Télécharger le CV (PDF)', contact: 'Contact' },
-    profile: "Dans le web depuis 2015. Je reprends des applications existantes et je les fais avancer : migrations, refontes, intégrations complexes. Je sais avancer sans spécifications, et je touche aussi au matériel, du code jusqu'au portique installé chez le client. Français natif, anglais courant après deux ans en Nouvelle-Zélande.",
+    profile: "Dans le web depuis 2015. Je reprends des applications existantes et je les fais avancer : migrations, refontes, intégrations complexes. Je sais avancer sans spécifications : on les définit ensemble. Je touche aussi au matériel, du code jusqu'au portique installé chez le client. Français natif, anglais courant après deux ans en Nouvelle-Zélande.",
     jobs: [
       {
         title: "Développeur web · Log'in Informatique, éditeur de Welogin", when: "Mi-2022 → aujourd'hui",
@@ -69,7 +69,7 @@ export const cv: Record<Lang, Cv> = {
     headline: 'Senior full stack developer, product-minded',
     location: 'Tours, France · on site or remote',
     labels: { profile: 'Profile', experience: 'Experience', skills: 'Skills', education: 'Education', languages: 'Languages', download: 'Download CV (PDF)', contact: 'Contact' },
-    profile: "Building for the web since 2015. I take over existing applications and move them forward: migrations, rebuilds, complex integrations. I'm comfortable working without a spec, and I also work with hardware, from the codebase to the turnstile installed on site. Native French speaker, fluent in English after two years in New Zealand.",
+    profile: "Building for the web since 2015. I take over existing applications and move them forward: migrations, rebuilds, complex integrations. I'm comfortable working without a spec: we define it together. I also work with hardware, from the codebase to the turnstile installed on site. Native French speaker, fluent in English after two years in New Zealand.",
     jobs: [
       {
         title: "Web developer · Log'in Informatique, maker of Welogin", when: 'Mid-2022 to present',

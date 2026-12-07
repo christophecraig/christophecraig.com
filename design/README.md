@@ -1,6 +1,6 @@
 # Charte graphique v2 : crème, pastel et velours
 
-> Version 2.0.0 · validée par Christophe le 7 décembre 2026. Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
+> Version 2.1.0 · validée par Christophe le 7 décembre 2026. Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
 > Remplace la charte « Entre deux rives » (v1.0.3), abandonnée à la demande de Christophe. Cadre : [`docs/refonte/SPEC.md`](../docs/refonte/SPEC.md) § 10.
 
 Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image de départ : une basket en velours côtelé, avec une empeigne en pastels (vert forêt, bleu, rose, violet, jaune citron) et une semelle crème. On en garde les couleurs, les coutures, les ondulations et le côté « bulle » ; **jamais la marque** : aucune mention de Nike ni de chaussure sur le site.
@@ -12,7 +12,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 **TOUJOURS**
 - N'utiliser que les tokens : `var(--block-sky)`, `var(--space-6)`, `var(--radius-lg)`… Aucune valeur hexadécimale ni px arbitraire dans le code des pages.
 - Texte en `ink` sur toutes les surfaces claires et tous les blocs pastel ; en `ink-inverse` sur `surface-deep`.
-- Anneau de focus visible : 3px plein `focus` (violet), décalé de 2px, sur chaque élément interactif.
+- Anneau de focus visible : 3px plein `focus` (violet), décalé de 2px, sur chaque élément interactif ; `focus-inverse` (citron) sur `surface-deep`.
 - Liens identifiables : soulignés dans le texte, en `accent`.
 - Respecter `prefers-reduced-motion` : plus aucun mouvement, tout apparaît directement.
 - HTML sémantique, un seul `h1` par page, contenus FR **et** EN.
@@ -48,6 +48,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 | Action sur velours | `accent-inverse` | #F5EC8E | Citron |
 | Filets | `line` / `line-strong` | #E8D9B5 / #7A8279 | Couture / Couture forte |
 | Focus | `focus` | #5B3F99 | Violet |
+| Focus sur velours | `focus-inverse` | #F5EC8E | Citron |
 
 - **Un pastel par projet**, repris partout où le projet apparaît (carte, page, fond des captures) : plan de salle = ciel, migration PHP = forêt, cartes cadeaux = citron, Chez Dub! = rose, Labo et Offre = lilas.
 - Proportions d'une page : environ 60 % crème, 30 % blocs pastel, 10 % velours (pied de page, bande de preuves). Au plus un bloc `surface-deep` en plus du pied de page.

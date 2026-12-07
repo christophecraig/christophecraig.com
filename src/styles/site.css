@@ -319,5 +319,5 @@ img.photo { display: block; width: 100%; height: auto; border-radius: var(--radi
   .races td:nth-child(3) .r-place { display: inline; margin-left: var(--space-1); }
 }
 
-/* Anneau de focus sur fond velours : accent-inverse (le violet accent y est illisible). */
-.velvet :focus-visible { outline-color: var(--accent-inverse); }
+/* Anneau de focus sur fond velours (charte 2.1.0). */
+.velvet :focus-visible { outline-color: var(--focus-inverse); }
