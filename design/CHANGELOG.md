@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
+## [2.1.1] · 2026-12-07
+
+### Modifié
+- `display` (titre du hero) : `clamp(44px, 7vw, 104px)` → `clamp(40px, min(5.2vw, 9.5vh), 76px)`. Trop gros sur un ordinateur portable, où il ne tenait pas en hauteur (retour de Christophe après la mise en ligne). La taille suit désormais aussi la hauteur de la fenêtre.
+
 ## [2.1.0] · 2026-12-07
 
 Validée par Christophe à la recette.

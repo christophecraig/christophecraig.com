@@ -1,4 +1,4 @@
-/* Christophe Craig · Charte v2 2.1.0 · généré depuis tokens.json par scripts/build.mjs : ne pas modifier à la main */
+/* Christophe Craig · Charte v2 2.1.1 · généré depuis tokens.json par scripts/build.mjs : ne pas modifier à la main */
 :root {
   --surface: #FBF4E4;
   --surface-raised: #FFFDF8;
@@ -51,7 +51,7 @@
   --font-sans: "Nunito", "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
-.display { font-family: var(--font-display); font-size: clamp(44px, 7vw, 104px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.display { font-family: var(--font-display); font-size: clamp(40px, min(5.2vw, 9.5vh), 76px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
 .h1 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
 .h2 { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
 .h3 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
