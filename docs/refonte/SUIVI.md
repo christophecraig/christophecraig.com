@@ -6,7 +6,7 @@
 ## Où on en est
 
 **Étape en cours :** 3 terminée, ⛔ en attente de validation.
-**En attente de Christophe :** choisir la piste de l'accueil et valider les maquettes ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
+**En attente de Christophe :** valider la piste C de l'accueil ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
 
 ## Étapes
 
@@ -24,8 +24,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-1. **Accueil** : piste A « Affiche » (titre géant qui se remet en ordre) ou piste B « Papier bulle » (feuille de bulles à éclater) ? Un mélange est possible.
-2. **Retours** sur les pages étude de cas, Offre, À propos et CV.
+1. **Accueil** : la piste C « Bulles en ordre » (fusion de A et B, proposée après vos retours) vous convient-elle ?
 
 ## À compléter plus tard (non bloquant)
 
@@ -65,6 +64,8 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Visuels des projets en schémas provisoires dans un cadre de navigateur | Les vraies captures arrivent à l'étape 4 |
 | 2026-12-07 | CV : mention « Tours » retirée sous Log'in Informatique | Le lieu de l'entreprise n'est pas dans la SPEC |
 | 2026-12-07 | Captures mobiles des maquettes en @2x (et non @3x) | Poids du dépôt ; @3x réservé aux captures de projets (SPEC § 11) |
+| 2026-12-07 | Pages étude de cas, Offre, À propos et CV validées | Réponse de Christophe |
+| 2026-12-07 | Accueil : piste C « Bulles en ordre », fusion de A (titre géant) et B (esthétique des bulles) ; le papier bulle seul est abandonné | Retours de Christophe : A semblait immobile (animation unique trop courte, survol absent sur téléphone), B jolie mais sans utilité |
 
 ## Relectures par sous-agent
 

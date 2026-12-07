@@ -158,6 +158,74 @@ ${footer('surface')}
 </body>
 </html>`);
 
+// ---------- Accueil, piste C : « Bulles en ordre » (fusion de A et B) ----------
+const cssC = `
+.hero-c { padding: var(--space-16) 0 var(--space-24); }
+.hero-c .eyebrow { font: 700 17px/1.4 var(--font-sans); color: var(--ink-muted); margin-bottom: var(--space-6); }
+.hero-c h1 { max-width: 15ch; line-height: 1.14; }
+.hero-c .bw { display: inline-block; position: relative; padding: 0; margin: 0; border: 0; font: inherit; letter-spacing: inherit; color: inherit; background: transparent; border-radius: var(--radius-pill); cursor: default; transition: transform var(--duration-slow) var(--ease-spring), padding var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out); }
+.hero-c .messy .bw { padding: 0 0.16em; background: var(--c); box-shadow: inset 0 0.06em 0 rgba(255,255,255,0.6), inset 0 -0.07em 0 rgba(31,77,58,0.12), 0 0.08em 0.2em rgba(31,77,58,0.16); transform: translate(var(--x), var(--y)) rotate(var(--r)); cursor: pointer; animation: float 3.2s var(--ease-out) infinite alternate; animation-delay: var(--d); }
+.hero-c .messy .bw:hover { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.06); }
+.hero-c .messy .bw.done { padding: 0; background: transparent; box-shadow: none; transform: none; animation: pop var(--duration-slow) var(--ease-squish); cursor: default; }
+@keyframes float { to { translate: 0 -0.06em; } }
+@keyframes pop { 0% { scale: 1.18; } 40% { scale: 0.92; } 100% { scale: 1; } }
+.hero-c .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-6); min-height: 48px; font: 700 16px/1.3 var(--font-sans); color: var(--ink-muted); }
+.hero-c .tools button { border: 0; background: var(--surface-raised); color: var(--ink); font: 800 15px/1 var(--font-sans); border-radius: var(--radius-pill); padding: var(--space-3) var(--space-4); min-height: 44px; cursor: pointer; box-shadow: inset 0 0 0 2px var(--line-strong), var(--shadow-sm); }
+.hero-c .tools [hidden] { display: none; }
+.hero-c .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); align-items: end; margin-top: var(--space-8); }
+.hero-c .lead { max-width: 54ch; }
+.hero-c .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+.hero-c .sticker { position: relative; width: 168px; height: 168px; border-radius: 50%; background: var(--block-lilac); box-shadow: var(--shadow-bubble); transform: rotate(-10deg); }
+.hero-c .sticker svg { width: 100%; height: 100%; display: block; }
+.hero-c .sticker img { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 20px; box-shadow: var(--shadow-sm); }
+@media (max-width: 720px) { .hero-c .row { grid-template-columns: minmax(0, 1fr); } .hero-c .sticker { width: 132px; height: 132px; justify-self: end; margin-top: calc(-1 * var(--space-8)); } .hero-c .sticker img { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 15px; } }
+@media (prefers-reduced-motion: reduce) { .hero-c .bw { transition: none; animation: none !important; } .hero-c .messy .bw { transform: none; } }
+`;
+const cSeeds = [[-4, 6, -5, 'block-sky'], [3, -8, 4, 'block-lemon'], [-2, 5, 3, 'block-pink'], [5, -4, -6, 'block-lilac'], [-6, 7, 4, 'block-forest'], [4, -6, -3, 'block-sky']];
+write('accueil-c.html', `${head('Accueil, piste C · Maquette', cssC)}
+${header('', 'Accueil, piste C « Bulles en ordre » (fusion A + B)')}
+<section class="hero-c" aria-labelledby="t-hero">
+  <div class="wrap">
+    <p class="eyebrow">Christophe Craig · Développeur full stack senior, orienté produit</p>
+    <h1 class="display" id="t-hero">Je transforme <span class="messy" id="messy">${tangled.map((w, i) => `<button type="button" class="bw" tabindex="-1" style="--x:${cSeeds[i][0]}px;--y:${cSeeds[i][1]}px;--r:${cSeeds[i][2]}deg;--c:var(--${cSeeds[i][3]});--d:-${i * 0.4}s">${w}</button>`).join(' ')}</span> en produit qui avance.</h1>
+    <div class="tools" aria-live="polite"><span id="hint">Touchez une bulle pour remettre le code en ordre.</span><button type="button" id="redo" hidden>Remettre le désordre</button></div>
+    <div class="row">
+      <div>
+        <p class="lead">Depuis 2015, je conçois et modernise des applications web, de la billetterie utilisée par plus de 350 structures aux outils sur mesure de commerces de quartier. Basé à Tours, je travaille en français et en anglais.</p>
+        <div class="ctas"><a class="cc-btn cc-btn--primary" href="mailto:${MAIL}">M'écrire</a><a class="cc-btn cc-btn--secondary" href="cv.html">Voir mon CV</a></div>
+      </div>
+      <div class="sticker" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="18" fill="var(--ink)"><textPath href="#circ" textLength="470" lengthAdjust="spacing">Tours · français · english · Tours · français · english · </textPath></text></svg><img src="../../../design/assets/monogramme/cc-bulle.svg" alt=""></div>
+    </div>
+  </div>
+</section>
+${wave('surface-deep')}
+${homeBody(false)}
+${footer('surface')}
+<script>
+{
+  // Interaction signature : les mots en bulles éclatent un à un et se remettent en ordre.
+  const box = document.getElementById('messy');
+  const words = [...box.querySelectorAll('.bw')];
+  const hint = document.getElementById('hint');
+  const redo = document.getElementById('redo');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  const check = () => { if (words.every((w) => w.classList.contains('done'))) { hint.hidden = true; redo.hidden = false; } };
+  const pop = (w) => { if (!w.classList.contains('done')) { w.classList.add('done'); check(); } };
+  const auto = () => { timers.forEach(clearTimeout); timers = words.map((w, i) => setTimeout(() => pop(w), 2600 + i * 450)); };
+  const mess = () => { words.forEach((w) => w.classList.remove('done')); hint.hidden = false; redo.hidden = true; auto(); };
+  if (reduce) { box.classList.remove('messy'); hint.hidden = true; }
+  else {
+    box.addEventListener('click', (e) => { const w = e.target.closest('.bw'); if (w) pop(w); });
+    redo.addEventListener('click', mess);
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(auto); io.disconnect(); } });
+    io.observe(box);
+  }
+}
+</script>
+</body>
+</html>`);
+
 // ---------- Étude de cas : plan de salle ----------
 const cssCase = `
 .case-hero { background: var(--block-sky); border-radius: 0 0 var(--radius-xl) var(--radius-xl); padding: var(--space-12) 0 var(--space-16); }
@@ -422,6 +490,7 @@ ${footer('surface')}
 // ---------- Sommaire ----------
 const pages = [
   ['accueil-a.html', 'Accueil, piste A « Affiche »', 'Titre géant ; « le code que personne n\'ose toucher » arrive en désordre et se remet en ordre (et se rebrouille au survol).', 'block-pink'],
+  ['accueil-c.html', 'Accueil, piste C « Bulles en ordre »', 'Fusion de A et B, recommandée : les mots du titre sont des bulles en désordre ; touchées (ou toutes seules), elles éclatent et se remettent en ordre.', 'block-lemon'],
   ['accueil-b.html', 'Accueil, piste B « Papier bulle »', 'Titre plus sobre à gauche, une feuille de papier bulle à éclater à droite ; cartes de projets en quinconce.', 'block-sky'],
   ['projet.html', 'Étude de cas', 'Le plan de salle, sur son bloc ciel : contexte, problème, ce que j\'ai fait, résultat, stack.', 'block-forest'],
   ['offre.html', 'Offre', 'Les trois offres en détail, la méthode, les tarifs et le contact.', 'block-lemon'],
