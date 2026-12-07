@@ -1,0 +1,9 @@
+---
+import NoteView from '../../../views/NoteView.astro';
+import { getNotes, noteSlug } from '../../../lib/content';
+export async function getStaticPaths() {
+  return (await getNotes('fr')).map((entry) => ({ params: { slug: noteSlug(entry.id) }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<NoteView entry={entry} />

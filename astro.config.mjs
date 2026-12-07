@@ -30,6 +30,8 @@ export default defineConfig({
     locales: ['fr', 'en'],
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
+  // Pas de coloration Shiki : ses thèmes imposent des couleurs hors charte (fond sombre par défaut).
+  markdown: { syntaxHighlight: false },
   redirects: { '/': '/fr/', ...old },
   integrations: [
     typoFr(),

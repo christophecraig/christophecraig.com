@@ -5,7 +5,7 @@
 
 ## Où on en est
 
-**Étape en cours :** 7, notes.
+**Étape en cours :** 8, course à pied.
 **En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
@@ -18,7 +18,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **4. Visuels** ([détail](visuels/README.md)) : captures réelles mises en scène pour Chez Dub!, Apprentis Agris et le carnet NZ ; schémas conservés pour les projets Welogin ; vidéos et photos en emplacements non bloquants.
 - [x] **5. Intégration** : composants, pages FR/EN (accueil, projets et 4 études de cas, offre, notes, à propos, CV, 404), retrait des contenus abandonnés (Les Garçons Bouchers, Coinchette, recherche et Fuse.js, Articles), PDF du CV généré au build, redirections des anciennes adresses.
 - [x] **6. Technique** : Umami Cloud branché et activé, SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
-- [ ] **7. Notes** : collection, gabarits, RSS ; la section s'affiche à partir de 3 notes.
+- [x] **7. Notes** : collection, gabarits (liste, page de note), RSS, section « Notes récentes » de l'accueil à partir de 3 notes, modèle `src/content/notes/_modele.md`. Aucune note rédigée.
 - [ ] **8. Course à pied** : faisabilité Strava / Coros vérifiée et annoncée, puis intégration.
 - [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail, `pnpm build`, fusion de `refonte` dans `master`.
 
@@ -90,6 +90,9 @@ _Aucune pour l'instant._
 | 2026-12-07 | Performance relevée : accueil ≈ 230 Ko (dont 143 Ko de polices), LCP < 0,2 s en local ; images en WebP et en différé sous la ligne de flottaison | Pages légères (SPEC § 13), rien à optimiser en urgence |
 | 2026-12-07 | Scènes recomposées : cadre du téléphone corrigé (bord droit de 36 px contre 12 px à gauche) | Retour de Christophe : la capture mobile paraissait resserrée |
 | 2026-12-07 | Statistiques : Umami Cloud, script chargé seulement quand l'identifiant est renseigné et seulement sur christophecraig.com | Choix de Christophe ; rien ne part depuis les builds locaux ou de prévisualisation |
+| 2026-12-07 | Notes : brouillons (`draft: true`) visibles en local seulement ; traduction liée par le même nom de fichier ; image de partage commune aux notes | Christophe relit avant publication (SPEC § 12) |
+| 2026-12-07 | Coloration syntaxique désactivée dans le Markdown | Les thèmes Shiki imposent des couleurs hors charte (fond sombre par défaut) |
+| 2026-12-07 | Gabarit vérifié avec 3 notes de test temporaires, retirées avant le commit | L'agent ne rédige pas de notes |
 
 ## Notes pour les étapes à venir
 

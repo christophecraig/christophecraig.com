@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { notesUi } from '../data/notes';
+import { routes, altLang, formatDate, readingTime } from '../i18n/ui';
+import { getNotes, noteSlug, ogPath } from '../lib/content';
+interface Props { entry: CollectionEntry<'notes'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const lang = d.lang;
+const n = notesUi[lang];
+const other = altLang(lang);
+// Traduction : une note du même nom de fichier dans l'autre langue, sinon la liste des notes.
+const twin = (await getNotes(other)).find((x) => noteSlug(x.id) === noteSlug(entry.id));
+const alt = twin ? `${routes.notes[other]}${noteSlug(twin.id)}/` : routes.notes[other];
+const { Content } = await render(entry);
+---
+<BaseLayout lang={lang} title={d.title} description={d.description} alt={alt} current="notes" image={ogPath(lang, 'notes')}>
+  <article class="note-page">
+    <div class="wrap">
+      <a class="crumb" href={routes.notes[lang]}>← {n.all}</a>
+      <p class="small">{formatDate(d.date, lang)} · {n.rubriques[d.rubrique]} · {readingTime(entry.body ?? '')} {n.minutes}</p>
+      <h1 class="h1">{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <div class="prose note-body"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>
