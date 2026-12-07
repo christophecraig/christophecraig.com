@@ -271,9 +271,9 @@ ${header('projets', 'Étude de cas (plan de salle)')}
       <h2>Le problème</h2>
       <div class="prose" data-reveal><p>Dans le cadre de cette nouvelle boutique, le plan de salle de la vente en ligne était à refaire : c'est là que le grand public choisit sa place et la réserve directement dans la boutique en ligne d'un client.</p></div>
       <h2>Ce que j'ai fait</h2>
-      <div class="prose" data-reveal><p>J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva.</p><p>Le choix d'une place s'affiche immédiatement : elle passe en « réservée » dès le clic (interface optimiste). Si quelqu'un d'autre l'a prise entre-temps, le plan se met à jour et le visiteur est prévenu. À ma connaissance, c'était une première dans l'entreprise.</p></div>
+      <div class="prose" data-reveal><p>J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva.</p><p>J'ai choisi une interface optimiste, pour un retour instantané : la place passe en « réservée » dès le clic, sans aucun délai. Dans la plupart des cas, c'est exactement ce qui se passe, et le visiteur n'attend jamais. Si, plus rarement, quelqu'un d'autre a pris la place entre-temps, le plan se met à jour et le visiteur est prévenu. À ma connaissance, c'était une première dans l'entreprise.</p></div>
       <h2>Résultat</h2>
-      <div class="result prose" data-reveal><p>Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Le choix de place est immédiat, et le cas de la place déjà prise est traité proprement.</p></div>
+      <div class="result prose" data-reveal><p>Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Chaque clic a un retour instantané, et le cas plus rare de la place déjà prise est traité proprement.</p></div>
       <h2>Stack</h2>
       <ul class="cc-tags"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva (canvas)</li><li class="cc-tag">API Laravel existante</li></ul>
     </div>
@@ -460,7 +460,7 @@ ${header('cv', 'CV')}
       <div class="job"><h3>Développeur web · Log'in Informatique, éditeur de Welogin</h3><p class="when">Mi-2022 → aujourd'hui</p><p class="ctx">Logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne.</p>
         <ul>
           <li>Pilote la migration de PHP 7.2 vers PHP 8.5 d'un SaaS utilisé par plus de 350 clients : deux branches maintenues en parallèle, bascule progressive des clients en production.</li>
-          <li>Refonte du plan de salle de la vente en ligne pour la nouvelle boutique (V3) : front conçu et développé en React, Next.js et Konva, utilisé par le grand public ; choix de place instantané.</li>
+          <li>Refonte du plan de salle de la vente en ligne pour la nouvelle boutique (V3) : front conçu et développé en React, Next.js et Konva, utilisé par le grand public ; retour instantané au choix de place (interface optimiste).</li>
           <li>Repris une branche cartes cadeaux ouverte depuis près d'un an, adaptée à la vente en ligne et livrée en production ; logique déplacée vers le service de commandes en Laravel et scripts cron migrés : moins d'appels, traitements plus rapides.</li>
           <li>Conçu et développé la facturation électronique (Factur-X, Chorus Pro) dans un cadre réglementaire encore mouvant.</li>
           <li>Référent des installations de contrôle d'accès (portiques, tripodes) chez les clients, et du support associé.</li>
