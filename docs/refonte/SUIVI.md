@@ -17,7 +17,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **3. Maquettes** ⛔ (validées le 7 déc. 2026 ; accueil = piste C) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [x] **4. Visuels** ([détail](visuels/README.md)) : captures réelles mises en scène pour Chez Dub!, Apprentis Agris et le carnet NZ ; schémas conservés pour les projets Welogin ; vidéos et photos en emplacements non bloquants.
 - [x] **5. Intégration** : composants, pages FR/EN (accueil, projets et 4 études de cas, offre, notes, à propos, CV, 404), retrait des contenus abandonnés (Les Garçons Bouchers, Coinchette, recherche et Fuse.js, Articles), PDF du CV généré au build, redirections des anciennes adresses.
-- [x] **6. Technique** : Umami Cloud branché (en attente de l'identifiant du site), SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
+- [x] **6. Technique** : Umami Cloud branché et activé, SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
 - [ ] **7. Notes** : collection, gabarits, RSS ; la section s'affiche à partir de 3 notes.
 - [ ] **8. Course à pied** : faisabilité Strava / Coros vérifiée et annoncée, puis intégration.
 - [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail, `pnpm build`, fusion de `refonte` dans `master`.
@@ -32,7 +32,7 @@ _Aucune pour l'instant._
 - [ ] Page publique d'un client Welogin avec le plan de salle
 - [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
 - [ ] Témoignage du gérant de Chez Dub!
-- [ ] Identifiant du site Umami Cloud à coller dans `UMAMI.websiteId` (`src/i18n/ui.ts`) : les statistiques démarrent au build suivant
+- [x] Identifiant du site Umami Cloud renseigné (7 déc.) ; statistiques actives dès la mise en ligne
 - [ ] Vidéo en boucle du plan de salle (avec la page client)
 - [ ] Vidéo ou photo des écrans de Chez Dub!, à filmer sur place
 - [ ] Captures de Kindred (application privée)
