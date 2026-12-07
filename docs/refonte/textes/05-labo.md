@@ -16,13 +16,13 @@ Section plus discrète de l'accueil : des cartes plus petites, sans page dédié
 
 ## Carnet de bord NZ
 
-- **FR** · Le carnet de bord de mon voyage en Nouvelle-Zélande, publié sur Netlify. · Étiquettes : Netlify · [Lien : à confirmer par Christophe]
-- **EN** · My travel journal from New Zealand, published on Netlify. · Tags: Netlify · [Link: to be confirmed by Christophe]
+- **FR** · Le carnet de bord de mon voyage en Nouvelle-Zélande, publié sur Netlify. · Étiquettes : Netlify · Lien : [Voir le carnet](https://nz-journal.netlify.app)
+- **EN** · My travel journal from New Zealand, published on Netlify. · Tags: Netlify · Link: [Read the journal](https://nz-journal.netlify.app)
 
 ## Les outils du magasin de mes parents
 
-- **FR** · Pour le magasin de mes parents : une liste de courses partagée, une caisse OSPOS et une boutique WooCommerce. · Étiquettes : OSPOS, WooCommerce
-- **EN** · For my parents' shop: a shared shopping list, an OSPOS till system and a WooCommerce shop. · Tags: OSPOS, WooCommerce
+- **FR** · Pour le magasin de mes parents : une caisse OSPOS et une boutique WooCommerce. Nous sommes partis de logiciels libres, que nous avons forkés : j'ai participé à l'installation et à la configuration, j'en ai codé une partie, et j'assure un peu de maintenance et de nouvelles fonctionnalités. · Étiquettes : OSPOS, WooCommerce, logiciels libres
+- **EN** · For my parents' shop: an OSPOS till system and a WooCommerce shop. We started from open-source software and forked it: I helped install and configure it, wrote part of the code, and still handle some maintenance and new features. · Tags: OSPOS, WooCommerce, open source
 
 > « Le kit pédagogique des métiers de l'agriculture » vient de l'ancien site : à vérifier.
-> Les étiquettes techniques de la liste de courses et du carnet de bord sont à compléter : la spécification ne précise pas leur stack.
+> Stack du carnet de bord à compléter. Adresse `nz-journal.netlify.app` à vérifier par Christophe.

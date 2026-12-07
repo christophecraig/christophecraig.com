@@ -68,7 +68,7 @@ Pour les commerces, artisans, bars et restaurants. Un site qui présente votre a
 
 **Des outils sur mesure pour votre commerce**
 Pour les commerces qui ont un besoin précis qu'aucun logiciel du marché ne couvre bien. Écrans d'affichage, back-office, outils de caisse ou de stock : je pars de votre façon de travailler, pas l'inverse.
-*Exemples : les écrans du bar Chez Dub!, et les outils du magasin de mes parents (liste de courses partagée, caisse OSPOS, boutique WooCommerce).*
+*Exemples : les écrans du bar Chez Dub!, et les outils du magasin de mes parents (caisse OSPOS et boutique WooCommerce, forkées à partir de logiciels libres).*
 
 **Reprendre et moderniser votre application**
 Pour les PME et les startups qui ont une application ancienne, difficile à faire évoluer. Je la reprends et je la modernise par étapes, sans arrêter ce qui fonctionne. Le code historique ne me fait pas peur : c'est même ce que je préfère.
@@ -82,7 +82,7 @@ For shops, tradespeople, bars and restaurants. A website that presents your busi
 
 **Custom tools for your shop**
 For shops and small businesses with a specific need that off-the-shelf software doesn't quite cover. Display screens, back offices, till or stock tools: I start from the way you work, not the other way round.
-*Examples: the screens at Chez Dub!, and the tools for my parents' shop (a shared shopping list, an OSPOS till, a WooCommerce shop).*
+*Examples: the screens at Chez Dub!, and the tools for my parents' shop (an OSPOS till and a WooCommerce shop, forked from open-source software).*
 
 **Taking over and modernising your application**
 For SMEs and start-ups with an older application that's become hard to change. I take it over and modernise it step by step, without breaking what already works. Legacy code doesn't scare me; it's actually my favourite kind of work.

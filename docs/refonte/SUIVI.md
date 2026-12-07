@@ -24,14 +24,11 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-1. **Titre du hero** : piste A, B ou C (voir `textes/01-accueil.md`) ? Ma recommandation : A. Les trois seront de toute façon testées en maquette.
-2. **Carnet de bord NZ** (Labo) : faut-il mettre un lien public vers le site ? Et quelle stack citer ?
-3. **Outils du magasin de vos parents** : les avez-vous développés, installés ou configurés ? Quel type de magasin ? (Le texte reste neutre en attendant.)
-4. **Chez Dub!** : le bar gère-t-il ses contenus seul depuis la mise en ligne ? Peut-on parler de « bar de quartier » ?
-5. **Les Apprentis Agris** : la phrase « le kit pédagogique des métiers de l'agriculture » (ancien site) est-elle juste ?
-6. **CV** : chez PMB, avez-vous introduit Vue.js ou l'avez-vous adopté ? Faut-il remettre Symfony, Slim, CakePHP, React Native, MariaDB, GitLab CI, Rundeck/Ansible, absents des trois niveaux de compétences ?
-7. **Course à pied** : le titre « Quand je ne code pas, je cours » vous va-t-il ?
-8. **Anglais** : anglais britannique choisi (cibles NZ, AU, UK). D'accord ?
+1. **Carnet de bord NZ** : l'adresse `https://nz-journal.netlify.app` est-elle la bonne ? Quelle stack citer ?
+2. **Chez Dub!** : le bar gère-t-il ses contenus seul depuis la mise en ligne ? Peut-on parler de « bar de quartier » ?
+3. **Les Apprentis Agris** : la phrase « le kit pédagogique des métiers de l'agriculture » (ancien site) est-elle juste ?
+4. **CV** : chez PMB, avez-vous introduit Vue.js ou l'avez-vous adopté ? Faut-il remettre Symfony, Slim, CakePHP, React Native, MariaDB, GitLab CI, Rundeck/Ansible, absents des trois niveaux de compétences ?
+5. **Course à pied** : le titre « Quand je ne code pas, je cours » vous va-t-il ?
 
 ## À compléter plus tard (non bloquant)
 
@@ -51,6 +48,10 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Anglais britannique ; nav EN « Projects · Services · Notes · About · CV » | Recruteurs visés en NZ, AU, UK |
 | 2026-12-07 | Pas de mention de la fin de support de PHP 7.2 dans l'étude de cas | Relecture : pouvait se lire comme une critique de Welogin |
 | 2026-12-07 | « Sans spécifications » formulé comme un goût personnel (« partir d'un besoin encore flou ») | Relecture : risque de lecture comme critique de la gestion de projet |
+| 2026-12-07 | Titre du hero : piste A, « Je transforme le code que personne n'ose toucher en produit qui avance. » | Réponse de Christophe |
+| 2026-12-07 | Anglais britannique confirmé | Réponse de Christophe |
+| 2026-12-07 | Carnet de bord NZ affiché avec lien public | Réponse de Christophe |
+| 2026-12-07 | Outils du magasin : OSPOS et WooCommerce forkés de logiciels libres (installation, configuration, code, maintenance) ; liste de courses retirée | Réponse de Christophe |
 | 2026-12-07 | Date « avant fin 2026 » de la bascule PHP non citée | Objectif trop proche ; état réel attendu au retour de Christophe |
 
 ## Relectures par sous-agent

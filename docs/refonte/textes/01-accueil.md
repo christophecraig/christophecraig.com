@@ -32,7 +32,7 @@ Lien d'évitement (accessibilité) : « Aller au contenu » / "Skip to content".
 
 Avec la piste B, le surtitre se réduit à « Christophe Craig » pour ne pas répéter l'intitulé.
 
-Ma recommandation : **A**. C'est la plus singulière, elle parle aux trois publics (le legacy pour les PME, le produit pour les recruteurs, « qui avance » pour la direction) et elle se prête à une interaction signature (du code brouillé qui se remet en ordre, par exemple).
+**Choix de Christophe (7 déc.) : A.** Ma recommandation était aussi A : c'est la plus singulière, elle parle aux trois publics (le legacy pour les PME, le produit pour les recruteurs, « qui avance » pour la direction) et elle se prête à une interaction signature (du code brouillé qui se remet en ordre, par exemple).
 
 ### Sous-titre
 
