@@ -74,6 +74,7 @@ Le contenu des cartes est dans [`02-etudes-de-cas.md`](02-etudes-de-cas.md).
 - **FR** : Ce que je peux faire pour vous · Sur devis. Créneaux limités, en parallèle de mon poste.
 - **EN** : What I can do for you · Priced on request. Limited availability alongside my full-time role.
 - Lien : « Voir l'offre en détail » / "See the services in detail".
+- Phrase à côté du lien (ajoutée en maquette) : « Un besoin qui ne rentre dans aucune case ? Décrivez-le-moi quand même. » / "Got a need that doesn't fit any of these? Tell me about it anyway."
 
 Le contenu des cartes est dans [`03-offre.md`](03-offre.md).
 

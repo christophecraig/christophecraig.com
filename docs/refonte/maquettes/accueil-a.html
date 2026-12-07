@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- Généré par docs/refonte/maquettes/_build.mjs : ne pas modifier à la main. -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Accueil, piste A · Maquette</title>
+<link rel="icon" href="../../../design/assets/monogramme/cc-bulle.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<link rel="stylesheet" href="../../../design/components/bundle.css">
+<link rel="stylesheet" href="maquettes.css">
+<style>
+
+.hero-a { padding: var(--space-16) 0 var(--space-24); }
+.hero-a .eyebrow { font: 700 17px/1.4 var(--font-sans); color: var(--ink-muted); margin-bottom: var(--space-6); }
+.hero-a h1 { max-width: 15ch; }
+.hero-a .tw { display: inline-block; padding: 0 0.04em; transition: transform var(--duration-slow) var(--ease-spring); border-radius: 0.12em; }
+.hero-a .tw { --hl: transparent; background: linear-gradient(transparent 30%, var(--hl) 30% 86%, transparent 86%); }
+.hero-a .tangle .tw { --hl: var(--block-pink); }
+.hero-a .tangle .tw:nth-child(3n+1) { --hl: var(--block-sky); }
+.hero-a .tangle .tw:nth-child(3n+2) { --hl: var(--block-lemon); }
+.hero-a .tangle .tw { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.hero-a .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); align-items: end; margin-top: var(--space-12); }
+.hero-a .lead { max-width: 54ch; }
+.hero-a .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+.sticker { width: 168px; height: 168px; border-radius: 50%; background: var(--block-lilac); display: grid; place-items: center; box-shadow: var(--shadow-bubble); transform: rotate(-10deg); transition: transform var(--duration-slow) var(--ease-spring); }
+.sticker:hover { transform: rotate(20deg) scale(1.05); }
+.sticker svg { width: 100%; height: 100%; }
+.sticker { position: relative; }
+.sticker img { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 20px; box-shadow: var(--shadow-sm); }
+
+@media (max-width: 720px) { .hero-a .row { grid-template-columns: minmax(0, 1fr); } .sticker { width: 132px; height: 132px; justify-self: end; margin-top: calc(-1 * var(--space-8)); } .sticker img { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 15px; } }
+@media (prefers-reduced-motion: reduce) { .hero-a .tw, .sticker { transition: none; } .hero-a .tangle .tw { transform: none; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="mq-bar"><span>Maquette · Accueil, piste A « Affiche »</span><a href="index.html">Toutes les maquettes</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="accueil-a.html"><img src="../../../design/assets/monogramme/cc-bulle.svg" alt="" width="44" height="44">Christophe Craig</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Navigation principale">
+      <ul class="nav" id="nav">
+        <li><a href="projet.html">Projets</a></li>
+        <li><a href="offre.html">Offre</a></li>
+        <li><a href="#">Notes</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a class="lang" href="#" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="hero-a" aria-labelledby="t-hero">
+  <div class="wrap">
+    <p class="eyebrow">Christophe Craig · Développeur full stack senior, orienté produit</p>
+    <h1 class="display" id="t-hero">Je transforme <span class="tangle" id="tangle"><span class="tw" style="--x:-4px;--y:6px;--r:-5deg">le</span> <span class="tw" style="--x:3px;--y:-8px;--r:4deg">code</span> <span class="tw" style="--x:-2px;--y:5px;--r:3deg">que</span> <span class="tw" style="--x:5px;--y:-4px;--r:-6deg">personne</span> <span class="tw" style="--x:-6px;--y:7px;--r:4deg">n'ose</span> <span class="tw" style="--x:4px;--y:-6px;--r:-3deg">toucher</span></span> en produit qui avance.</h1>
+    <div class="row">
+      <div>
+        <p class="lead">Depuis 2015, je conçois et modernise des applications web, de la billetterie utilisée par plus de 350 structures aux outils sur mesure de commerces de quartier. Basé à Tours, je travaille en français et en anglais.</p>
+        <div class="ctas"><a class="cc-btn cc-btn--primary" href="mailto:contact@christophecraig.com">M'écrire</a><a class="cc-btn cc-btn--secondary" href="cv.html">Voir mon CV</a></div>
+      </div>
+      <div class="sticker" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="18" fill="var(--ink)"><textPath href="#circ" textLength="470" lengthAdjust="spacing">Tours · français · english · Tours · français · english · </textPath></text></svg><img src="../../../design/assets/monogramme/cc-bulle.svg" alt=""></div>
+    </div>
+  </div>
+</section>
+<svg class="cc-wave" style="--wave:var(--surface-deep);display:block;margin-top:-1px" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V40 H0Z" fill="currentColor"/></svg>
+
+<section class="velvet" aria-label="En bref">
+  <div class="wrap">
+    <ul class="proofs">
+      <li><span class="stat">2015</span><span>Dans le web depuis</span></li>
+      <li><span class="stat">350+</span><span>Clients sur le SaaS que je développe</span></li>
+      <li><span class="stat">FR · EN</span><span>2 ans en Nouvelle-Zélande</span></li>
+      <li><span class="stat stat--word">Du code au portique</span><span>Jusqu'au portique installé chez le client</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="t-projets">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-projets">Projets</h2><p>Quatre projets utilisés en production, racontés du côté de ceux qui s'en servent. <a href="projet.html">Tous les projets</a></p></div>
+    <div class="cases">
+<a class="cc-case" href="projet.html" style="--case:var(--block-sky)" data-reveal>
+  <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma d'un plan de salle : des places libres, prises et sélectionnées">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <rect x="140" y="30" width="280" height="40" rx="20" fill="var(--surface-sunk)"/>
+  <text x="280" y="56" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-muted)">Scène</text>
+  <rect x="52" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="96" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="212" y="96" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="316" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="212" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="164" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="164" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="198" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="198" width="28" height="24" rx="8" fill="var(--accent)"/><rect x="396" y="198" width="28" height="24" rx="8" fill="var(--accent)"/><rect x="436" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="316" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="396" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="516" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/>
+  <g transform="translate(52 306)"><rect width="150" height="40" rx="20" fill="var(--accent)"/><text x="75" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-inverse)">2 places</text></g>
+</svg></div><span class="placeholder-tag">Visuel provisoire</span></div>
+  <span class="cc-case-body">
+    <span class="small">Welogin</span>
+    <span class="h3">Choisir sa place sur un plan de salle</span>
+    <span class="case-hook">Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps.</span>
+    <ul class="cc-tags case-tags"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva</li></ul>
+  </span>
+</a>
+<a class="cc-case" href="projet.html" style="--case:var(--block-forest)" data-reveal>
+  <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma de deux branches maintenues en parallèle, 7.2 et 8.5, avec des clients qui passent de l'une à l'autre">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <path d="M40 120 H520" stroke="var(--line-strong)" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <path d="M40 240 H520" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 120 C 160 120, 160 240, 200 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M260 120 C 300 120, 300 240, 340 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M400 120 C 440 120, 440 240, 480 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="80" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="160" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="240" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="320" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="400" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="480" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/>
+  <circle cx="80" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="200" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="280" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="340" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="420" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="480" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/>
+  <g font-family="Unbounded, sans-serif" font-weight="700" font-size="22"><text x="40" y="92" fill="var(--ink-muted)">PHP 7.2</text><text x="40" y="294" fill="var(--accent)">PHP 8.5</text></g>
+</svg></div><span class="placeholder-tag">Visuel provisoire</span></div>
+  <span class="cc-case-body">
+    <span class="small">Welogin</span>
+    <span class="h3">Faire passer un SaaS de PHP 7.2 à PHP 8.5</span>
+    <span class="case-hook">Une migration client par client, sans grand soir, sur un logiciel utilisé par plus de 350 clients.</span>
+    <ul class="cc-tags case-tags"><li class="cc-tag">PHP</li><li class="cc-tag">Migration</li><li class="cc-tag">Serveurs</li></ul>
+  </span>
+</a>
+<a class="cc-case" href="projet.html" style="--case:var(--block-lemon)" data-reveal>
+  <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma d'une carte cadeau ajoutée à un panier en ligne">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <g transform="translate(48 70) rotate(-6 130 85)"><rect width="260" height="170" rx="24" fill="var(--block-lemon)"/><rect x="24" y="28" width="96" height="14" rx="7" fill="var(--ink)" opacity="0.75"/><rect x="24" y="52" width="150" height="10" rx="5" fill="var(--ink)" opacity="0.3"/><circle cx="214" cy="46" r="20" fill="var(--block-pink)"/><rect x="24" y="120" width="210" height="22" rx="11" fill="var(--surface-raised)" opacity="0.8"/></g>
+  <g transform="translate(340 60)"><rect width="180" height="240" rx="20" fill="var(--surface-sunk)"/><rect x="18" y="24" width="144" height="38" rx="12" fill="var(--surface-raised)"/><rect x="30" y="36" width="70" height="12" rx="6" fill="var(--ink)" opacity="0.35"/><rect x="18" y="76" width="144" height="38" rx="12" fill="var(--surface-raised)"/><rect x="30" y="88" width="56" height="12" rx="6" fill="var(--ink)" opacity="0.35"/><rect x="18" y="128" width="144" height="38" rx="12" fill="var(--surface-raised)"/><rect x="30" y="140" width="42" height="12" rx="6" fill="var(--ink)" opacity="0.35"/><rect x="18" y="186" width="144" height="34" rx="17" fill="var(--accent)"/></g>
+  <path d="M300 150 C 312 146, 318 144, 330 146" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M322 136 L333 146 L321 156" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div><span class="placeholder-tag">Visuel provisoire</span></div>
+  <span class="cc-case-body">
+    <span class="small">Welogin</span>
+    <span class="h3">Des cartes cadeaux, du comptoir à la boutique en ligne</span>
+    <span class="case-hook">Une branche ouverte depuis près d'un an, reprise, adaptée à la vente en ligne et livrée en production.</span>
+    <ul class="cc-tags case-tags"><li class="cc-tag">Laravel</li><li class="cc-tag">PHP</li><li class="cc-tag">Front et back</li></ul>
+  </span>
+</a>
+<a class="cc-case" href="projet.html" style="--case:var(--block-pink)" data-reveal>
+  <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma d'un écran de bar alimenté par le même CMS que le site">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <rect x="60" y="40" width="300" height="190" rx="18" fill="var(--ink)"/>
+  <rect x="74" y="54" width="272" height="162" rx="10" fill="var(--block-pink)"/>
+  <rect x="94" y="80" width="150" height="12" rx="6" fill="var(--ink)" opacity="0.7"/><rect x="290" y="80" width="36" height="12" rx="6" fill="var(--ink)" opacity="0.45"/><rect x="94" y="110" width="110" height="12" rx="6" fill="var(--ink)" opacity="0.7"/><rect x="290" y="110" width="36" height="12" rx="6" fill="var(--ink)" opacity="0.45"/><rect x="94" y="140" width="150" height="12" rx="6" fill="var(--ink)" opacity="0.7"/><rect x="290" y="140" width="36" height="12" rx="6" fill="var(--ink)" opacity="0.45"/><rect x="94" y="170" width="110" height="12" rx="6" fill="var(--ink)" opacity="0.7"/><rect x="290" y="170" width="36" height="12" rx="6" fill="var(--ink)" opacity="0.45"/>
+  <rect x="196" y="230" width="28" height="40" fill="var(--ink)"/><rect x="160" y="268" width="100" height="12" rx="6" fill="var(--ink)"/>
+  <g transform="translate(392 70)"><rect width="120" height="210" rx="22" fill="var(--surface-sunk)"/><rect x="12" y="18" width="96" height="60" rx="12" fill="var(--block-pink)"/><rect x="14" y="96" width="80" height="10" rx="5" fill="var(--ink)" opacity="0.35"/><rect x="14" y="122" width="68" height="10" rx="5" fill="var(--ink)" opacity="0.35"/><rect x="14" y="148" width="56" height="10" rx="5" fill="var(--ink)" opacity="0.35"/></g>
+  <path d="M362 150 H384" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg></div><span class="placeholder-tag">Visuel provisoire</span></div>
+  <span class="cc-case-body">
+    <span class="small">Freelance</span>
+    <span class="h3">Chez Dub! : le bar à bière qui gère ses écrans tout seul</span>
+    <span class="case-hook">Un CMS sur mesure qui alimente à la fois le site du bar et ses écrans.</span>
+    <ul class="cc-tags case-tags"><li class="cc-tag">Strapi</li><li class="cc-tag">Vue.js</li><li class="cc-tag">Next.js</li></ul>
+  </span>
+</a>
+    </div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="t-offre">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-offre">Ce que je peux faire pour vous</h2><p>Sur devis. Créneaux limités, en parallèle de mon poste.</p></div>
+    <div class="offers">
+<article class="offer" data-reveal>
+  <span class="offer-dot" style="background:var(--block-pink)" aria-hidden="true"></span>
+  <h3 class="h3">Un site qui vend</h3>
+  <dl>
+    <div><dt>Pour qui</dt><dd>Commerces, artisans, bars, restaurants</dd></div>
+    <div><dt>Ce que vous obtenez</dt><dd>Un site vitrine, avec vente en ligne si besoin, que vous mettez à jour vous-même.</dd></div>
+    <div><dt>Exemple</dt><dd>Chez Dub!</dd></div>
+  </dl>
+</article>
+<article class="offer" data-reveal>
+  <span class="offer-dot" style="background:var(--block-lemon)" aria-hidden="true"></span>
+  <h3 class="h3">Des outils sur mesure pour votre commerce</h3>
+  <dl>
+    <div><dt>Pour qui</dt><dd>Commerces avec un besoin précis</dd></div>
+    <div><dt>Ce que vous obtenez</dt><dd>Écrans d'affichage, back-office, outils de caisse ou de stock, construits autour de votre façon de travailler.</dd></div>
+    <div><dt>Exemple</dt><dd>Les écrans de Chez Dub!, les outils du magasin de mes parents</dd></div>
+  </dl>
+</article>
+<article class="offer" data-reveal>
+  <span class="offer-dot" style="background:var(--block-forest)" aria-hidden="true"></span>
+  <h3 class="h3">Reprendre et moderniser votre application</h3>
+  <dl>
+    <div><dt>Pour qui</dt><dd>PME et startups</dd></div>
+    <div><dt>Ce que vous obtenez</dt><dd>Une application vieillissante modernisée par étapes, sans tout réécrire d'un coup.</dd></div>
+    <div><dt>Exemple</dt><dd>La migration de PHP 7.2 à 8.5, la reprise des cartes cadeaux</dd></div>
+  </dl>
+</article>
+    </div>
+    <div class="offers-note"><p class="muted">Un besoin qui ne rentre dans aucune case ? Décrivez-le-moi quand même.</p><a class="cc-btn cc-btn--lemon" href="offre.html">Voir l'offre en détail</a></div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="t-methode">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-methode">Ma façon de travailler</h2></div>
+    <ol class="steps">
+  <li data-reveal><h3 class="h3">Cadrer le besoin avec les métiers</h3><p>Je commence par les personnes qui utiliseront l'outil et par ce qu'elles font aujourd'hui. J'aime partir d'un besoin encore flou et l'aider à prendre forme.</p></li>
+  <li data-reveal><h3 class="h3">Spécifier</h3><p>Avant d'écrire du code, j'écris ce qu'on va construire : le périmètre, les limites, le résultat attendu. C'est la base sur laquelle on se met d'accord, et celle que je donne à l'IA.</p></li>
+  <li data-reveal><h3 class="h3">Construire, avec l'IA sous contrôle</h3><p>J'utilise l'IA au quotidien depuis 2024. J'ai essayé, entre autres, Gemini, Mistral, Grok, Mammouth AI, Qwen Code, Claude Code, Codex, OpenCode et Pi, et je m'appuie sur n8n pour des automatisations, dont un bot Telegram. Elle m'aide à comprendre du code historique, à préparer des migrations, à écrire tests et documentation, et à prototyper vite. Avant de la laisser écrire, je lui donne la spécification de l'étape précédente. L'architecture et les choix structurants restent les miens, et des tests automatisés vérifient le reste. Je livre plus vite, avec le même niveau d'exigence.</p></li>
+  <li data-reveal><h3 class="h3">Livrer et transmettre</h3><p>Je mets en production et je laisse de quoi s'en servir sans moi. Chez Dub!, par exemple, le bar gère ses contenus seul depuis la mise en ligne.</p></li>
+</ol>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="t-labo">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-labo">Labo</h2><p>Des projets plus petits, en équipe ou pour moi, où j'essaie des choses.</p></div>
+    <div class="labo">
+  <article class="lab" data-reveal><h3 class="h3">Les Apprentis Agris</h3><p>Le kit pédagogique des métiers de l'agriculture. Mission en équipe, avec un designer intégrateur et un chef de projet : plugin WordPress sur mesure, recherche à facettes, droits par profil.</p><a class="more" href="https://apprentisagris.demainjeseraipaysan.fr">Voir le site</a></article>
+  <article class="lab" data-reveal><h3 class="h3">Kindred</h3><p>Un arbre généalogique familial privé, reconstitué à partir d'exports GEDCOM éparpillés sur plusieurs sites. SolidJS, Supabase, Resend.</p><span class="more muted">Projet privé : captures floutées</span></article>
+  <article class="lab" data-reveal><h3 class="h3">Carnet de bord NZ</h3><p>Le carnet de bord de mon voyage en Nouvelle-Zélande, publié sur Netlify.</p><a class="more" href="https://nz-journal.netlify.app">Lire le carnet</a></article>
+  <article class="lab" data-reveal><h3 class="h3">Le magasin de mes parents</h3><p>Une caisse OSPOS et une boutique WooCommerce, forkées à partir de logiciels libres : installation, configuration, code et nouvelles fonctionnalités.</p></article>
+</div>
+    <p class="note" style="margin-top:var(--space-12)">Notes récentes : section masquée tant que moins de 3 notes sont publiées.</p>
+  </div>
+</section>
+</main>
+<footer class="velvet">
+  <svg class="cc-wave" style="--wave:var(--surface);display:block;margin-top:-1px;transform:scaleY(-1)" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V40 H0Z" fill="currentColor"/></svg>
+  <div class="ft">
+    <div class="wrap">
+      <div class="ft-cta">
+        <p class="h1">Un projet, une refonte, un poste ? Écrivez-moi.</p>
+        <div>
+          <a class="ft-mail" href="mailto:contact@christophecraig.com">contact@christophecraig.com</a>
+          <ul class="ft-links">
+            <li><a href="https://www.linkedin.com/in/christophecraig">LinkedIn</a></li>
+            <li><a href="https://github.com/christophecraig">GitHub</a></li>
+            <li><a href="#">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span class="open">Ouvert aux échanges</span>
+        <span>© 2026 Christophe Craig · Basé à Tours</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+{
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Fermer' : 'Menu'; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const els = document.querySelectorAll('[data-reveal]');
+    els.forEach((el) => el.classList.add('cc-reveal'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  }
+}
+</script>
+<script>
+{
+  // Interaction signature : les mots « en désordre » se remettent en place, puis se rebrouillent au survol.
+  const t = document.getElementById('tangle');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setTimeout(() => t.classList.remove('tangle'), 900);
+    t.addEventListener('pointerenter', () => t.classList.add('tangle'));
+    t.addEventListener('pointerleave', () => t.classList.remove('tangle'));
+  } else { t.classList.remove('tangle'); }
+}
+</script>
+</body>
+</html>

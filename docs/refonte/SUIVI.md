@@ -5,8 +5,8 @@
 
 ## Où on en est
 
-**Étape en cours :** 3, maquettes (en cours).
-**En attente de Christophe :** rien pour l'instant.
+**Étape en cours :** 3 terminée, ⛔ en attente de validation.
+**En attente de Christophe :** choisir la piste de l'accueil et valider les maquettes ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
 
 ## Étapes
 
@@ -14,7 +14,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 - [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
 - [x] **2. Charte v2** ⛔ (validée le 7 déc. 2026 ; [captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
-- [ ] **3. Maquettes** ⛔ : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
+- [x] **3. Maquettes** ⛔ (livrées le 7 déc. 2026, en attente de validation) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
 - [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
 - [ ] **6. Technique** : statistiques sans cookies (outil choisi par Christophe), SEO, Open Graph, performance.
@@ -24,7 +24,8 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-_Aucune pour l'instant._
+1. **Accueil** : piste A « Affiche » (titre géant qui se remet en ordre) ou piste B « Papier bulle » (feuille de bulles à éclater) ? Un mélange est possible.
+2. **Retours** sur les pages étude de cas, Offre, À propos et CV.
 
 ## À compléter plus tard (non bloquant)
 
@@ -60,6 +61,10 @@ _Aucune pour l'instant._
 | 2026-12-07 | AGENTS.md : section Design pointée sur la charte v2 | L'ancienne section interdisait les pastels |
 | 2026-12-07 | Charte v2 validée : Unbounded, monogramme « bulle » comme logo et favicon, palette telle quelle | Réponses de Christophe |
 | 2026-12-07 | Le nom « Christophe Craig » toujours visible à côté du monogramme dans l'en-tête | Demande de Christophe |
+| 2026-12-07 | Maquettes : 2 pistes pour l'accueil seulement, une version pour les autres pages (compatible avec les deux) | Le choix structurant est le hero ; 2 ou 3 pistes par page auraient multiplié les captures à relire sur téléphone |
+| 2026-12-07 | Visuels des projets en schémas provisoires dans un cadre de navigateur | Les vraies captures arrivent à l'étape 4 |
+| 2026-12-07 | CV : mention « Tours » retirée sous Log'in Informatique | Le lieu de l'entreprise n'est pas dans la SPEC |
+| 2026-12-07 | Captures mobiles des maquettes en @2x (et non @3x) | Poids du dépôt ; @3x réservé aux captures de projets (SPEC § 11) |
 
 ## Relectures par sous-agent
 

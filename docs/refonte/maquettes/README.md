@@ -1,0 +1,140 @@
+# Maquettes : captures
+
+Étape 3. Pages HTML dans ce dossier (générées par `node docs/refonte/maquettes/_build.mjs`). Version interactive : [Maquettes sur Claude](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
+
+Textes en français ; l'anglais arrive à l'intégration. Les visuels des projets sont des schémas provisoires, remplacés par les vraies captures à l'étape 4.
+
+## Interactions signatures
+
+- Piste A : au chargement, « le code que personne n'ose toucher » est en désordre, puis se remet en ordre. Il se rebrouille au survol.
+
+![Piste A, état en désordre](captures/etat-accueil-a-desordre-ordinateur.png)
+
+- Piste B : une feuille de papier bulle qu'on éclate.
+
+![Piste B, bulles éclatées](captures/etat-accueil-b-bulles-mobile.png)
+
+## Accueil, piste A « Affiche »
+
+[Page HTML](accueil-a.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![accueil-a-mobile-01.png](captures/accueil-a-mobile-01.png)
+![accueil-a-mobile-02.png](captures/accueil-a-mobile-02.png)
+![accueil-a-mobile-03.png](captures/accueil-a-mobile-03.png)
+![accueil-a-mobile-04.png](captures/accueil-a-mobile-04.png)
+![accueil-a-mobile-05.png](captures/accueil-a-mobile-05.png)
+![accueil-a-mobile-06.png](captures/accueil-a-mobile-06.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![accueil-a-ordinateur-01.png](captures/accueil-a-ordinateur-01.png)
+![accueil-a-ordinateur-02.png](captures/accueil-a-ordinateur-02.png)
+![accueil-a-ordinateur-03.png](captures/accueil-a-ordinateur-03.png)
+![accueil-a-ordinateur-04.png](captures/accueil-a-ordinateur-04.png)
+
+</details>
+
+## Accueil, piste B « Papier bulle »
+
+[Page HTML](accueil-b.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![accueil-b-mobile-01.png](captures/accueil-b-mobile-01.png)
+![accueil-b-mobile-02.png](captures/accueil-b-mobile-02.png)
+![accueil-b-mobile-03.png](captures/accueil-b-mobile-03.png)
+![accueil-b-mobile-04.png](captures/accueil-b-mobile-04.png)
+![accueil-b-mobile-05.png](captures/accueil-b-mobile-05.png)
+![accueil-b-mobile-06.png](captures/accueil-b-mobile-06.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![accueil-b-ordinateur-01.png](captures/accueil-b-ordinateur-01.png)
+![accueil-b-ordinateur-02.png](captures/accueil-b-ordinateur-02.png)
+![accueil-b-ordinateur-03.png](captures/accueil-b-ordinateur-03.png)
+![accueil-b-ordinateur-04.png](captures/accueil-b-ordinateur-04.png)
+
+</details>
+
+## Étude de cas (plan de salle)
+
+[Page HTML](projet.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![projet-mobile-01.png](captures/projet-mobile-01.png)
+![projet-mobile-02.png](captures/projet-mobile-02.png)
+![projet-mobile-03.png](captures/projet-mobile-03.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![projet-ordinateur-01.png](captures/projet-ordinateur-01.png)
+![projet-ordinateur-02.png](captures/projet-ordinateur-02.png)
+
+</details>
+
+## Offre
+
+[Page HTML](offre.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![offre-mobile-01.png](captures/offre-mobile-01.png)
+![offre-mobile-02.png](captures/offre-mobile-02.png)
+![offre-mobile-03.png](captures/offre-mobile-03.png)
+![offre-mobile-04.png](captures/offre-mobile-04.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![offre-ordinateur-01.png](captures/offre-ordinateur-01.png)
+![offre-ordinateur-02.png](captures/offre-ordinateur-02.png)
+
+</details>
+
+## À propos
+
+[Page HTML](a-propos.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![a-propos-mobile-01.png](captures/a-propos-mobile-01.png)
+![a-propos-mobile-02.png](captures/a-propos-mobile-02.png)
+![a-propos-mobile-03.png](captures/a-propos-mobile-03.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![a-propos-ordinateur-01.png](captures/a-propos-ordinateur-01.png)
+![a-propos-ordinateur-02.png](captures/a-propos-ordinateur-02.png)
+
+</details>
+
+## CV
+
+[Page HTML](cv.html)
+
+<details open><summary>Mobile (390 px)</summary>
+
+![cv-mobile-01.png](captures/cv-mobile-01.png)
+![cv-mobile-02.png](captures/cv-mobile-02.png)
+![cv-mobile-03.png](captures/cv-mobile-03.png)
+
+</details>
+
+<details><summary>Ordinateur (1440 px)</summary>
+
+![cv-ordinateur-01.png](captures/cv-ordinateur-01.png)
+![cv-ordinateur-02.png](captures/cv-ordinateur-02.png)
+
+</details>

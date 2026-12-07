@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Généré par docs/refonte/maquettes/_build.mjs : ne pas modifier à la main. -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Maquettes de la refonte</title>
+<link rel="icon" href="../../../design/assets/monogramme/cc-bulle.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<link rel="stylesheet" href="../../../design/components/bundle.css">
+<link rel="stylesheet" href="maquettes.css">
+<style>
+
+.idx { padding: var(--space-16) 0 var(--space-24); }
+.idx .lead { margin-top: var(--space-4); max-width: 60ch; }
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-6); margin-top: var(--space-12); }
+.idx-card { display: grid; gap: var(--space-2); padding: var(--space-8); border-radius: var(--radius-lg); background: var(--c); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-bubble); transition: transform var(--duration-base) var(--ease-spring); }
+.idx-card:hover { transform: translateY(-6px) rotate(-0.6deg); color: var(--ink); }
+.idx-card:active { transform: scale(0.97); }
+
+</style>
+</head>
+<body>
+<main class="idx" id="contenu">
+  <div class="wrap">
+    <img src="../../../design/assets/monogramme/cc-bulle.svg" alt="" width="72" height="72" style="border-radius:22px;box-shadow:var(--shadow-bubble)">
+    <h1 class="h1" style="margin-top:var(--space-6)">Maquettes de la refonte</h1>
+    <p class="lead">Étape 3. Deux pistes pour l'accueil ; les autres pages fonctionnent avec l'une comme avec l'autre. Textes en français (l'anglais arrive à l'intégration). Les visuels des projets sont des schémas provisoires, remplacés par les vraies captures à l'étape 4.</p>
+    <div class="idx-grid">
+      <a class="idx-card" href="accueil-a.html" style="--c:var(--block-pink)"><span class="h3">Accueil, piste A « Affiche »</span><span>Titre géant ; « le code que personne n'ose toucher » arrive en désordre et se remet en ordre (et se rebrouille au survol).</span></a>
+      <a class="idx-card" href="accueil-b.html" style="--c:var(--block-sky)"><span class="h3">Accueil, piste B « Papier bulle »</span><span>Titre plus sobre à gauche, une feuille de papier bulle à éclater à droite ; cartes de projets en quinconce.</span></a>
+      <a class="idx-card" href="projet.html" style="--c:var(--block-forest)"><span class="h3">Étude de cas</span><span>Le plan de salle, sur son bloc ciel : contexte, problème, ce que j'ai fait, résultat, stack.</span></a>
+      <a class="idx-card" href="offre.html" style="--c:var(--block-lemon)"><span class="h3">Offre</span><span>Les trois offres en détail, la méthode, les tarifs et le contact.</span></a>
+      <a class="idx-card" href="a-propos.html" style="--c:var(--block-lilac)"><span class="h3">À propos</span><span>Le trajet Tours ↔ Nouvelle-Zélande, les chapitres du parcours, la course à pied.</span></a>
+      <a class="idx-card" href="cv.html" style="--c:var(--block-pink)"><span class="h3">CV</span><span>Le CV réécrit, sur une feuille, avec le bouton PDF.</span></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
