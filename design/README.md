@@ -77,7 +77,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 - Courbes : `ease-out` (couleurs), `ease-spring` (relâchement, apparition, léger dépassement), `ease-squish` (écrasement d'une bulle).
 - **Bulle pressée** : boutons et cartes s'écrasent (`scale(0.96)` à `0.97`, `shadow-press`) puis rebondissent. Au survol, les cartes montent de 6px et penchent de 0,6°.
 - **Apparition à ressort** : `cc-reveal` (opacité 0→1, 32px→0, `scale(0.96)`→1), une fois par section, déclenchée par IntersectionObserver. Le contenu reste lisible sans JavaScript (classe ajoutée seulement si le script tourne).
-- **Interaction signature du hero** : définie à l'étape 3 (maquettes). Piste : le titre « le code que personne n'ose toucher » arrive en désordre et se remet en ordre au survol ou au défilement.
+- **Interaction signature du hero** (piste C validée) : les mots « le code que personne n'ose toucher » sont des bulles pastel en désordre. Touchée, une bulle éclate (`pop`, `ease-squish`) et le mot se remet en place ; sans action, elles éclatent seules à partir de 2,6 s, une toutes les 450 ms. Au survol à la souris, les bulles reviennent ; elles se rangent quand la souris s'en va. Bouton « Remettre le désordre » pour le tactile. Référence : `docs/refonte/maquettes/accueil-c.html`.
 - `prefers-reduced-motion: reduce` : durées à 0, aucune transformation.
 
 ## Identité

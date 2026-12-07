@@ -5,8 +5,8 @@
 
 ## Où on en est
 
-**Étape en cours :** 3 terminée, ⛔ en attente de validation.
-**En attente de Christophe :** valider la piste C de l'accueil ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
+**Étape en cours :** 4, visuels (en cours).
+**En attente de Christophe :** rien pour l'instant. Rappel : les éléments de « À compléter plus tard » ne bloquent pas. ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
 
 ## Étapes
 
@@ -14,7 +14,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 - [x] **1. Textes** ⛔ (validés le 7 déc. 2026) : tous les textes FR et EN dans `docs/refonte/textes/` (hero, bande de preuves, 4 études de cas, offre, façon de travailler, Labo, À propos, CV, pied de page).
 - [x] **2. Charte v2** ⛔ (validée le 7 déc. 2026 ; [captures](charte/README.md), [version interactive](https://claude.ai/artifact/GLSL6QL1oQ5DNumj7A7RZM)) : palette, typographies comparées, formes, ombres, animations ; `design/tokens.json` v2.0.0, README, CHANGELOG, `pnpm design:build`.
-- [x] **3. Maquettes** ⛔ (livrées le 7 déc. 2026, en attente de validation) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
+- [x] **3. Maquettes** ⛔ (validées le 7 déc. 2026 ; accueil = piste C) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [ ] **4. Visuels** : captures mises en scène, vidéos en boucle, emplacements photos.
 - [ ] **5. Intégration** : composants, pages FR/EN, retrait des contenus abandonnés, PDF du CV.
 - [ ] **6. Technique** : statistiques sans cookies (outil choisi par Christophe), SEO, Open Graph, performance.
@@ -24,7 +24,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 
 ## Questions ouvertes pour Christophe
 
-1. **Accueil** : la piste C « Bulles en ordre » (fusion de A et B, proposée après vos retours) vous convient-elle ?
+_Aucune pour l'instant._
 
 ## À compléter plus tard (non bloquant)
 
@@ -67,6 +67,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Pages étude de cas, Offre, À propos et CV validées | Réponse de Christophe |
 | 2026-12-07 | Accueil : piste C « Bulles en ordre », fusion de A (titre géant) et B (esthétique des bulles) ; le papier bulle seul est abandonné | Retours de Christophe : A semblait immobile (animation unique trop courte, survol absent sur téléphone), B jolie mais sans utilité |
 | 2026-12-07 | Carnet NZ (Labo) : stack relevée dans le dépôt `nz-journal` (JS sans framework, Netlify Functions + Blobs, Leaflet, PWA, sync Coros) | Christophe : vérifier soi-même plutôt que demander |
+| 2026-12-07 | Piste C validée, avec retour des bulles au survol (souris) | Demande de Christophe |
 
 ## Notes pour les étapes à venir
 

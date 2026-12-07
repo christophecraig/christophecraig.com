@@ -261,11 +261,15 @@
   const check = () => { if (words.every((w) => w.classList.contains('done'))) { hint.hidden = true; redo.hidden = false; } };
   const pop = (w) => { if (!w.classList.contains('done')) { w.classList.add('done'); check(); } };
   const auto = () => { timers.forEach(clearTimeout); timers = words.map((w, i) => setTimeout(() => pop(w), 2600 + i * 450)); };
-  const mess = () => { words.forEach((w) => w.classList.remove('done')); hint.hidden = false; redo.hidden = true; auto(); };
+  const unpop = () => { timers.forEach(clearTimeout); words.forEach((w) => w.classList.remove('done')); hint.hidden = false; redo.hidden = true; };
+  const mess = () => { unpop(); auto(); };
   if (reduce) { box.classList.remove('messy'); hint.hidden = true; }
   else {
     box.addEventListener('click', (e) => { const w = e.target.closest('.bw'); if (w) pop(w); });
     redo.addEventListener('click', mess);
+    // Au survol à la souris, les bulles reviennent ; elles se rangent quand la souris s'en va.
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') unpop(); });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { timers.forEach(clearTimeout); timers = words.map((w, i) => setTimeout(() => pop(w), 500 + i * 180)); } });
     const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(auto); io.disconnect(); } });
     io.observe(box);
   }

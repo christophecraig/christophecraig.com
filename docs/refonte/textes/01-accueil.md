@@ -34,6 +34,11 @@ Avec la piste B, le surtitre se réduit à « Christophe Craig » pour ne pas r�
 
 **Choix de Christophe (7 déc.) : A.** Ma recommandation était aussi A : c'est la plus singulière, elle parle aux trois publics (le legacy pour les PME, le produit pour les recruteurs, « qui avance » pour la direction) et elle se prête à une interaction signature (du code brouillé qui se remet en ordre, par exemple).
 
+### Interaction (piste C validée)
+
+- Indication sous le titre : « Touchez une bulle pour remettre le code en ordre. » / "Tap a bubble to put the code back in order."
+- Bouton : « Remettre le désordre » / "Mess it up again"
+
 ### Sous-titre
 
 - **FR** : Depuis 2015, je conçois et modernise des applications web, de la billetterie utilisée par plus de 350 structures aux outils sur mesure de commerces de quartier. Basé à Tours, je travaille en français et en anglais.
