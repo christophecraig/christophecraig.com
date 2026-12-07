@@ -6,7 +6,7 @@
 ## Où on en est
 
 **Étape en cours :** 4, visuels (en cours).
-**En attente de Christophe :** rien pour l'instant. Rappel : les éléments de « À compléter plus tard » ne bloquent pas. ([captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1)). L'étape 4 (visuels) commence après votre feu vert.
+**En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
 
