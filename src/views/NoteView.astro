@@ -16,7 +16,7 @@ const twin = (await getNotes(other)).find((x) => noteSlug(x.id) === noteSlug(ent
 const alt = twin ? `${routes.notes[other]}${noteSlug(twin.id)}/` : routes.notes[other];
 const { Content } = await render(entry);
 ---
-<BaseLayout lang={lang} title={d.title} description={d.description} alt={alt} current="notes" image={ogPath(lang, 'notes')}>
+<BaseLayout lang={lang} title={d.title} description={d.description} alt={alt} current="notes" image={ogPath(lang, 'notes')} noTwin={!twin}>
   <article class="note-page">
     <div class="wrap">
       <a class="crumb" href={routes.notes[lang]}>← {n.all}</a>

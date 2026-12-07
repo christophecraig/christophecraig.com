@@ -24,9 +24,13 @@ interface Props {
   /** Couleur de la dernière section, reprise par la vague du pied de page. */
   footerBg?: string;
   image?: string;
+  /** Page sans équivalent dans l'autre langue : pas de balises hreflang. */
+  noTwin?: boolean;
+  /** Page à ne pas indexer (404) : ni canonical ni hreflang. */
+  noindex?: boolean;
 }
 
-const { lang, title, fullTitle = false, description, alt, current, footerBg = 'surface', image } = Astro.props;
+const { lang, title, fullTitle = false, description, alt, current, footerBg = 'surface', image, noTwin = false, noindex = false } = Astro.props;
 const pageTitle = fullTitle ? title : `${title} · Christophe Craig`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alt, Astro.site);
@@ -42,10 +46,12 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
-    <link rel="alternate" hreflang={lang} href={canonical.href} />
-    <link rel="alternate" hreflang={other} href={altUrl.href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fr' ? canonical : altUrl).href} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    {!noindex && !noTwin && <>
+      <link rel="alternate" hreflang={lang} href={canonical.href} />
+      <link rel="alternate" hreflang={other} href={altUrl.href} />
+      <link rel="alternate" hreflang="x-default" href={new URL(lang === 'fr' ? canonical : altUrl).href} />
+    </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Christophe Craig · Notes" href="/rss.xml" />

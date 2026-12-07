@@ -39,8 +39,19 @@ export function cvPdf(lang: Lang): Promise<Buffer> {
   // En-tête
   doc.font('display').fontSize(24).fillColor(ink).text(c.name);
   doc.moveDown(0.15).font('black').fontSize(12.5).text(c.headline);
-  doc.moveDown(0.2).font('body').fontSize(9.5).fillColor(muted).text(c.location)
-    .text(`${MAIL} · christophecraig.com · ${LINKEDIN.replace('https://www.', '')} · ${GITHUB.replace('https://', '')}`);
+  doc.moveDown(0.2).font('body').fontSize(9.5).fillColor(muted).text(c.location);
+  // Coordonnées cliquables (une zone de lien par segment).
+  const contacts: [string, string][] = [
+    [MAIL, `mailto:${MAIL}`],
+    ['christophecraig.com', 'https://christophecraig.com'],
+    [LINKEDIN.replace('https://www.', ''), LINKEDIN],
+    [GITHUB.replace('https://', ''), GITHUB],
+  ];
+  contacts.forEach(([label, link], i) => {
+    const last = i === contacts.length - 1;
+    doc.text(label, { link, continued: !last });
+    if (!last) doc.text(' · ', { link: null, continued: true });
+  });
 
   // Profil, sur un aplat citron
   doc.moveDown(0.7);

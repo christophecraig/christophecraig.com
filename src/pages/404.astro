@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, routes } from '../i18n/ui';
 ---
-<BaseLayout lang="fr" title="404" description={ui.fr.notFound} alt={routes.home.en}>
+<BaseLayout lang="fr" title="404" description={ui.fr.notFound} alt={routes.home.en} noindex>
   <section class="nf">
     <div class="wrap">
       <h1 class="display">404</h1>

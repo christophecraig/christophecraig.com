@@ -17,7 +17,7 @@ const place = (p: string) => p.replace('Nouvelle-Zélande', u.nz);
       <tr>
         <td class="r-date">{date(r.date)}</td>
         <th scope="row"><span class="r-name">{r.name}</span><span class="r-place">{place(r.place)}</span></th>
-        <td>{num(r.km)} km{r.dplus && <span class="r-place">{num(r.dplus, 0)} m D+</span>}</td>
+        <td>{num(r.km)} km{r.dplus && <span class="r-place">{lang === 'fr' ? `${num(r.dplus, 0)} m D+` : `+${num(r.dplus, 0)} m elevation`}</span>}</td>
         <td class="r-time">{r.time}</td>
       </tr>
     ))}

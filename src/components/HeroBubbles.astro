@@ -20,7 +20,7 @@ const words = h.messy.split(' ');
     <p class="eyebrow">{h.eyebrow}</p>
     <h1 class="display" id="t-hero">{h.before} <span id="messy">{words.map((w, i) => {
       const s = seeds[i % seeds.length];
-      return <><button type="button" class="bw" tabindex="-1" style={`--x:${s[0]}px;--y:${s[1]}px;--r:${s[2]}deg;--c:var(--${s[3]});--d:-${(i * 0.4).toFixed(1)}s`}>{w}</button>{i < words.length - 1 ? ' ' : ''}</>;
+      return <><span class="bw" style={`--x:${s[0]}px;--y:${s[1]}px;--r:${s[2]}deg;--c:var(--${s[3]});--d:-${(i * 0.4).toFixed(1)}s`}>{w}</span>{i < words.length - 1 ? ' ' : ''}</>;
     })}</span> {h.after}</h1>
     <div class="tools" id="tools" aria-live="polite" hidden><span id="hint" hidden>{h.hint}</span><button type="button" id="redo" hidden>{h.redo}</button></div>
     <div class="row">

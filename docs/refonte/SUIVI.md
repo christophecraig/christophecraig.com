@@ -5,8 +5,8 @@
 
 ## Où on en est
 
-**Étape en cours :** 9, recette (relecture indépendante).
-**En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
+**Étape en cours :** 9, recette ⛔ : relecture indépendante faite, corrections appliquées, [captures de recette](recette/README.md).
+**En attente de Christophe :** validation de la recette et réponses aux questions ci-dessous, avant la fusion dans `master` (mise en production). Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
 
@@ -20,11 +20,14 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **6. Technique** : Umami Cloud branché et activé, SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
 - [x] **7. Notes** : collection, gabarits (liste, page de note), RSS, section « Notes récentes » de l'accueil à partir de 3 notes, modèle `src/content/notes/_modele.md`. Aucune note rédigée.
 - [x] **8. Course à pied** : faisabilité vérifiée (voir plus bas) ; saisie manuelle choisie ; 9 courses reprises de Strava (activités marquées « Course » uniquement) et validées par Christophe, dans `src/data/courses.ts`.
-- [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail, `pnpm build`, fusion de `refonte` dans `master`.
+- [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail (faite, voir plus bas), `pnpm build` (passe), [captures](recette/README.md) ; reste la validation de Christophe puis la fusion de `refonte` dans `master`.
 
 ## Questions ouvertes pour Christophe
 
-_Aucune pour l'instant._
+1. **Charte : contraste du focus sur fond vert foncé.** L'anneau de focus violet (`accent`) est presque invisible sur `surface-deep` (pied de page). Il passe en `accent-inverse` sur les fonds velours, ce qui est déjà un token. Faut-il aussi déclarer cette paire dans les contrastes de `design/tokens.json` (modification de la charte, version mineure) ?
+2. **Offre, bloc « Disponibilité »** : « Créneaux limités, le soir et le week-end, en parallèle de mon poste. » Le texte vient de la maquette validée, pas des textes de l'étape 1. Le garder tel quel ?
+3. **CV** : « à l'aise sans spécifications » (*comfortable working without a spec*). Texte validé à l'étape 1 ; le relecteur demande de confirmer que la formule vous convient.
+4. **Serveur (nginx)** : pour la mise en ligne, faire servir `404.html` sur les adresses inconnues (`error_page 404 /404.html;`) et, si possible, transformer les redirections des anciennes adresses en vraies 301 (aujourd'hui des pages de redirection générées par Astro). Je n'ai pas accès au serveur.
 
 ## À compléter plus tard (non bloquant)
 
@@ -95,6 +98,8 @@ _Aucune pour l'instant._
 | 2026-12-07 | Gabarit vérifié avec 3 notes de test temporaires, retirées avant le commit | L'agent ne rédige pas de notes |
 | 2026-12-07 | Course à pied : saisie manuelle (`src/data/courses.ts`), pas de synchro automatique | Choix de Christophe après vérification : jetons Strava et Coros impossibles à conserver sur un site statique, contrat Strava restrictif |
 | 2026-12-07 | Première liste : les 9 activités Strava marquées « Course », toutes retenues ; course du 8 mars 2026 nommée « Foulées de l'IAE » par Christophe | Pas de sorties d'entraînement (demande de Christophe) ; aucun nom inventé |
+| 2026-12-07 | Recette : corrections de la relecture appliquées (focus sur fond velours, 404 non indexée, hreflang seulement quand une traduction existe, alternatives FR/EN dans le sitemap, liens cliquables dans le PDF, typographie française hors code, dénivelé EN « +1,245 m elevation », mots du hero en `span` au lieu de boutons dans le titre) | Rapport du relecteur indépendant, voir plus bas |
+| 2026-12-07 | Bouton « Menu » mobile calé à droite (il flottait au milieu à cause du `<nav>` vide) | Vu sur les captures de recette |
 | 2026-12-07 | Chronos affichés tels que la montre les a enregistrés, avec la mention « Chronos relevés par ma montre, distances mesurées au GPS » | Les temps officiels peuvent différer de quelques secondes |
 
 ## Notes pour les étapes à venir
@@ -117,3 +122,10 @@ _Aucune pour l'instant._
 - Ajouté : textes de la page optionnelle « Mes outils ».
 - Laissé en question pour Christophe : « kit pédagogique » (Apprentis Agris), « depuis la mise en ligne » (Chez Dub!), stack et lien du carnet NZ.
 - Aucun mot banni, aucun tiret long, aucune mention de Nike. Tous les blocs de la SPEC sont couverts.
+
+**Étape 9, recette (7 déc. 2026)**. Relecteur indépendant, sur tout le site construit (SPEC, charte, accessibilité, SEO, FR/EN, PDF). Conclusions et suites :
+- Bloquant, corrigé : anneau de focus violet illisible sur le pied de page vert (contraste 1,2:1) ; il passe en `accent-inverse` sur les fonds velours. Question posée à Christophe sur l'ajout de la paire dans la charte.
+- Corrigé : page 404 avec canonique et hreflang erronés (désormais `noindex`, ni l'un ni l'autre) ; sitemap sans alternatives pour les pages dont l'adresse diffère (projets, offre, à propos) ; liens du PDF non cliquables ; hreflang émis pour une note sans traduction ; espaces fines insérées dans les blocs de code ; « m D+ » en anglais ; mots du hero en boutons dans le `h1`.
+- Noté, laissé tel quel : quelques tailles de police en px reprises des maquettes validées ; les notes EN reprennent le nom de fichier FR dans leur adresse (choix de l'étape 7).
+- Laissé en question pour Christophe : bloc « Disponibilité » de l'offre, « sans spécifications » du CV, réglages nginx (404 et redirections 301).
+- Vérifié sans remarque : textes conformes aux validations, aucun chiffre ni nom inventé, aucune couleur hors tokens, pas de thème sombre, FR et EN complets, liens internes valides, poids des pages.
