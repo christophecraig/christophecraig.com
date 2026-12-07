@@ -16,12 +16,13 @@ Section plus discrète de l'accueil : des cartes plus petites, sans page dédié
 
 ## Carnet de bord NZ
 
-- **FR** · Le carnet de bord de mon voyage en Nouvelle-Zélande, publié sur Netlify. · Étiquettes : Netlify · Lien : [Voir le carnet](https://nz-journal.netlify.app)
-- **EN** · My travel journal from New Zealand, published on Netlify. · Tags: Netlify · Link: [Read the journal](https://nz-journal.netlify.app)
+- **FR** · Le carnet de bord de mon voyage en Nouvelle-Zélande : un calendrier, une carte des étapes, des photos, des notes vocales, et mes courses à pied qui remontent toutes seules depuis Coros. JavaScript sans framework, fonctions Netlify, installable sur téléphone. · Étiquettes : JavaScript, Netlify, Leaflet, Coros · Lien : [Voir le carnet](https://nz-journal.netlify.app)
+- **EN** · The journal of my trip around New Zealand: a calendar, a map of each day's stops, photos, voice notes, and my runs syncing in automatically from Coros. Framework-free JavaScript, Netlify Functions, installable on a phone. · Tags: JavaScript, Netlify, Leaflet, Coros · Link: [Read the journal](https://nz-journal.netlify.app)
 
 ## Les outils du magasin de mes parents
 
 - **FR** · Pour le magasin de mes parents : une caisse OSPOS et une boutique WooCommerce. Nous sommes partis de logiciels libres, que nous avons forkés : j'ai participé à l'installation et à la configuration, j'en ai codé une partie, et j'assure un peu de maintenance et de nouvelles fonctionnalités. · Étiquettes : OSPOS, WooCommerce, logiciels libres
 - **EN** · For my parents' shop: an OSPOS till system and a WooCommerce shop. We started from open-source software and forked it: I helped install and configure it, wrote part of the code, and still handle some maintenance and new features. · Tags: OSPOS, WooCommerce, open source
 
+> Stack du carnet relevée dans le dépôt `nz-journal` (README, `package.json`, `netlify/functions/`).
 > « Le kit pédagogique des métiers de l'agriculture » est le slogan des Apprentis Agris (confirmé par Christophe).

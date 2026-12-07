@@ -191,7 +191,7 @@ ${STEPS.map(([t, p]) => `  <li data-reveal><h3 class="h3">${t}</h3><p>${p}</p></
 export const LABO = [
   ['Les Apprentis Agris', "Le kit pédagogique des métiers de l'agriculture. Mission en équipe, avec un designer intégrateur et un chef de projet : plugin WordPress sur mesure, recherche à facettes, droits par profil.", 'Voir le site', 'https://apprentisagris.demainjeseraipaysan.fr'],
   ['Kindred', "Un arbre généalogique familial privé, reconstitué à partir d'exports GEDCOM éparpillés sur plusieurs sites. SolidJS, Supabase, Resend.", 'Projet privé : captures floutées', ''],
-  ['Carnet de bord NZ', 'Le carnet de bord de mon voyage en Nouvelle-Zélande, publié sur Netlify.', 'Lire le carnet', 'https://nz-journal.netlify.app'],
+  ['Carnet de bord NZ', 'Le carnet de bord de mon voyage en Nouvelle-Zélande : calendrier, carte des étapes, photos, notes vocales, et mes courses qui remontent toutes seules depuis Coros. JavaScript sans framework, fonctions Netlify.', 'Lire le carnet', 'https://nz-journal.netlify.app'],
   ['Le magasin de mes parents', "Une caisse OSPOS et une boutique WooCommerce, forkées à partir de logiciels libres : installation, configuration, code et nouvelles fonctionnalités.", '', ''],
 ];
 

@@ -66,6 +66,12 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Captures mobiles des maquettes en @2x (et non @3x) | Poids du dépôt ; @3x réservé aux captures de projets (SPEC § 11) |
 | 2026-12-07 | Pages étude de cas, Offre, À propos et CV validées | Réponse de Christophe |
 | 2026-12-07 | Accueil : piste C « Bulles en ordre », fusion de A (titre géant) et B (esthétique des bulles) ; le papier bulle seul est abandonné | Retours de Christophe : A semblait immobile (animation unique trop courte, survol absent sur téléphone), B jolie mais sans utilité |
+| 2026-12-07 | Carnet NZ (Labo) : stack relevée dans le dépôt `nz-journal` (JS sans framework, Netlify Functions + Blobs, Leaflet, PWA, sync Coros) | Christophe : vérifier soi-même plutôt que demander |
+
+## Notes pour les étapes à venir
+
+- **Étape 6, statistiques** : le carnet NZ utilise déjà **GoatCounter** (sans cookie). À ajouter aux options proposées à Christophe (Plausible, Umami, Cloudflare Web Analytics, GoatCounter).
+- **Étape 8, course à pied** : le carnet NZ synchronise déjà les courses Coros via le serveur MCP de Coros (OAuth 2.0, `netlify/functions/coros-sync.mjs`, toutes les 30 min, au plus 3 nouvelles courses par passage). Le site est statique (déployé sur un VPS) : il faudra soit une synchro au build, soit réutiliser les données du carnet. Limites à annoncer avant de promettre quoi que ce soit.
 
 ## Relectures par sous-agent
 
