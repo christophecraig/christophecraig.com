@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseVisual from '../components/CaseVisual.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { routes, altLang, ui, paragraphs } from '../i18n/ui';
+import { getCases, caseKey, ogPath } from '../lib/content';
+interface Props { entry: CollectionEntry<'projets'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const lang = d.lang;
+const t = ui[lang];
+const other = altLang(lang);
+const cases = await getCases(lang);
+const i = cases.findIndex((c) => c.id === entry.id);
+const next = cases[(i + 1) % cases.length].data;
+const twin = (await getCases(other)).find((c) => caseKey(c.id) === caseKey(entry.id));
+const alt = twin ? `${routes.projects[other]}${twin.data.path}/` : routes.projects[other];
+const rows: [string, string[]][] = [
+  [t.caseLabels.context, paragraphs(d.context)],
+  [t.caseLabels.problem, paragraphs(d.problem)],
+  [t.caseLabels.did, paragraphs(d.did)],
+];
+---
+<BaseLayout lang={lang} title={d.seoTitle} description={d.seoDescription} alt={alt} current="projects" image={ogPath(lang, `projet-${caseKey(entry.id)}`)}>
+  <section class="case-hero" style={`background:var(--${d.color})`}>
+    <div class="wrap grid">
+      <div>
+        <a class="crumb" href={routes.projects[lang]}>{t.backProjects}</a>
+        <span class="small">{d.meta}</span>
+        <h1 class="h1">{d.title}</h1>
+        <p class="lead">{d.hook}</p>
+        <ul class="cc-tags meta">{d.tags.map((tag) => <li class="cc-tag">{tag}</li>)}</ul>
+      </div>
+      <CaseVisual visual={d.visual} alt={d.visualAlt} lang={lang} sizes="(max-width: 900px) 100vw, 640px" eager />
+    </div>
+  </section>
+  <section class="case-body">
+    <div class="wrap">
+      <div class="kv">
+        {rows.map(([h, ps]) => <><h2>{h}</h2><div class="prose" data-reveal>{ps.map((p) => <p>{p}</p>)}</div></>)}
+        <h2>{t.caseLabels.result}</h2>
+        <div class="result prose" data-reveal>{paragraphs(d.result).map((p) => <p>{p}</p>)}</div>
+        <h2>{t.caseLabels.stack}</h2>
+        <div>
+          <ul class="cc-tags">{d.stack.map((s) => <li class="cc-tag">{s}</li>)}</ul>
+          {d.site && <p class="case-site"><a href={d.site.href}>{t.visitSite}{lang === 'fr' ? ' : ' : ': '}{d.site.label}</a></p>}
+        </div>
+      </div>
+      {d.photo && <div class="case-photo"><PhotoSlot file={d.photo.file} alt={d.photo.alt} lang={lang} hideIfMissing sizes="(max-width: 1240px) 100vw, 1176px" /></div>}
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <a class="next" href={`${routes.projects[lang]}${next.path}/`} style={`background:var(--${next.color})`}>
+        <div><span class="small">{t.nextProject}</span><p class="h2">{next.title}</p></div>
+        <CaseVisual visual={next.visual} alt={next.visualAlt} lang={lang} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

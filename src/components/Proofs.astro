@@ -1,0 +1,13 @@
+---
+import { proofs } from '../data/home';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="velvet" aria-label={ui[lang].proofsLabel}>
+  <div class="wrap">
+    <ul class="proofs">
+      {proofs[lang].map((p) => <li><span class:list={['stat', { 'stat--word': p.word }]}>{p.big}</span><span>{p.line}</span></li>)}
+    </ul>
+  </div>
+</section>

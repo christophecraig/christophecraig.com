@@ -1,0 +1,56 @@
+---
+/**
+ * Visuel d'une étude de cas : scène composée (vraie capture, étape 4) ou schéma SVG
+ * dans un cadre de navigateur quand rien de public ne peut être capturé.
+ */
+import { Image } from 'astro:assets';
+import chezDub from '../assets/projets/chez-dub-scene.jpg';
+import type { Lang } from '../i18n/ui';
+interface Props { visual: 'seats' | 'branches' | 'gift' | 'chez-dub'; alt: string; lang: Lang; sizes?: string; eager?: boolean }
+const { visual, alt, lang, sizes = '(max-width: 720px) 100vw, 600px', eager = false } = Astro.props;
+const scenes = { 'chez-dub': chezDub };
+
+// Plan de salle
+const rows = 6, cols = 12;
+const taken = new Set([3, 4, 15, 16, 17, 29, 30, 41, 52, 53, 54, 66, 67, 70, 78, 79]), mine = new Set([43, 44]);
+const seats = [] as { x: number; y: number; fill: string; taken: boolean }[];
+for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
+  const n = r * cols + i;
+  seats.push({ x: 52 + i * 40 + (i >= 6 ? 24 : 0), y: 96 + r * 34, fill: mine.has(n) ? 'var(--accent)' : taken.has(n) ? 'var(--line-strong)' : 'var(--block-sky)', taken: taken.has(n) });
+}
+const L = lang === 'fr' ? { stage: 'Scène', seats: '2 places' } : { stage: 'Stage', seats: '2 seats' };
+---
+{visual in scenes ? (
+  <Image class="scene" src={scenes[visual as keyof typeof scenes]} alt={alt} widths={[600, 900, 1200, 1800]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+) : (
+  <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div>
+    {visual === 'seats' && (
+      <svg viewBox="0 0 560 360" role="img" aria-label={alt}>
+        <rect width="560" height="360" fill="var(--surface-raised)"/>
+        <rect x="140" y="30" width="280" height="40" rx="20" fill="var(--surface-sunk)"/>
+        <text x="280" y="56" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-muted)">{L.stage}</text>
+        {seats.map((s) => <rect x={s.x} y={s.y} width="28" height="24" rx="8" fill={s.fill} opacity={s.taken ? '0.45' : undefined}/>)}
+        <g transform="translate(52 306)"><rect width="150" height="40" rx="20" fill="var(--accent)"/><text x="75" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-inverse)">{L.seats}</text></g>
+      </svg>
+    )}
+    {visual === 'branches' && (
+      <svg viewBox="0 0 560 360" role="img" aria-label={alt}>
+        <rect width="560" height="360" fill="var(--surface-raised)"/>
+        <path d="M40 120 H520" stroke="var(--line-strong)" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+        <path d="M40 240 H520" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+        {[120, 260, 400].map((x) => <path d={`M${x} 120 C ${x + 40} 120, ${x + 40} 240, ${x + 80} 240`} stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>)}
+        {[80, 160, 240, 320, 400, 480].map((x) => <circle cx={x} cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/>)}
+        {[80, 200, 280, 340, 420, 480].map((x) => <circle cx={x} cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/>)}
+        <g font-family="Unbounded, sans-serif" font-weight="700" font-size="22"><text x="40" y="92" fill="var(--ink-muted)">PHP 7.2</text><text x="40" y="294" fill="var(--accent)">PHP 8.5</text></g>
+      </svg>
+    )}
+    {visual === 'gift' && (
+      <svg viewBox="0 0 560 360" role="img" aria-label={alt}>
+        <rect width="560" height="360" fill="var(--surface-raised)"/>
+        <g transform="translate(48 70) rotate(-6 130 85)"><rect width="260" height="170" rx="24" fill="var(--block-lemon)"/><rect x="24" y="28" width="96" height="14" rx="7" fill="var(--ink)" opacity="0.75"/><rect x="24" y="52" width="150" height="10" rx="5" fill="var(--ink)" opacity="0.3"/><circle cx="214" cy="46" r="20" fill="var(--block-pink)"/><rect x="24" y="120" width="210" height="22" rx="11" fill="var(--surface-raised)" opacity="0.8"/></g>
+        <g transform="translate(340 60)"><rect width="180" height="240" rx="20" fill="var(--surface-sunk)"/>{[0, 1, 2].map((i) => <><rect x="18" y={24 + i * 52} width="144" height="38" rx="12" fill="var(--surface-raised)"/><rect x="30" y={36 + i * 52} width={70 - i * 14} height="12" rx="6" fill="var(--ink)" opacity="0.35"/></>)}<rect x="18" y="186" width="144" height="34" rx="17" fill="var(--accent)"/></g>
+        <path d="M300 150 C 312 146, 318 144, 330 146" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M322 136 L333 146 L321 156" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    )}
+  </div></div>
+)}

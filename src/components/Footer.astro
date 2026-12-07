@@ -1,16 +1,30 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+import Wave from './Wave.astro';
+import { ui, MAIL, LINKEDIN, GITHUB, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; bg?: string }
+const { lang, bg = 'surface' } = Astro.props;
+const t = ui[lang];
 const year = new Date().getFullYear();
 ---
-
-<footer class="cc-footer"><div class="cc-footer__inner">
-  <p class="cc-footer__line">© {year} Christophe Craig · Tours ⇄ Aotearoa</p>
-  <ul class="cc-footer__links" aria-label={t('footer.links')}>
-    <li><a href="https://github.com/christophecraig" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/christophecraig" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="/rss.xml">RSS</a></li>
-  </ul>
-</div></footer>
+<footer class="velvet">
+  <Wave color={bg} flip />
+  <div class="ft">
+    <div class="wrap">
+      <div class="ft-cta">
+        <p class="h1">{t.footerCta.slice(0, t.footerCta.lastIndexOf(' ') + 1)}<span class="nowrap">{t.footerCta.slice(t.footerCta.lastIndexOf(' ') + 1)}</span></p>
+        <div>
+          <a class="ft-mail" href={`mailto:${MAIL}`}>{MAIL.split('@')[0]}@<wbr />{MAIL.split('@')[1]}</a>
+          <ul class="ft-links">
+            <li><a href={LINKEDIN}>LinkedIn</a></li>
+            <li><a href={GITHUB}>GitHub</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span class="open">{t.footerOpen}</span>
+        <span>© {year} Christophe Craig · {t.footerBased}</span>
+      </div>
+    </div>
+  </div>
+</footer>

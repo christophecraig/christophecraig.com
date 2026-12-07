@@ -1,21 +1,20 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
-import { stripLangFromSlug } from '../i18n/utils';
+import { getNotes, noteSlug } from '../lib/content';
+import { routes } from '../i18n/ui';
 
+/** Flux des notes, les deux langues mêlées (chaque entrée pointe vers sa page). */
 export async function GET(context: APIContext) {
-  const articles = (await getCollection('articles', ({ data }) => !data.draft))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
+  const notes = [...(await getNotes('fr')), ...(await getNotes('en'))].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   return rss({
-    title: 'Christophe Craig',
-    description: 'Articles sur le développement web / Web development articles',
+    title: 'Christophe Craig · Notes',
+    description: "Notes courtes sur le code historique, les refontes et le travail avec l'IA. / Short notes on legacy code, rebuilds and working with AI.",
     site: context.site!,
-    items: articles.map((article) => ({
-      title: article.data.title,
-      pubDate: article.data.date,
-      description: article.data.description,
-      link: `/${article.data.lang}/articles/${stripLangFromSlug(article.id)}/`,
+    items: notes.map((n) => ({
+      title: n.data.title,
+      pubDate: n.data.date,
+      description: n.data.description,
+      link: `${routes.notes[n.data.lang]}${noteSlug(n.id)}/`,
     })),
   });
 }

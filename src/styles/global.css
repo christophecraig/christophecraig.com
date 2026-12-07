@@ -1,9 +1,4 @@
-/* Charte « Entre deux rives » : les tokens d'abord (src/styles/tokens.css, copie exacte de design/tokens.css),
-   puis Tailwind, les composants de référence (design/components/bundle.css, importé tel quel)
-   et les compléments de mise en page du site (site.css). */
-@import './tokens.css';
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
+/* Charte v2 : tokens (générés par pnpm design:build), composants de référence, puis styles du site. */
+@import '../../design/tokens.css';
 @import '../../design/components/bundle.css';
 @import './site.css';
-@import 'tailwindcss/utilities';

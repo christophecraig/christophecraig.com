@@ -1,0 +1,18 @@
+---
+/**
+ * Photo de Christophe (SPEC § 11). Le fichier se dépose dans src/assets/photos/ ;
+ * tant qu'il manque, un emplacement neutre s'affiche (ou rien, avec hideIfMissing).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { file: string; alt: string; lang: Lang; class?: string; hideIfMissing?: boolean; widths?: number[]; sizes?: string }
+const { file, alt, lang, class: cls = '', hideIfMissing = false, widths = [480, 800, 1200, 1600], sizes = '(max-width: 900px) 100vw, 50vw' } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const found = photos[`/src/assets/photos/${file}`]?.default;
+---
+{found ? (
+  <Image src={found} alt={alt} class:list={['photo', cls]} widths={widths} sizes={sizes} loading="lazy" />
+) : !hideIfMissing && (
+  <div class:list={['photo-slot', cls]} role="img" aria-label={ui[lang].photoSoon}>{ui[lang].photoSoon}</div>
+)}

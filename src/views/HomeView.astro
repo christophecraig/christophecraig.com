@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBubbles from '../components/HeroBubbles.astro';
+import Wave from '../components/Wave.astro';
+import Proofs from '../components/Proofs.astro';
+import CaseCard from '../components/CaseCard.astro';
+import OfferCard from '../components/OfferCard.astro';
+import Steps from '../components/Steps.astro';
+import Labo from '../components/Labo.astro';
+import { offers, sections } from '../data/home';
+import { seo } from '../data/seo';
+import { routes, altLang, formatDate, ui, type Lang } from '../i18n/ui';
+import { getCases, getNotes, noteSlug, ogPath } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = sections[lang];
+const cases = await getCases(lang);
+const notes = (await getNotes(lang)).slice(0, 3);
+---
+<BaseLayout lang={lang} title={seo[lang].home.title} fullTitle description={seo[lang].home.description} alt={routes.home[altLang(lang)]} image={ogPath(lang, 'home')}>
+  <HeroBubbles lang={lang} />
+  <Wave color="surface-deep" />
+  <Proofs lang={lang} />
+  <section class="section" aria-labelledby="t-projets">
+    <div class="wrap">
+      <div class="sh"><h2 class="h2" id="t-projets">{s.projects.title}</h2><p>{s.projects.intro} <a href={routes.projects[lang]}>{ui[lang].allProjects}</a></p></div>
+      <div class="cases">{cases.map((c) => <CaseCard entry={c} />)}</div>
+    </div>
+  </section>
+  <section class="section section--tight" aria-labelledby="t-offre">
+    <div class="wrap">
+      <div class="sh"><h2 class="h2" id="t-offre">{s.offer.title}</h2><p>{s.offer.intro}</p></div>
+      <div class="offers">{offers[lang].map((o) => <OfferCard offer={o} lang={lang} />)}</div>
+      <div class="offers-note"><p class="muted">{s.offer.note}</p><a class="cc-btn cc-btn--lemon" href={routes.offer[lang]}>{s.offer.link}</a></div>
+    </div>
+  </section>
+  <section class="section section--tight" aria-labelledby="t-methode">
+    <div class="wrap">
+      <div class="sh"><h2 class="h2" id="t-methode">{s.method.title}</h2></div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+  <section class="section section--tight" aria-labelledby="t-labo">
+    <div class="wrap">
+      <div class="sh"><h2 class="h2" id="t-labo">{s.labo.title}</h2><p>{s.labo.intro}</p></div>
+      <Labo lang={lang} />
+    </div>
+  </section>
+  {notes.length >= 3 && (
+    <section class="section section--tight" aria-labelledby="t-notes">
+      <div class="wrap">
+        <div class="sh"><h2 class="h2" id="t-notes">{s.notes.title}</h2><p><a href={routes.notes[lang]}>{s.notes.link}</a></p></div>
+        <ul class="notes-list">
+          {notes.map((n) => <li class="note-card" data-reveal><span class="small">{formatDate(n.data.date, lang)}</span><h3 class="h3"><a href={`${routes.notes[lang]}${noteSlug(n.id)}/`}>{n.data.title}</a></h3><p>{n.data.description}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</BaseLayout>

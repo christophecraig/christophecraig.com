@@ -1,0 +1,9 @@
+---
+import { steps } from '../data/home';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<ol class="steps">
+  {steps[lang].map(([t, p]) => <li data-reveal><h3 class="h3">{t}</h3><p>{p}</p></li>)}
+</ol>

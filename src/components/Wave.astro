@@ -1,0 +1,6 @@
+---
+/** Séparateur ondulé (charte : cc-wave). color = token de la section suivante. */
+interface Props { color: string; flip?: boolean }
+const { color, flip = false } = Astro.props;
+---
+<svg class="cc-wave" style={`--wave:var(--${color});display:block;margin-top:-1px${flip ? ';transform:scaleY(-1)' : ''}`} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V40 H0Z" fill="currentColor"/></svg>

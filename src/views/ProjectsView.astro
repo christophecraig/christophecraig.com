@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { seo } from '../data/seo';
+import { routes, altLang, type Lang } from '../i18n/ui';
+import { getCases, ogPath } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cases = await getCases(lang);
+const intro = {
+  fr: 'Quatre projets utilisés en production, sur un SaaS utilisé par plus de 350 clients et pour un bar à bière. Pour chacun : le contexte, le problème, ce que j\'ai fait et le résultat.',
+  en: 'Four projects used in production, on a SaaS product used by more than 350 customers and for a craft beer bar. For each one: the context, the problem, what I did and the outcome.',
+}[lang];
+---
+<BaseLayout lang={lang} title={seo[lang].projects.title} description={seo[lang].projects.description} alt={routes.projects[altLang(lang)]} current="projects" image={ogPath(lang, 'projects')}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="h1">{seo[lang].projects.title}</h1>
+      <p class="lead" style="margin-top:var(--space-6);max-width:56ch">{intro}</p>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap"><div class="cases-list">{cases.map((c) => <CaseCard entry={c} />)}</div></div>
+  </section>
+</BaseLayout>

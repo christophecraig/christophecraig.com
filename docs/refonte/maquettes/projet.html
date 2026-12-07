@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Généré par docs/refonte/maquettes/_build.mjs : ne pas modifier à la main. -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Étude de cas · Maquette</title>
+<link rel="icon" href="../../../design/assets/monogramme/cc-bulle.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<link rel="stylesheet" href="../../../design/components/bundle.css">
+<link rel="stylesheet" href="maquettes.css">
+<style>
+
+.case-hero { background: var(--block-sky); border-radius: 0 0 var(--radius-xl) var(--radius-xl); padding: var(--space-12) 0 var(--space-16); }
+.case-hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-12); align-items: center; }
+.case-hero .crumb { color: var(--ink); }
+.case-hero .lead { margin-top: var(--space-6); max-width: 46ch; }
+.case-hero .small { font-weight: 700; margin-bottom: var(--space-3); display: block; }
+.case-body { padding: var(--space-24) 0; }
+.case-body .kv { max-width: 1000px; }
+.result { background: var(--surface-raised); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-md); }
+.video-slot { margin-top: var(--space-16); }
+.video-slot .photo-slot { aspect-ratio: 16 / 9; }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; background: var(--block-forest); border-radius: var(--radius-xl); padding: var(--space-8); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-bubble); transition: transform var(--duration-base) var(--ease-spring); }
+.next:hover { transform: translateY(-6px) rotate(-0.4deg); color: var(--ink); }
+.next .h2 { margin-top: var(--space-2); }
+@media (max-width: 900px) { .case-hero .grid, .next { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .next { transition: none; } .next:hover { transform: none; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="mq-bar"><span>Maquette · Étude de cas (plan de salle)</span><a href="index.html">Toutes les maquettes</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="accueil-a.html"><img src="../../../design/assets/monogramme/cc-bulle.svg" alt="" width="44" height="44">Christophe Craig</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Navigation principale">
+      <ul class="nav" id="nav">
+        <li><a href="projet.html" aria-current="page">Projets</a></li>
+        <li><a href="offre.html">Offre</a></li>
+        <li><a href="#">Notes</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a class="lang" href="#" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<section class="case-hero">
+  <div class="wrap grid">
+    <div>
+      <a class="crumb" href="accueil-a.html">← Tous les projets</a>
+      <span class="small">Welogin · Front-end · En production</span>
+      <h1 class="h1">Choisir sa place sur un plan de salle</h1>
+      <p class="lead">Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps.</p>
+      <ul class="cc-tags meta"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva</li></ul>
+    </div>
+    <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma d'un plan de salle : des places libres, prises et sélectionnées">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <rect x="140" y="30" width="280" height="40" rx="20" fill="var(--surface-sunk)"/>
+  <text x="280" y="56" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-muted)">Scène</text>
+  <rect x="52" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="96" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="212" y="96" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="316" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="96" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="212" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="130" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="130" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="164" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="164" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="164" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="198" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="356" y="198" width="28" height="24" rx="8" fill="var(--accent)"/><rect x="396" y="198" width="28" height="24" rx="8" fill="var(--accent)"/><rect x="436" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="198" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="252" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="316" y="232" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="396" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="516" y="232" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="52" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="92" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="132" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="172" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="212" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="252" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="316" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="356" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="396" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="436" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/><rect x="476" y="266" width="28" height="24" rx="8" fill="var(--line-strong)" opacity="0.45"/><rect x="516" y="266" width="28" height="24" rx="8" fill="var(--block-sky)"/>
+  <g transform="translate(52 306)"><rect width="150" height="40" rx="20" fill="var(--accent)"/><text x="75" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink-inverse)">2 places</text></g>
+</svg></div><span class="placeholder-tag">Capture à venir : page publique d'un client</span></div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <div class="kv">
+      <h2>Contexte</h2>
+      <div class="prose" data-reveal><p>Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Le grand public devait pouvoir choisir sa place sur un plan de salle et la réserver directement dans la boutique en ligne d'un client.</p></div>
+      <h2>Le problème</h2>
+      <div class="prose" data-reveal><p>Le back-end Laravel répond lentement. La cause est une architecture de base de données historique : même avec un code propre, une réservation prend du temps. Sur un plan de salle, ce délai se remarque tout de suite, parce que chaque clic attend une réponse.</p></div>
+      <h2>Ce que j'ai fait</h2>
+      <div class="prose" data-reveal><p>J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. Plutôt que de faire attendre le visiteur, j'ai mis en place une interface optimiste : la place passe en « réservée » dès l'envoi de la requête.</p><p>Si elle a été prise entre-temps par quelqu'un d'autre, l'interface recharge le plan et affiche l'erreur. À ma connaissance, c'était une première dans l'entreprise.</p></div>
+      <h2>Résultat</h2>
+      <div class="result prose" data-reveal><p>Le plan de salle est en production, utilisé par le grand public sur la boutique en ligne d'un client. Le clic a un effet immédiat, et le cas de la place déjà prise reste traité proprement.</p></div>
+      <h2>Stack</h2>
+      <ul class="cc-tags"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva (canvas)</li><li class="cc-tag">API Laravel existante</li></ul>
+    </div>
+    <div class="video-slot" data-reveal><div class="photo-slot">Vidéo courte en boucle : sélection d'une place (à venir)</div></div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+    <a class="next" href="projet.html">
+      <div><span class="small">Projet suivant</span><p class="h2">Faire passer un SaaS de PHP 7.2 à PHP 8.5</p></div>
+      <div class="media"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 560 360" role="img" aria-label="Schéma de deux branches maintenues en parallèle, 7.2 et 8.5, avec des clients qui passent de l'une à l'autre">
+  <rect width="560" height="360" fill="var(--surface-raised)"/>
+  <path d="M40 120 H520" stroke="var(--line-strong)" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <path d="M40 240 H520" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 120 C 160 120, 160 240, 200 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M260 120 C 300 120, 300 240, 340 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M400 120 C 440 120, 440 240, 480 240" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="80" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="160" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="240" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="320" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="400" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/><circle cx="480" cy="120" r="11" fill="var(--surface-raised)" stroke="var(--line-strong)" stroke-width="4"/>
+  <circle cx="80" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="200" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="280" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="340" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="420" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/><circle cx="480" cy="240" r="11" fill="var(--block-forest)" stroke="var(--accent)" stroke-width="4"/>
+  <g font-family="Unbounded, sans-serif" font-weight="700" font-size="22"><text x="40" y="92" fill="var(--ink-muted)">PHP 7.2</text><text x="40" y="294" fill="var(--accent)">PHP 8.5</text></g>
+</svg></div><span class="placeholder-tag">Visuel provisoire</span></div>
+    </a>
+  </div>
+</section>
+</main>
+<footer class="velvet">
+  <svg class="cc-wave" style="--wave:var(--surface);display:block;margin-top:-1px;transform:scaleY(-1)" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V40 H0Z" fill="currentColor"/></svg>
+  <div class="ft">
+    <div class="wrap">
+      <div class="ft-cta">
+        <p class="h1">Un projet, une refonte, un poste ? Écrivez-moi.</p>
+        <div>
+          <a class="ft-mail" href="mailto:contact@christophecraig.com">contact@christophecraig.com</a>
+          <ul class="ft-links">
+            <li><a href="https://www.linkedin.com/in/christophecraig">LinkedIn</a></li>
+            <li><a href="https://github.com/christophecraig">GitHub</a></li>
+            <li><a href="#">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span class="open">Ouvert aux échanges</span>
+        <span>© 2026 Christophe Craig · Basé à Tours</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+{
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Fermer' : 'Menu'; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const els = document.querySelectorAll('[data-reveal]');
+    els.forEach((el) => el.classList.add('cc-reveal'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  }
+}
+</script>
+</body>
+</html>

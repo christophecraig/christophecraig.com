@@ -1,0 +1,26 @@
+---
+import { races, racesUi } from '../data/courses';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = racesUi[lang];
+const loc = lang === 'fr' ? 'fr-FR' : 'en-GB';
+const num = (n: number, d = 1) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+const date = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+const place = (p: string) => p.replace('Nouvelle-Zélande', u.nz);
+---
+<h3 class="h3 races-title" id="t-races">{u.caption}</h3>
+<table class="races" aria-labelledby="t-races">
+  <thead><tr><th scope="col">{u.date}</th><th scope="col">{u.race}</th><th scope="col">{u.dist}</th><th scope="col">{u.time}</th></tr></thead>
+  <tbody>
+    {races.map((r) => (
+      <tr>
+        <td class="r-date">{date(r.date)}</td>
+        <th scope="row"><span class="r-name">{r.name}</span><span class="r-place">{place(r.place)}</span></th>
+        <td>{num(r.km)} km{r.dplus && <span class="r-place">{lang === 'fr' ? `${num(r.dplus, 0)} m D+` : `+${num(r.dplus, 0)} m elevation`}</span>}</td>
+        <td class="r-time">{r.time}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p class="races-note">{u.note}</p>
