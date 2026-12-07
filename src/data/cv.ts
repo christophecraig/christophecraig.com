@@ -39,7 +39,7 @@ export const cv: Record<Lang, Cv> = {
           { lead: 'Les Apprentis Agris', text: ' : mission en équipe avec un designer intégrateur et un chef de projet ; développement WordPress (plugin sur mesure, recherche à facettes, custom post types, droits par profil).' },
         ],
       },
-      { title: 'Développeur web · Web Genius, Nouvelle-Zélande', when: 'Début 2021 → mi-2022', items: [{ text: 'Marketing web pour les petites entreprises locales : CSS, JavaScript, retouche photo.' }] },
+      { title: 'Design and Implementation Support · Web Genius, Nouvelle-Zélande', when: 'Début 2021 → mi-2022', items: [{ text: 'Marketing web pour les petites entreprises locales : CSS, JavaScript, retouche photo.' }] },
       {
         title: 'Web concepteur puis développeur · PMB Services (apprentissage)', when: '2015 → 2019',
         items: [
@@ -90,7 +90,7 @@ export const cv: Record<Lang, Cv> = {
           { lead: 'Les Apprentis Agris', text: ': team project with a designer-integrator and a project manager; WordPress development (custom plugin, faceted search, custom post types, per-profile permissions).' },
         ],
       },
-      { title: 'Web developer · Web Genius, New Zealand', when: 'Early 2021 to mid-2022', items: [{ text: 'Web marketing for small local businesses: CSS, JavaScript, photo editing.' }] },
+      { title: 'Design and Implementation Support · Web Genius, New Zealand', when: 'Early 2021 to mid-2022', items: [{ text: 'Web marketing for small local businesses: CSS, JavaScript, photo editing.' }] },
       {
         title: 'Web designer, then developer · PMB Services (apprenticeship)', when: '2015 to 2019',
         items: [
