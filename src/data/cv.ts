@@ -25,7 +25,7 @@ export const cv: Record<Lang, Cv> = {
         context: 'Welogin est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne.',
         items: [
           { text: "Pilote la migration de PHP 7.2 vers PHP 8.5 d'un SaaS utilisé par plus de 350 clients : deux branches maintenues en parallèle, bascule progressive des clients en production." },
-          { text: "Conçu et développé le front de la réservation sur plan de salle (React, Next.js, Konva), utilisée par le grand public ; interface optimiste pour masquer la latence d'un back-end historique." },
+          { text: "Refonte du plan de salle de la vente en ligne pour la nouvelle boutique (V3) : front conçu et développé en React, Next.js et Konva, utilisé par le grand public ; choix de place instantané." },
           { text: "Repris une branche cartes cadeaux ouverte depuis près d'un an, adaptée à la vente en ligne et livrée en production ; logique déplacée vers le service de commandes en Laravel et scripts cron migrés : moins d'appels, traitements plus rapides." },
           { text: 'Conçu et développé la facturation électronique (Factur-X, Chorus Pro) dans un cadre réglementaire encore mouvant.' },
           { text: "Référent des installations de contrôle d'accès (portiques, tripodes) chez les clients, et du support associé." },
@@ -76,7 +76,7 @@ export const cv: Record<Lang, Cv> = {
         context: 'Welogin is ticketing and management software for tourism and culture: more than 350 customers, more than 950 points of sale and more than 240 online shops.',
         items: [
           { text: 'Leading the migration of a SaaS product used by more than 350 customers from PHP 7.2 to PHP 8.5: two branches maintained in parallel, customers switched over gradually in production.' },
-          { text: 'Designed and built the front end for seat booking on seating plans (React, Next.js, Konva), used by the public; an optimistic interface hides the latency of a legacy back end.' },
+          { text: 'Rebuilt the online sales seating plan for the new online shop (V3): designed and built the front end in React, Next.js and Konva, used by the public; seat selection is instant.' },
           { text: 'Took over a gift card branch that had been open for almost a year, adapted it for online sales and shipped it to production; moved the logic into the Laravel order service and migrated cron scripts, cutting calls and speeding up processing.' },
           { text: 'Designed and built electronic invoicing (Factur-X, Chorus Pro) while the regulations were still taking shape.' },
           { text: 'Lead contact for access control installations (gates, turnstiles) at customer sites, and for the related support.' },

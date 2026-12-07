@@ -134,7 +134,7 @@ export const visualScreen = (label) => frame(`<svg viewBox="0 0 560 360" role="i
 </svg>`, label);
 
 export const CASES = [
-  { slug: 'plan-de-salle', color: 'block-sky', title: 'Choisir sa place sur un plan de salle', hook: 'Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps.', meta: 'Welogin', tags: ['React', 'Next.js', 'Konva'], visual: visualSeats },
+  { slug: 'plan-de-salle', color: 'block-sky', title: 'Refondre le plan de salle de la boutique en ligne', hook: 'Dans le cadre de la nouvelle boutique en ligne Welogin (V3), la refonte du plan de salle de la vente en ligne.', meta: 'Welogin', tags: ['React', 'Next.js', 'Konva'], visual: visualSeats },
   { slug: 'migration-php', color: 'block-forest', title: 'Faire passer un SaaS de PHP 7.2 à PHP 8.5', hook: 'Une migration client par client, sans grand soir, sur un logiciel utilisé par plus de 350 clients.', meta: 'Welogin', tags: ['PHP', 'Migration', 'Serveurs'], visual: visualBranches },
   { slug: 'cartes-cadeaux', color: 'block-lemon', title: 'Des cartes cadeaux, du comptoir à la boutique en ligne', hook: "Une branche ouverte depuis près d'un an, reprise, adaptée à la vente en ligne et livrée en production.", meta: 'Welogin', tags: ['Laravel', 'PHP', 'Front et back'], visual: visualGift },
   { slug: 'chez-dub', color: 'block-pink', title: 'Chez Dub! : le bar à bière qui gère ses écrans tout seul', hook: 'Un CMS sur mesure qui alimente à la fois le site du bar et ses écrans.', meta: 'Freelance', tags: ['Strapi', 'Vue.js', 'Next.js'], visual: visualScreen },

@@ -256,8 +256,8 @@ ${header('projets', 'Étude de cas (plan de salle)')}
     <div>
       <a class="crumb" href="accueil-a.html">← Tous les projets</a>
       <span class="small">Welogin · Front-end · En production</span>
-      <h1 class="h1">Choisir sa place sur un plan de salle</h1>
-      <p class="lead">Un plan de salle interactif pour le grand public, qui répond au clic même quand le serveur prend son temps.</p>
+      <h1 class="h1">Refondre le plan de salle de la boutique en ligne</h1>
+      <p class="lead">Dans le cadre de la nouvelle boutique en ligne Welogin (V3), la refonte du plan de salle de la vente en ligne.</p>
       <ul class="cc-tags meta"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva</li></ul>
     </div>
     ${visualSeats('Capture à venir : page publique d\'un client')}
@@ -267,13 +267,13 @@ ${header('projets', 'Étude de cas (plan de salle)')}
   <div class="wrap">
     <div class="kv">
       <h2>Contexte</h2>
-      <div class="prose" data-reveal><p>Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Le grand public devait pouvoir choisir sa place sur un plan de salle et la réserver directement dans la boutique en ligne d'un client.</p></div>
+      <div class="prose" data-reveal><p>Welogin, édité par Log'in Informatique, est un logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne. Welogin a développé une nouvelle version de sa boutique en ligne, la V3.</p></div>
       <h2>Le problème</h2>
-      <div class="prose" data-reveal><p>Le back-end Laravel répond lentement. La cause est une architecture de base de données historique : même avec un code propre, une réservation prend du temps. Sur un plan de salle, ce délai se remarque tout de suite, parce que chaque clic attend une réponse.</p></div>
+      <div class="prose" data-reveal><p>Dans le cadre de cette nouvelle boutique, le plan de salle de la vente en ligne était à refaire : c'est là que le grand public choisit sa place et la réserve directement dans la boutique en ligne d'un client.</p></div>
       <h2>Ce que j'ai fait</h2>
-      <div class="prose" data-reveal><p>J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva. Plutôt que de faire attendre le visiteur, j'ai mis en place une interface optimiste : la place passe en « réservée » dès l'envoi de la requête.</p><p>Si elle a été prise entre-temps par quelqu'un d'autre, l'interface recharge le plan et affiche l'erreur. À ma connaissance, c'était une première dans l'entreprise.</p></div>
+      <div class="prose" data-reveal><p>J'ai fait la refonte du plan de salle pour la vente en ligne. J'ai conçu et développé le front en React et Next.js, avec un plan dessiné en canvas grâce à Konva.</p><p>Le choix d'une place s'affiche immédiatement : elle passe en « réservée » dès le clic (interface optimiste). Si quelqu'un d'autre l'a prise entre-temps, le plan se met à jour et le visiteur est prévenu. À ma connaissance, c'était une première dans l'entreprise.</p></div>
       <h2>Résultat</h2>
-      <div class="result prose" data-reveal><p>Le plan de salle est en production, utilisé par le grand public sur la boutique en ligne d'un client. Le clic a un effet immédiat, et le cas de la place déjà prise reste traité proprement.</p></div>
+      <div class="result prose" data-reveal><p>Le nouveau plan de salle est en production dans la boutique V3, utilisé par le grand public sur la boutique en ligne d'un client. Le choix de place est immédiat, et le cas de la place déjà prise est traité proprement.</p></div>
       <h2>Stack</h2>
       <ul class="cc-tags"><li class="cc-tag">React</li><li class="cc-tag">Next.js</li><li class="cc-tag">Konva (canvas)</li><li class="cc-tag">API Laravel existante</li></ul>
     </div>
@@ -460,7 +460,7 @@ ${header('cv', 'CV')}
       <div class="job"><h3>Développeur web · Log'in Informatique, éditeur de Welogin</h3><p class="when">Mi-2022 → aujourd'hui</p><p class="ctx">Logiciel de billetterie et de gestion pour le tourisme et la culture : plus de 350 clients, plus de 950 points de vente équipés, plus de 240 sites de vente en ligne.</p>
         <ul>
           <li>Pilote la migration de PHP 7.2 vers PHP 8.5 d'un SaaS utilisé par plus de 350 clients : deux branches maintenues en parallèle, bascule progressive des clients en production.</li>
-          <li>Conçu et développé le front de la réservation sur plan de salle (React, Next.js, Konva), utilisée par le grand public ; interface optimiste pour masquer la latence d'un back-end historique.</li>
+          <li>Refonte du plan de salle de la vente en ligne pour la nouvelle boutique (V3) : front conçu et développé en React, Next.js et Konva, utilisé par le grand public ; choix de place instantané.</li>
           <li>Repris une branche cartes cadeaux ouverte depuis près d'un an, adaptée à la vente en ligne et livrée en production ; logique déplacée vers le service de commandes en Laravel et scripts cron migrés : moins d'appels, traitements plus rapides.</li>
           <li>Conçu et développé la facturation électronique (Factur-X, Chorus Pro) dans un cadre réglementaire encore mouvant.</li>
           <li>Référent des installations de contrôle d'accès (portiques, tripodes) chez les clients, et du support associé.</li>
