@@ -21,8 +21,8 @@ export const about = {
     ],
     portiqueAlt: 'Un portique de contrôle d\'accès installé chez un client',
     runTitle: 'Quand je ne code pas, je cours',
-    runAlt: 'Christophe pendant une course à pied',
-    runCredit: 'Photo du WAI2K : Brent Robinson',
+    runAlts: ["Christophe à l'arrivée du WAI2K 25 km, en Nouvelle-Zélande", 'Christophe pendant le 20 km de Paris', "Christophe avec sa médaille à l'arrivée du marathon de Chinon"],
+    runCredit: 'Crédits photo : WAI2K, Brent Robinson ; 20 km de Paris, photo officielle de la course.',
   },
   en: {
     h1: "Hi, I'm Christophe.",
@@ -43,7 +43,7 @@ export const about = {
     ],
     portiqueAlt: 'An access control gate installed at a customer site',
     runTitle: "When I'm not coding, I'm running",
-    runAlt: 'Christophe out on a run',
-    runCredit: 'WAI2K photo: Brent Robinson',
+    runAlts: ['Christophe at the finish of the WAI2K 25 km in New Zealand', 'Christophe running the Paris 20 km', 'Christophe with his medal at the finish of the Chinon marathon'],
+    runCredit: 'Photo credits: WAI2K, Brent Robinson; Paris 20 km, official race photo.',
   },
 } satisfies Record<Lang, unknown>;

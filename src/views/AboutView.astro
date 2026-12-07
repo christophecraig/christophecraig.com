@@ -9,6 +9,8 @@ import { routes, altLang, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const a = about[lang];
+// Zone visible dans le carré des photos de course (photos verticales : on garde le visage et le dossard).
+const runPositions = ['50% 50%', '50% 15%', '50% 75%'];
 ---
 <BaseLayout lang={lang} title={seo[lang].about.title} description={seo[lang].about.description} alt={routes.about[altLang(lang)]} current="about" image={ogPath(lang, 'about')}>
   <section class="about-hero">
@@ -42,7 +44,7 @@ const a = about[lang];
         <div class="run-top">
           <h2 class="h2">{a.runTitle}</h2>
           <div class="run-slots">
-            {[1, 2, 3].map((n) => <PhotoSlot file={`course-${n}.jpg`} alt={a.runAlt} lang={lang} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
+            {runPositions.map((position, i) => <PhotoSlot file={`course-${i + 1}.jpg`} alt={a.runAlts[i]} lang={lang} position={position} widths={[300, 600]} sizes="(max-width: 900px) 33vw, 240px" />)}
             <p class="note run-credit">{a.runCredit}</p>
           </div>
         </div>
