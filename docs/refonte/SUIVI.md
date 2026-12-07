@@ -31,7 +31,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 - [ ] Réglages nginx (page 404, redirections 301, cache de `/_astro/`) : voir [`nginx.md`](nginx.md), à faire quand Christophe a accès au serveur
 - [ ] État de la bascule PHP 8.5 (au retour de Christophe)
 - [ ] Page publique d'un client Welogin avec le plan de salle
-- [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
+- [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`) : `course-1.jpg` posée (WAI2K 25 km, 21 nov. 2026, photo de Brent Robinson, accord du photographe confirmé par Christophe, crédit visible à décider) ; reste le portrait, les deux photos de Chez Dub!/portique et `course-2`, `course-3`
 - [ ] Témoignage du gérant de Chez Dub!
 - [x] Identifiant du site Umami Cloud renseigné (7 déc.) ; statistiques actives dès la mise en ligne
 - [ ] Vidéo en boucle du plan de salle (avec la page client)
