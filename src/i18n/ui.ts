@@ -85,3 +85,10 @@ export function formatDate(date: Date, lang: Lang): string {
 export function readingTime(body: string): number {
   return Math.max(1, Math.round(body.trim().split(/\s+/).filter(Boolean).length / 200));
 }
+
+/**
+ * Statistiques Umami Cloud (choix de Christophe, 7 décembre 2026) : sans cookie.
+ * Coller ici l'identifiant du site (Umami, Websites, Edit, Tracking code : data-website-id).
+ * Tant qu'il est vide, aucun script n'est chargé. data-domains limite le suivi au site en production.
+ */
+export const UMAMI = { src: 'https://cloud.umami.is/script.js', websiteId: '', domains: 'christophecraig.com,www.christophecraig.com' };

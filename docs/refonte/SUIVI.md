@@ -5,7 +5,7 @@
 
 ## Où on en est
 
-**Étape en cours :** 6, technique.
+**Étape en cours :** 7, notes.
 **En attente de Christophe :** rien pour l'instant. Maquettes validées : [captures](maquettes/README.md), [version interactive](https://claude.ai/artifact/WjeDxtfby1XHS8ioyRZ4G1).
 
 ## Étapes
@@ -17,14 +17,14 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [x] **3. Maquettes** ⛔ (validées le 7 déc. 2026 ; accueil = piste C) : accueil (ordinateur et mobile), étude de cas, Offre, À propos, CV, en 2 ou 3 pistes, dans `docs/refonte/maquettes/` (HTML + captures PNG).
 - [x] **4. Visuels** ([détail](visuels/README.md)) : captures réelles mises en scène pour Chez Dub!, Apprentis Agris et le carnet NZ ; schémas conservés pour les projets Welogin ; vidéos et photos en emplacements non bloquants.
 - [x] **5. Intégration** : composants, pages FR/EN (accueil, projets et 4 études de cas, offre, notes, à propos, CV, 404), retrait des contenus abandonnés (Les Garçons Bouchers, Coinchette, recherche et Fuse.js, Articles), PDF du CV généré au build, redirections des anciennes adresses.
-- [ ] **6. Technique** : statistiques sans cookies (outil choisi par Christophe), SEO, Open Graph, performance.
+- [x] **6. Technique** : Umami Cloud branché (en attente de l'identifiant du site), SEO (titres, descriptions, canonique, hreflang, sitemap), images Open Graph par page, performance relevée.
 - [ ] **7. Notes** : collection, gabarits, RSS ; la section s'affiche à partir de 3 notes.
 - [ ] **8. Course à pied** : faisabilité Strava / Coros vérifiée et annoncée, puis intégration.
 - [ ] **9. Recette et mise en ligne** ⛔ : relecture par un agent qui n'a pas produit le travail, `pnpm build`, fusion de `refonte` dans `master`.
 
 ## Questions ouvertes pour Christophe
 
-- Outil de statistiques sans cookies (étape 6) : Cloudflare Web Analytics, Umami, GoatCounter ou Plausible. Question posée le 7 déc.
+_Aucune pour l'instant._
 
 ## À compléter plus tard (non bloquant)
 
@@ -32,6 +32,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 - [ ] Page publique d'un client Welogin avec le plan de salle
 - [ ] Photos dans `src/assets/photos/` (`portrait.jpg`, `chez-dub-ecran.jpg`, `portique.jpg`, `course-*.jpg`)
 - [ ] Témoignage du gérant de Chez Dub!
+- [ ] Identifiant du site Umami Cloud à coller dans `UMAMI.websiteId` (`src/i18n/ui.ts`) : les statistiques démarrent au build suivant
 - [ ] Vidéo en boucle du plan de salle (avec la page client)
 - [ ] Vidéo ou photo des écrans de Chez Dub!, à filmer sur place
 - [ ] Captures de Kindred (application privée)
@@ -88,6 +89,7 @@ Chaque étape marquée ⛔ se termine par une validation de Christophe avant la 
 | 2026-12-07 | Images Open Graph 1200 × 630 générées au build (satori + sharp), une par page et par langue, au pastel de la page ; scène réelle pour Chez Dub! | SPEC § 13 : une vraie image par page |
 | 2026-12-07 | Performance relevée : accueil ≈ 230 Ko (dont 143 Ko de polices), LCP < 0,2 s en local ; images en WebP et en différé sous la ligne de flottaison | Pages légères (SPEC § 13), rien à optimiser en urgence |
 | 2026-12-07 | Scènes recomposées : cadre du téléphone corrigé (bord droit de 36 px contre 12 px à gauche) | Retour de Christophe : la capture mobile paraissait resserrée |
+| 2026-12-07 | Statistiques : Umami Cloud, script chargé seulement quand l'identifiant est renseigné et seulement sur christophecraig.com | Choix de Christophe ; rien ne part depuis les builds locaux ou de prévisualisation |
 
 ## Notes pour les étapes à venir
 
