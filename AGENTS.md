@@ -12,6 +12,8 @@ La refonte a été validée par Christophe et fusionnée dans `master` le 7 déc
 
 Un push sur `master` déploie en production : travailler sur une branche dont le nom dit ce qu'elle contient, sous la forme `type/description-courte` en kebab-case. Jamais de nom généré ou aléatoire (`claude/…`, `codex/…`) ; seules les branches de Dependabot gardent leur nom automatique.
 
+**Jusqu'au 14 décembre 2026 inclus : fusionner directement dans `master`, sans attendre de validation.** Christophe n'a que son téléphone et ne voit les changements qu'une fois en production. Pousser la branche, la fusionner dans `master` et vérifier que le déploiement « Build & Deploy » réussit, après un `pnpm build` sans erreur et la checklist de `design/README.md`. À partir du 15 décembre, retour à la règle normale : la branche seule, la fusion sur demande.
+
 - `feat/` : nouvelle fonctionnalité (`feat/export-pdf`)
 - `fix/` : correction de bug (`fix/menu-mobile`)
 - `design/` : changement visuel ou de charte (`design/margin-mobile`)
