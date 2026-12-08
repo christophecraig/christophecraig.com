@@ -2,8 +2,8 @@
 
 > Version 1.0 · 7 décembre 2026 · Validée par Christophe.
 > Source : l'audit marketing et recrutement rédigé avec Christophe ([document d'audit](https://claude.ai/artifact/2WchoZEipRysYsY8hfobvy)) et ses réponses à une cinquantaine de questions.
-> **Ce fichier fait autorité pour la refonte.** Il remplace la charte « Entre deux rives » (`design/`, v1.0.3), abandonnée à la demande explicite de Christophe.
-> L'avancement se suit dans [`SUIVI.md`](SUIVI.md).
+> **Ce fichier fait autorité pour la refonte.** Il remplace la charte « Entre deux rives » (ancienne v1.0.3 de `design/`), abandonnée à la demande explicite de Christophe ; `design/` contient désormais la charte v2.
+> Refonte terminée et fusionnée dans `master` le 7 décembre 2026. Décisions et éléments restant à fournir : [`SUIVI.md`](SUIVI.md).
 
 ---
 
