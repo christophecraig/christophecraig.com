@@ -1,5 +1,7 @@
 # Prompt de lancement de la refonte
 
+> **Historique.** La refonte est terminée et fusionnée dans `master` (7 décembre 2026) : ce prompt n'est plus à utiliser tel quel. Les consignes à jour sont dans [`AGENTS.md`](../../AGENTS.md).
+
 Copier le bloc ci-dessous dans une nouvelle session d'agent ouverte sur le dépôt `christophecraig/christophecraig.com`. Le même prompt sert à **reprendre** le travail : l'agent repart de `SUIVI.md`.
 
 ---

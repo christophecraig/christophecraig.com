@@ -2,11 +2,15 @@
 
 Site personnel bilingue FR/EN de Christophe Craig : Astro 6, CSS sur les variables de la charte (pas de framework CSS depuis la refonte), contenu en Markdown. Gestionnaire de paquets : **pnpm**. Structure du code : voir [`README.md`](README.md).
 
-## Refonte en cours : à lire en premier
+## Contexte : la refonte de décembre 2026 est terminée
 
-Une refonte complète est lancée (décembre 2026). **[`docs/refonte/SPEC.md`](docs/refonte/SPEC.md) fait autorité sur tout ce qui suit dans ce fichier**, en particulier sur la charte « Entre deux rives », abandonnée à la demande de Christophe et remplacée par la charte v2 de `design/`. L'avancement est dans [`docs/refonte/SUIVI.md`](docs/refonte/SUIVI.md), à mettre à jour à chaque commit. Le prompt de lancement est dans [`docs/refonte/PROMPT.md`](docs/refonte/PROMPT.md). Le travail se fait sur la branche `refonte` : un push sur `master` déploie en production.
+La refonte a été validée par Christophe et fusionnée dans `master` le 7 décembre 2026. Ses documents restent la référence :
 
-Les sections ci-dessous décrivent l'état avant refonte. Elles restent valables pour le processus (build, FR/EN, versionnage de la charte).
+- [`docs/refonte/SPEC.md`](docs/refonte/SPEC.md) fait autorité sur le contenu : faits vérifiés sur Christophe (§ 3), positionnement, études de cas, règles éditoriales. **Ne jamais inventer** de chiffre, de client, de résultat ni de témoignage.
+- [`docs/refonte/SUIVI.md`](docs/refonte/SUIVI.md) : journal des décisions et liste « À compléter plus tard » (photos, vidéos, réglages nginx…). Y consigner toute nouvelle décision.
+- [`docs/refonte/PROMPT.md`](docs/refonte/PROMPT.md) : prompt de lancement, gardé pour l'historique.
+
+Un push sur `master` déploie en production : travailler sur une branche.
 
 ## Design : lecture obligatoire avant toute modification visuelle
 
