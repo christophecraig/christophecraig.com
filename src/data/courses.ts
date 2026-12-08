@@ -16,6 +16,6 @@ export const races: Race[] = [
 ];
 
 export const racesUi = {
-  fr: { caption: 'Mes dernières courses', note: 'Chronos relevés par ma montre, distances mesurées au GPS.', date: 'Date', race: 'Course', dist: 'Distance', time: 'Temps', nz: 'Nouvelle-Zélande' },
-  en: { caption: 'My recent races', note: 'Times as recorded by my watch, distances measured by GPS.', date: 'Date', race: 'Race', dist: 'Distance', time: 'Time', nz: 'New Zealand' },
+  fr: { caption: 'Mes dernières courses', note: 'Chronos relevés par ma montre, distances mesurées au GPS ; allure calculée à partir des deux.', time: 'Temps', pace: 'Allure', dplus: 'D+', trail: 'Trail', totalRaces: 'courses', totalKm: 'km courus', totalDplus: 'm de D+', nz: 'Nouvelle-Zélande' },
+  en: { caption: 'My recent races', note: 'Times as recorded by my watch, distances measured by GPS; pace worked out from both.', time: 'Time', pace: 'Pace', dplus: 'Climb', trail: 'Trail', totalRaces: 'races', totalKm: 'km raced', totalDplus: 'm of climbing', nz: 'New Zealand' },
 };

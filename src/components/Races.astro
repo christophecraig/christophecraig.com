@@ -8,19 +8,43 @@ const loc = lang === 'fr' ? 'fr-FR' : 'en-GB';
 const num = (n: number, d = 1) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
 const date = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
 const place = (p: string) => p.replace('Nouvelle-Zélande', u.nz);
+const secs = (t: string) => t.split(':').reduce((acc, v) => acc * 60 + Number(v), 0);
+// Allure calculée : temps écoulé de la montre divisé par la distance GPS (rien d'inventé).
+const pace = (r: (typeof races)[number]) => {
+  const s = Math.round(secs(r.time) / r.km);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+// Un pastel par type de course : trail, marathon, 15 km et plus, 10 km, moins.
+const tint = (r: (typeof races)[number]) =>
+  r.trail ? 'forest' : r.km >= 40 ? 'lemon' : r.km >= 15 ? 'pink' : r.km >= 9.5 ? 'sky' : 'lilac';
+// Dossards épinglés de travers : inclinaison fixe par position, redressés au survol.
+const tilts = ['-1.6deg', '1.1deg', '-0.7deg', '1.5deg', '-1.2deg', '0.8deg', '-1.4deg', '0.6deg', '-0.9deg'];
+const totalKm = races.reduce((acc, r) => acc + r.km, 0);
+const totalDplus = races.reduce((acc, r) => acc + (r.dplus ?? 0), 0);
 ---
-<h3 class="h3 races-title" id="t-races">{u.caption}</h3>
-<table class="races" aria-labelledby="t-races">
-  <thead><tr><th scope="col">{u.date}</th><th scope="col">{u.race}</th><th scope="col">{u.dist}</th><th scope="col">{u.time}</th></tr></thead>
-  <tbody>
-    {races.map((r) => (
-      <tr>
-        <td class="r-date">{date(r.date)}</td>
-        <th scope="row"><span class="r-name">{r.name}</span><span class="r-place">{place(r.place)}</span></th>
-        <td>{num(r.km)} km{r.dplus && <span class="r-place">{lang === 'fr' ? `${num(r.dplus, 0)} m D+` : `+${num(r.dplus, 0)} m elevation`}</span>}</td>
-        <td class="r-time">{r.time}</td>
-      </tr>
+<div class="race-board velvet">
+  <div class="race-board-top">
+    <h3 class="h2" id="t-races">{u.caption}</h3>
+    <dl class="race-totals">
+      <div><dt>{u.totalRaces}</dt><dd class="stat">{races.length}</dd></div>
+      <div><dt>{u.totalKm}</dt><dd class="stat">{num(totalKm, 0)}</dd></div>
+      <div><dt>{u.totalDplus}</dt><dd class="stat">{num(totalDplus, 0)}</dd></div>
+    </dl>
+  </div>
+  <ol class="bibs" aria-labelledby="t-races" tabindex="0">
+    {races.map((r, i) => (
+      <li class:list={['bib', `bib--${tint(r)}`, { 'bib--wide': r.km >= 20 }]} style={`--tilt: ${tilts[i % tilts.length]}`}>
+        <p class="bib-head"><time datetime={r.date}>{date(r.date)}</time>{r.trail && <span class="bib-flag">{u.trail}</span>}</p>
+        <h4 class="bib-name">{r.name}</h4>
+        <p class="bib-place">{place(r.place)}</p>
+        <p class="bib-km"><span class:list={['bib-num', r.km >= 20 ? 'display' : 'stat bib-num--sm']}>{num(r.km)}</span> km</p>
+        <dl class="bib-stats">
+          <div><dt>{u.time}</dt><dd>{r.time}</dd></div>
+          <div><dt>{u.pace}</dt><dd>{pace(r)}<span class="bib-unit">/km</span></dd></div>
+          {r.dplus && <div><dt>{u.dplus}</dt><dd>{num(r.dplus, 0)}<span class="bib-unit"> m</span></dd></div>}
+        </dl>
+      </li>
     ))}
-  </tbody>
-</table>
+  </ol>
+</div>
 <p class="races-note">{u.note}</p>

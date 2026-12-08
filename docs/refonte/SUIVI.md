@@ -112,6 +112,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 | 2026-12-07 | Bouton « Menu » mobile calé à droite (il flottait au milieu à cause du `<nav>` vide) | Vu sur les captures de recette |
 | 2026-12-07 | Chronos affichés tels que la montre les a enregistrés, avec la mention « Chronos relevés par ma montre, distances mesurées au GPS » | Les temps officiels peuvent différer de quelques secondes |
 | 2026-12-08 | AGENTS.md, en-têtes de SPEC.md et de PROMPT.md mis à jour : refonte terminée, plus de branche `refonte` à suivre | Ces fichiers décrivaient encore une refonte en cours |
+| 2026-12-08 | Courses : le tableau devient un panneau velours (seul aplat `surface-deep` de la page À propos, hors pied de page) où chaque course est un dossard pastel épinglé de travers, redressé au survol. Taille selon la distance (20 km et plus sur deux colonnes, chiffre `display`), pastel selon le type (trail forêt, marathon citron, 15 km et plus rose, 10 km ciel, moins lilas), totaux calculés (courses, km, D+) et allure calculée (temps montre ÷ distance GPS). Carrousel horizontal sur mobile | Christophe trouvait le tableau « plat et inintéressant » ; aucun chiffre ajouté qui ne découle des données saisies |
 
 ## Notes pour les étapes à venir
 
