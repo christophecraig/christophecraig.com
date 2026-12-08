@@ -43,4 +43,5 @@ Résumé des interdits (liste complète dans `design/README.md`) : pas de thème
 
 - Lancer la checklist « Vérification avant livraison » de `design/README.md`.
 - Lancer `pnpm build` sans erreur.
+- Lancer `pnpm test:a11y` (après `pnpm build`) : audit axe-core WCAG 2.2 A/AA, socle du RGAA, sur toutes les pages à 390px et 1440px, contrastes recalculés sur les fonds texturés ou en dégradé, et contrôle du mode sombre forcé. Le même test tourne avant chaque déploiement et le bloque s'il échoue. Il ne remplace pas un audit RGAA complet (navigation au clavier, lecteur d'écran, pertinence des alternatives).
 - Mettre à jour les contenus FR **et** EN (`src/data/*.ts`, `src/i18n/ui.ts`, `src/content/*/fr|en`). Les pages de `src/pages/fr` et `src/pages/en` sont minces : elles appellent une vue de `src/views/` avec leur langue.

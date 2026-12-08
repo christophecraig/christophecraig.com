@@ -53,7 +53,7 @@ const fontFiles = [f0, f1, f2, f3, f4, f5, f6, f7];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="only light" />
     {fontFiles.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <script is:inline>
       // Pas de texte dans une police de secours : la page reste masquée jusqu'à ce que les polices
