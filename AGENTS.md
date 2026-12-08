@@ -10,14 +10,15 @@ La refonte a été validée par Christophe et fusionnée dans `master` le 7 déc
 - [`docs/refonte/SUIVI.md`](docs/refonte/SUIVI.md) : journal des décisions et liste « À compléter plus tard » (photos, vidéos, réglages nginx…). Y consigner toute nouvelle décision.
 - [`docs/refonte/PROMPT.md`](docs/refonte/PROMPT.md) : prompt de lancement, gardé pour l'historique.
 
-Un push sur `master` déploie en production : travailler sur une branche dont le nom dit ce qu'elle contient, sous la forme `type/description-courte` en kebab-case. Jamais de nom généré ou aléatoire (`claude/…`, `codex/…`).
+Un push sur `master` déploie en production : travailler sur une branche dont le nom dit ce qu'elle contient, sous la forme `type/description-courte` en kebab-case. Jamais de nom généré ou aléatoire (`claude/…`, `codex/…`) ; seules les branches de Dependabot gardent leur nom automatique.
 
-- `feature/` : nouvelle fonctionnalité (`feature/export-pdf`)
+- `feat/` : nouvelle fonctionnalité (`feat/export-pdf`)
 - `fix/` : correction de bug (`fix/menu-mobile`)
 - `design/` : changement visuel ou de charte (`design/margin-mobile`)
 - `content/` : textes, notes, photos, courses (`content/note-migration-php`)
 - `docs/` : documentation du dépôt (`docs/fin-refonte`)
-- `chore/` : dépendances, build, outillage (`chore/maj-astro`)
+- `deps/` : mise à jour de dépendances (`deps/astro-6`)
+- `chore/` : build, outillage, configuration (`chore/deploiement`)
 
 ## Design : lecture obligatoire avant toute modification visuelle
 
