@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste C : la reprise</title>
+<meta name="claude:search" content="Maquette de direction artistique pour un site personnel de développeur : le titre de l'accueil arrive décousu et une aiguille le recoud, point par point. La page montre aussi les boutons, étiquettes, cartes, séparateurs et bandes de velours revus dans un vocabulaire de couture, puis la liste de ce que ce changement touche dans la charte et le code.">
+<meta name="color-scheme" content="only light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<style>
+/* Maquette « la reprise ». Valeurs : tokens.css, sauf les tokens PROPOSÉS ci-dessous (à ajouter à tokens.json si validé). */
+:root {
+  /* Proposés, charte v3 */
+  --stitch-width: 2px;          /* épaisseur d'un point */
+  --stitch-dash: 8px;           /* longueur d'un point */
+  --stitch-gap: 6px;            /* écart entre deux points */
+  --stitch-inset: 8px;          /* retrait de la surpiqûre depuis le bord */
+  --duration-stitch: 450ms;     /* une couture (5 points) */
+  --ease-tug: cubic-bezier(0.7, 0, 0.2, 1);  /* coup de fil sec : remplace ease-squish */
+  --shadow-quilt: inset 0 3px 0 rgba(255, 255, 255, 0.40), inset 0 -4px 0 rgba(31, 77, 58, 0.10), 0 2px 4px rgba(31, 77, 58, 0.08), 0 10px 22px rgba(31, 77, 58, 0.10); /* ex shadow-bubble, reflet adouci */
+}
+@property --sew { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+html { color-scheme: only light; background: var(--surface); }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/1.6 var(--font-sans); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h2, h3 { text-wrap: balance; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-8); }
+@media (max-width: 640px) { .wrap { padding: 0 var(--space-4); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--ink-muted); }
+section { padding: var(--space-24) 0; }
+@media (max-width: 640px) { section { padding: var(--space-16) 0; } }
+.sh { margin-bottom: var(--space-12); display: grid; gap: var(--space-4); }
+.sh p { max-width: 60ch; color: var(--ink-muted); }
+
+/* Point droit réutilisable : une ligne de points en dégradé, longueurs exactes des tokens */
+.stitch-x { background-image: repeating-linear-gradient(90deg, var(--st) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))); background-repeat: no-repeat; }
+
+/* En-tête */
+.hd .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: var(--space-6); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font: 600 19px/1 var(--font-display); letter-spacing: -0.02em; }
+.mono { width: 44px; height: 44px; border-radius: 14px; background: var(--surface-deep); box-shadow: var(--shadow-quilt); display: grid; place-items: center; color: var(--ink-inverse); font: 800 17px/1 var(--font-display); }
+.hd nav { font: 700 16px/1 var(--font-sans); }
+@media (max-width: 520px) { .hd nav { display: none; } }
+.hd nav a { color: var(--ink); text-decoration: none; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); }
+.hd nav a[aria-current] { background: var(--surface-deep); color: var(--ink-inverse); }
+
+/* ---------- Hero : la reprise ---------- */
+.hero { padding: var(--space-8) 0 var(--space-24); }
+.hero h1 { position: relative; max-width: 15ch; line-height: 1.34; touch-action: pan-y; }
+.pc { position: relative; display: inline-block; padding: 0.02em 0.26em 0.08em; margin: 0; color: var(--ink-inverse); background-color: var(--surface-deep);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 9px);
+  transition: transform var(--duration-slow) var(--ease-tug); }
+.pc.first { border-top-left-radius: var(--radius-sm); border-bottom-left-radius: var(--radius-sm); }
+.pc.last { border-top-right-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); }
+/* Ourlet : surpiqûre citron en haut et en bas de chaque bande */
+.pc::before { content: ""; position: absolute; left: 0; right: 0; top: 0.12em; bottom: 0.12em; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap)));
+  background-size: 100% var(--stitch-width), 100% var(--stitch-width); background-position: 0 0, 0 100%; background-repeat: no-repeat; background-attachment: scroll;
+  transition: clip-path var(--duration-slow) var(--ease-out); clip-path: inset(0 0 0 0); }
+.pc.first::before { left: 0.3em; } .pc.last::before { right: 0.3em; }
+/* Effilochage : fils qui dépassent sur les bords déchirés */
+.pc::after { content: ""; position: absolute; top: 14%; bottom: 14%; right: -0.12em; width: 0.12em; opacity: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--surface-deep) 0 2px, transparent 2px 6px); transition: opacity var(--duration-base) var(--ease-out); }
+/* Couture entre deux morceaux : points de surjet en biais, citron */
+.seam { position: absolute; left: 0; top: 6%; bottom: 6%; width: 0.42em; translate: -50% 0; pointer-events: none; background: var(--accent-inverse);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3 L17 15' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3 L17 15' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y;
+  clip-path: inset(0 0 0 0); transition: clip-path var(--duration-stitch) steps(5, end); }
+.pc.first .seam { display: none; }
+/* État décousu */
+.torn .pc { transform: translate(var(--x), var(--y)) rotate(var(--r)); cursor: pointer; }
+.torn .pc::before { clip-path: inset(0 100% 0 0); }
+.torn .pc:not(.last)::after, .torn .pc:not(.first) .fray { opacity: 1; }
+.torn .seam { clip-path: inset(0 0 100% 0); }
+.pc .fray { position: absolute; top: 14%; bottom: 14%; left: -0.12em; width: 0.12em; opacity: 0; pointer-events: none; background: repeating-linear-gradient(180deg, var(--surface-deep) 0 2px, transparent 2px 6px); transition: opacity var(--duration-base) var(--ease-out); }
+.torn .pc.set { transform: none; cursor: default; }
+.torn .pc.set:not(.last)::after { opacity: 0; } .torn .pc.set .fray { opacity: 0; }
+.torn .pc.sewn .seam { clip-path: inset(0 0 0 0); }
+.torn .pc.hem::before { clip-path: inset(0 0 0 0); }
+.torn .pc.set.first .fray, .torn .pc.set.last::after { opacity: 0; }
+/* Aiguille */
+.needle { position: absolute; left: 0; top: 0; width: 0.9em; height: auto; pointer-events: none; opacity: 0; z-index: 2; overflow: visible; }
+.hero .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-6); min-height: 48px; font: 700 16px/1.3 var(--font-sans); color: var(--ink-muted); }
+.hero .tools [hidden], .hero .tools[hidden] { display: none; }
+.hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); align-items: end; margin-top: var(--space-8); }
+.hero .lead { max-width: 54ch; }
+.hero .lead strong { font-weight: 800; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+
+/* Écusson brodé (ex-sticker) */
+.patch-badge { position: relative; width: 168px; aspect-ratio: 1; border-radius: 50%; background: var(--block-lilac); box-shadow: var(--shadow-quilt), inset 0 0 0 7px var(--surface-deep); transform: rotate(-8deg); display: grid; place-items: center; }
+.patch-badge::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; border: var(--stitch-width) dashed var(--accent); }
+.patch-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.patch-badge .mono { width: 60px; height: 60px; border-radius: 18px; font-size: 22px; box-shadow: var(--shadow-sm); }
+@media (max-width: 720px) { .hero .row { grid-template-columns: minmax(0, 1fr); } .patch-badge { width: 132px; justify-self: end; margin-top: calc(-1 * var(--space-8)); } .patch-badge .mono { width: 48px; height: 48px; font-size: 18px; } }
+
+/* ---------- Bouton cousu ---------- */
+.btn { --st: var(--accent-inverse); position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-pill); font: 800 17px/1.2 var(--font-sans); text-decoration: none; cursor: pointer; isolation: isolate;
+  transition: transform var(--duration-base) var(--ease-tug), box-shadow var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
+.btn::after { content: ""; position: absolute; inset: 5px; border-radius: inherit; border: var(--stitch-width) dashed var(--st); pointer-events: none; z-index: -1; transition: inset var(--duration-base) var(--ease-tug); }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover::after { inset: 4px; }
+.btn:active { transform: translateY(1px); box-shadow: var(--shadow-press); }
+.btn:active::after { inset: 7px; }
+.btn--primary { background: var(--accent); color: var(--ink-inverse); box-shadow: var(--shadow-quilt); }
+.btn--primary:hover { background: var(--accent-strong); color: var(--ink-inverse); }
+.btn--secondary { --st: var(--line-strong); background: var(--surface-raised); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong), var(--shadow-sm); }
+.btn--secondary::after { inset: 6px; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out), inset var(--duration-base) var(--ease-tug); }
+.btn--secondary:hover::after { opacity: 1; inset: 6px; }
+.btn--secondary:active::after { inset: 8px; }
+.btn--lemon { --st: var(--accent); background: var(--block-lemon); color: var(--ink); box-shadow: var(--shadow-quilt); }
+
+/* ---------- Étiquette tissée ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.tag { position: relative; display: inline-block; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 700 14px/1.4 var(--font-sans); box-shadow: var(--shadow-sm); }
+.tag::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; border: 1.5px dashed var(--line-strong); pointer-events: none; }
+
+/* ---------- Carte cousue ---------- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+@media (max-width: 800px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.card { position: relative; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--case); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-quilt);
+  transition: transform var(--duration-base) var(--ease-tug), box-shadow var(--duration-base) var(--ease-out); }
+.card::after { content: ""; position: absolute; inset: var(--stitch-inset); border-radius: calc(var(--radius-lg) - var(--stitch-inset)); border: var(--stitch-width) dashed var(--accent); pointer-events: none;
+  --sew: 0deg; -webkit-mask: conic-gradient(from 200deg, #000 var(--sew), transparent 0); mask: conic-gradient(from 200deg, #000 var(--sew), transparent 0);
+  transition: --sew var(--duration-slow) linear; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-quilt), var(--shadow-lg); color: var(--ink); }
+.card:hover::after, .card:focus-visible::after, .card.demo::after { --sew: 360deg; }
+.card:active { transform: none; box-shadow: var(--shadow-press); }
+.card:focus-visible { outline-offset: 3px; }
+.media { aspect-ratio: 16 / 9; border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-md); display: grid; place-items: center; color: var(--ink-muted); font: 500 15px/1.45 var(--font-sans); padding: var(--space-4); text-align: center; }
+.card-body { display: grid; gap: var(--space-3); padding: 0 var(--space-2) var(--space-2); }
+
+/* ---------- Séparateur : couture ondulée ---------- */
+.sep { display: block; width: 100%; height: 48px; margin-top: -1px; }
+
+/* ---------- Bande de velours ourlée ---------- */
+.velvet { position: relative; background-color: var(--surface-deep); color: var(--ink-inverse);
+  background-image: repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 9px);
+  background-size: 100% var(--stitch-width), 100% var(--stitch-width), auto; background-position: 0 14px, 0 calc(100% - 14px), 0 0; background-repeat: no-repeat, no-repeat, repeat; }
+.proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); padding: var(--space-16) 0; list-style: none; margin: 0; }
+.proofs li { display: grid; gap: var(--space-2); align-content: start; }
+.proofs .stat { color: var(--accent-inverse); }
+.proofs .stat--word { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
+.proofs span:last-child { font: 600 17px/1.4 var(--font-sans); }
+@media (max-width: 900px) { .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Apparition faufilée ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Démo et tableau d'impacts ---------- */
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }
+.spec { background: var(--surface-raised); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-md); display: grid; gap: var(--space-4); align-content: start; }
+.spec .h3 { margin: 0; }
+.spec .row-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; min-height: 64px; }
+.spec p { font-size: 16px; color: var(--ink-muted); }
+.impacts { width: 100%; border-collapse: collapse; font-size: 16px; }
+.impacts th, .impacts td { text-align: left; vertical-align: top; padding: var(--space-4); border-top: 2px dashed var(--line); }
+.impacts thead th { border-top: 0; font: 700 14px/1.2 var(--font-sans); color: var(--ink-muted); }
+.impacts td:first-child { font-weight: 800; }
+.impacts code { font: 400 14px/1.5 var(--font-mono); background: var(--surface-sunk); border-radius: 8px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+@media (max-width: 720px) {
+  .impacts thead { display: none; }
+  .impacts tr { display: grid; padding: var(--space-4) 0; border-top: 2px dashed var(--line); }
+  .impacts td { border: 0; padding: var(--space-1) 0; }
+  .impacts td::before { content: attr(data-l); display: block; font: 700 14px/1.3 var(--font-sans); color: var(--ink-muted); }
+}
+.questions { display: grid; gap: var(--space-4); max-width: 70ch; padding-left: var(--space-6); }
+footer { padding: var(--space-16) 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:hover, .btn:active, .card:hover { transform: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="wrap">
+  <a class="brand" href="#"><span class="mono" aria-hidden="true">cc</span>Christophe Craig</a>
+  <nav aria-label="Principale"><a href="#" aria-current="page">Accueil</a> <a href="#impacts">Impacts</a></nav>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <h1 class="display" id="t-hero">Je transforme <span class="sr">le code que personne n'ose toucher</span><span id="patch" aria-hidden="true"></span> en produit qui avance.</h1>
+    <div class="tools" id="tools" aria-live="polite" hidden><span id="hint">Passez le doigt ou la souris sur les coutures pour recoudre le code.</span><button type="button" class="btn btn--secondary" id="redo" hidden>Tout découdre</button></div>
+    <div class="row">
+      <div>
+        <p class="lead"><strong>Développeur full stack senior, orienté produit.</strong> Depuis 2015, je conçois et modernise des applications web, de la billetterie utilisée par plus de 350 structures aux outils sur mesure de commerces de quartier. Basé à Tours, je travaille en français et en anglais.</p>
+        <div class="ctas"><a class="btn btn--primary" href="#">M'écrire</a><a class="btn btn--secondary" href="#">Voir mon CV</a></div>
+      </div>
+      <div class="patch-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="16" fill="var(--ink)"><textPath href="#circ" textLength="410" lengthAdjust="spacing">Tours · français · english · Tours · français · english · </textPath></text></svg><span class="mono">cc</span></div>
+    </div>
+  </div>
+</section>
+
+<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path d="M0 34 C 120 14, 240 14, 360 34 S 600 54, 720 34 S 960 14, 1080 34 S 1320 54, 1440 34" fill="none" stroke="var(--accent-inverse)" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/></svg>
+<div class="velvet">
+  <ul class="wrap proofs">
+    <li><span class="stat">2015</span><span>Dans le web depuis</span></li>
+    <li><span class="stat">350+</span><span>Clients sur le SaaS que je développe</span></li>
+    <li><span class="stat">FR · EN</span><span>2 ans en Nouvelle-Zélande</span></li>
+    <li><span class="stat stat--word">Du code au portique</span><span>Jusqu'au portique installé chez le client</span></li>
+  </ul>
+</div>
+
+<section aria-labelledby="t-voc">
+  <div class="wrap">
+    <div class="sh reveal"><h2 class="h2" id="t-voc">Le vocabulaire couture</h2><p>Tout ce qui « faisait bulle » (relief brillant, écrasement, rebond, inclinaison au survol) passe au tissu : des surpiqûres, des ourlets, un fil qu'on tire. Survolez, pressez, tabulez.</p></div>
+    <div class="demo-grid reveal">
+      <div class="spec"><h3 class="h3">Boutons cousus</h3>
+        <div class="row-demo"><a class="btn btn--primary" href="#">M'écrire</a><a class="btn btn--secondary" href="#">Voir mon CV</a><a class="btn btn--lemon" href="#">Voir l'offre</a></div>
+        <p>Une surpiqûre intérieure. Au survol, le bouton monte de 2px et la couture s'élargit. Pressé, il s'enfonce d'1px, la couture se resserre et le geste se termine sur un coup de fil sec (<code>ease-tug</code>). Plus d'écrasement ni de rebond.</p></div>
+      <div class="spec"><h3 class="h3">Étiquettes tissées</h3>
+        <ul class="tags"><li class="tag">Laravel</li><li class="tag">PHP</li><li class="tag">Front et back</li></ul>
+        <p>Une étiquette cousue sur le vêtement : une pilule avec un point fin sur le bord intérieur. Aucune animation.</p></div>
+      <div class="spec"><h3 class="h3">Écusson brodé</h3>
+        <div class="row-demo"><div class="patch-badge" style="width:120px;margin:var(--space-2) 0 0;justify-self:start" aria-hidden="true"><span class="mono" style="width:44px;height:44px;font-size:16px">cc</span></div></div>
+        <p>L'ancien sticker devient un écusson : bord brodé en velours et couronne de points. Il reste incliné, comme cousu un peu de travers, mais ne bouge pas.</p></div>
+      <div class="spec"><h3 class="h3">Ourlets et coutures ondulées</h3>
+        <p>Les bandes de velours (preuves, pied de page) prennent un ourlet citron en haut et en bas. Le séparateur ondulé garde sa forme et gagne une couture qui suit la vague (voir au-dessus des chiffres). Toujours au plus deux par page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-cards" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal"><h2 class="h2" id="t-cards">Cartes : la couture se fait au survol</h2><p>Au survol ou au focus clavier, une aiguille fait le tour de la carte et laisse une surpiqûre. La carte monte de 4px sans pencher. Sur mobile, sans survol, la seconde carte montre l'état final.</p></div>
+    <div class="cards reveal">
+      <a class="card" href="#" style="--case:var(--block-lemon)"><span class="media">Capture du projet sur son citron</span><span class="card-body"><span class="h3">Des cartes cadeaux, du comptoir à la boutique en ligne</span><span class="muted">Une branche ouverte depuis près d'un an, reprise, adaptée à la vente en ligne et livrée en production.</span><ul class="tags"><li class="tag">Laravel</li><li class="tag">PHP</li><li class="tag">Front et back</li></ul></span></a>
+      <a class="card demo" href="#" style="--case:var(--block-forest)"><span class="media">Capture du projet sur sa forêt</span><span class="card-body"><span class="h3">Faire passer un SaaS de PHP 7.2 à PHP 8.5</span><span class="muted">Une migration client par client, sans grand soir, sur un logiciel utilisé par plus de 350 clients.</span><ul class="tags"><li class="tag">PHP</li><li class="tag">Migration</li><li class="tag">Serveurs</li></ul></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="impacts" aria-labelledby="t-imp" style="background:var(--surface-sunk)">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-imp">Ce que la reprise change</h2><p>Inventaire complet, du plus visible au plus discret. Rien n'est encore modifié dans la charte ni dans le site : tout part de cette maquette, une fois validée.</p></div>
+    <table class="impacts">
+      <thead><tr><th>Élément</th><th>Aujourd'hui (bulle)</th><th>Avec la reprise</th><th>Fichiers touchés</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Élément">Hero de l'accueil</td><td data-l="Aujourd'hui">Mots en pastilles pastel penchées qui flottent, éclatent au toucher (<code>pop</code>) puis tout seuls après 2,6 s.</td><td data-l="Avec la reprise">La phrase est une bande de velours déchirée en morceaux effilochés et dispersés. Une aiguille recoud chaque jointure en cinq points de surjet citron ; le morceau se remet en place d'un coup sec, et l'ourlet de la bande se pique quand la ligne est complète. On recoud en passant le doigt ou la souris sur les coutures, ou d'un tap ; sinon tout se recoud seul après 2,6 s. Bouton « Tout découdre ». Les coutures restent visibles : le code est réparé, pas caché.</td><td data-l="Fichiers"><code>HeroBubbles.astro</code> (renommé <code>HeroReprise.astro</code>), <code>site.css</code> § hero, <code>home.ts</code> (textes d'aide FR/EN)</td></tr>
+        <tr><td data-l="Élément">Textes d'aide du hero</td><td data-l="Aujourd'hui">« Touchez une bulle pour remettre le code en ordre », « Remettre le désordre ».</td><td data-l="Avec la reprise">« Passez le doigt ou la souris sur les coutures pour recoudre le code », « Tout découdre ». Anglais à écrire : « Run your finger or mouse along the seams to stitch the code back together », « Unpick it all ».</td><td data-l="Fichiers"><code>src/data/home.ts</code></td></tr>
+        <tr><td data-l="Élément">Boutons</td><td data-l="Aujourd'hui">Relief bulle brillant, écrasement <code>scale(0.96)</code> et rebond <code>ease-squish</code>.</td><td data-l="Avec la reprise">Surpiqûre intérieure, montée de 2px, enfoncement d'1px au clic, coup de fil sec. Le bouton secondaire montre sa couture au survol seulement.</td><td data-l="Fichiers"><code>components/Button/</code>, <code>bundle.css</code></td></tr>
+        <tr><td data-l="Élément">Cartes de projet</td><td data-l="Aujourd'hui">Montent de 6px et penchent de 0,6° ; s'écrasent au clic.</td><td data-l="Avec la reprise">Montent de 4px sans pencher ; une surpiqûre se coud tout autour en 700 ms ; s'enfoncent au clic.</td><td data-l="Fichiers"><code>components/CaseCard/</code>, <code>bundle.css</code>, <code>.next</code> et <code>.offer</code> dans <code>site.css</code></td></tr>
+        <tr><td data-l="Élément">Étiquettes</td><td data-l="Aujourd'hui">Pilule lait, ombre légère.</td><td data-l="Avec la reprise">Même pilule, point fin sur le bord intérieur.</td><td data-l="Fichiers"><code>components/Tag/</code>, <code>bundle.css</code></td></tr>
+        <tr><td data-l="Élément">Apparition au défilement</td><td data-l="Aujourd'hui">Ressort : 32px, <code>scale(0.96)</code>, dépassement.</td><td data-l="Avec la reprise">Plus de ressort ni de zoom : 24px et fondu, sans dépassement.</td><td data-l="Fichiers"><code>bundle.css</code> (<code>cc-reveal</code>)</td></tr>
+        <tr><td data-l="Élément">Séparateur ondulé</td><td data-l="Aujourd'hui">Vague pleine.</td><td data-l="Avec la reprise">Même vague, avec une couture qui la suit (citron sur velours, velours sur pastel ou crème).</td><td data-l="Fichiers"><code>Wave.astro</code>, <code>components/Wave/</code></td></tr>
+        <tr><td data-l="Élément">Bandes de velours</td><td data-l="Aujourd'hui">Velours côtelé seul.</td><td data-l="Avec la reprise">Ourlet citron en haut et en bas.</td><td data-l="Fichiers"><code>site.css</code> (<code>.velvet</code>, pied de page, panneau des courses)</td></tr>
+        <tr><td data-l="Élément">Sticker du hero</td><td data-l="Aujourd'hui">Disque lilas penché, texte en cercle.</td><td data-l="Avec la reprise">Écusson brodé : bord velours, couronne de points.</td><td data-l="Fichiers"><code>site.css</code> (<code>.sticker</code>)</td></tr>
+        <tr><td data-l="Élément">Logo dans l'en-tête</td><td data-l="Aujourd'hui">Tourne de 8° et grossit au survol.</td><td data-l="Avec la reprise">Ne bouge plus. Le dessin du monogramme n'est pas touché.</td><td data-l="Fichiers"><code>site.css</code> (<code>.brand</code>)</td></tr>
+        <tr><td data-l="Élément">Dossards des courses</td><td data-l="Aujourd'hui">Épinglés de travers, se redressent au survol.</td><td data-l="Avec la reprise">Inchangés : épinglés sur du velours, ils sont déjà dans le thème textile. Seule l'ombre change de nom.</td><td data-l="Fichiers"><code>site.css</code> (<code>.bib</code>)</td></tr>
+        <tr><td data-l="Élément">Ombres en relief</td><td data-l="Aujourd'hui"><code>shadow-bubble</code> sur une vingtaine d'éléments.</td><td data-l="Avec la reprise">Renommée <code>shadow-quilt</code> (matelassé), reflet du haut adouci de 0,55 à 0,40.</td><td data-l="Fichiers"><code>tokens.json</code>, <code>site.css</code>, <code>bundle.css</code>, <code>build.mjs</code></td></tr>
+        <tr><td data-l="Élément">Tokens</td><td data-l="Aujourd'hui"><code>ease-squish</code>, <code>shadow-bubble</code>.</td><td data-l="Avec la reprise">Retirés ou renommés. Ajoutés : <code>stitch-width</code> 2px, <code>stitch-dash</code> 8px, <code>stitch-gap</code> 6px, <code>stitch-inset</code> 8px, <code>duration-stitch</code> 450ms, <code>ease-tug</code>, <code>shadow-quilt</code>. Charte en <strong>v3.0.0</strong> (version majeure).</td><td data-l="Fichiers"><code>tokens.json</code>, puis <code>pnpm design:build</code> (<code>tokens.css</code>, <code>gallery.html</code>), <code>CHANGELOG.md</code></td></tr>
+        <tr><td data-l="Élément">Règles de la charte</td><td data-l="Aujourd'hui">« Côté bulle », « bulle pressée », « piste C : bulles en ordre », au plus un bloc velours par page en plus du pied de page.</td><td data-l="Avec la reprise">Nouveau principe « la reprise » : on répare, et la réparation se voit. Les morceaux de velours du titre ne comptent pas comme un bloc. Nouvelles interdictions : pas de bulle, pas d'écrasement, pas de rebond, pas d'inclinaison au survol (sauf dossards et écusson).</td><td data-l="Fichiers"><code>design/README.md</code>, <code>docs/refonte/SPEC.md</code> § 10, <code>SUIVI.md</code></td></tr>
+        <tr><td data-l="Élément">Galerie et captures</td><td data-l="Aujourd'hui">Galerie et captures montrent les bulles.</td><td data-l="Avec la reprise">Galerie régénérée avec une section « Couture » ; captures de la charte et des maquettes refaites.</td><td data-l="Fichiers"><code>design/scripts/build.mjs</code>, <code>docs/refonte/charte/*.png</code>, <code>docs/refonte/maquettes/</code></td></tr>
+        <tr><td data-l="Élément">Accessibilité</td><td data-l="Aujourd'hui">Titre lisible sans JavaScript, animations coupées en mouvement réduit.</td><td data-l="Avec la reprise">Pareil. Le titre est lu d'un bloc par les lecteurs d'écran (texte masqué, morceaux décoratifs cachés). Texte crème sur velours : 8,8:1 en aplat, à recalculer par <code>pnpm test:a11y</code> sur la texture. Les coutures sont décoratives : aucune information ne passe par elles.</td><td data-l="Fichiers"><code>tests/</code> (vérifier le sélecteur du hero)</td></tr>
+        <tr><td data-l="Élément">Ce qui ne change pas</td><td data-l="Aujourd'hui" colspan="3">Palette, typographies, rayons, espacements, monogramme (dessin et fichier), images de partage (elles n'utilisent que le monogramme), focus violet, contenu des pages.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="t-q">
+  <div class="wrap">
+    <div class="sh"><h2 class="h2" id="t-q">À trancher avant de passer à la charte</h2></div>
+    <ol class="questions">
+      <li><strong>Le monogramme s'appelle « bulle ».</strong> Deux « c » qui se chevauchent « comme deux bulles ». Je n'y touche pas sans ta demande : on le garde tel quel, ou tu veux une version brodée plus tard ?</li>
+      <li><strong>Le chiffre du contraste crème sur velours</strong> (8,8:1) est calculé sur l'aplat sans texture ; il sera recalculé par le build de la charte.</li>
+      <li><strong>L'anglais des textes d'aide</strong> est une proposition à valider.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path d="M0 34 C 120 14, 240 14, 360 34 S 600 54, 720 34 S 960 14, 1080 34 S 1320 54, 1440 34" fill="none" stroke="var(--accent-inverse)" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/></svg>
+<footer class="velvet"><div class="wrap"><p>Maquette de la piste C « la reprise », décembre 2026. Les captures de projets sont des emplacements.</p></div></footer>
+
+<script>
+{
+  const words = "le code que personne n'ose toucher".split(' ');
+  // Désordre : décalage (em), rotation (deg). Écart horizontal ajouté par rangée au calcul.
+  const seeds = [[-0.06, 0.16, -6], [0.04, -0.2, 5], [-0.03, 0.12, 4], [0.05, -0.14, -7], [-0.05, 0.2, 5], [0.03, -0.12, -4]];
+  const patch = document.getElementById('patch');
+  const h1 = document.getElementById('t-hero');
+  patch.innerHTML = words.map((w, i) => (i ? '<wbr>' : '') + `<span class="pc" data-i="${i}"><span class="fray"></span><span class="seam"></span>${w}</span>`).join('');
+  const pcs = [...patch.querySelectorAll('.pc')];
+  let rows = [];
+
+  const layout = () => {
+    rows = [];
+    pcs.forEach((p) => {
+      const last = rows[rows.length - 1];
+      if (last && last[0].offsetTop === p.offsetTop) last.push(p); else rows.push([p]);
+    });
+    rows.forEach((r) => r.forEach((p, k) => {
+      p.classList.toggle('first', k === 0);
+      p.classList.toggle('last', k === r.length - 1);
+      const s = seeds[+p.dataset.i % seeds.length];
+      const spread = (k - (r.length - 1) / 2) * 0.16;
+      p.style.setProperty('--x', `${s[0] + spread}em`);
+      p.style.setProperty('--y', `${s[1]}em`);
+      p.style.setProperty('--r', `${s[2]}deg`);
+    }));
+  };
+  layout();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const tools = document.getElementById('tools');
+    const hint = document.getElementById('hint');
+    const redo = document.getElementById('redo');
+    tools.hidden = false;
+    h1.classList.add('torn');
+
+    // Aiguille
+    const ns = 'http://www.w3.org/2000/svg';
+    const needle = document.createElementNS(ns, 'svg');
+    needle.setAttribute('viewBox', '0 0 20 80');
+    needle.classList.add('needle');
+    needle.innerHTML = '<path d="M10 2 C 13 2 13 8 12 12 L 10.6 76 L 9.4 76 L 8 12 C 7 8 7 2 10 2 Z" fill="var(--surface-raised)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="10" cy="8" rx="1.2" ry="3" fill="var(--ink)"/><path d="M10 8 C 18 14 2 22 10 30" fill="none" stroke="var(--accent-inverse)" stroke-width="1.6" stroke-linecap="round"/>';
+    h1.appendChild(needle);
+
+    let queue = [];
+    let timers = [];
+    const isDone = () => pcs.every((p) => p.classList.contains('set'));
+    const hemRow = (r) => { if (r.every((p) => p.classList.contains('set'))) r.forEach((p, k) => setTimeout(() => p.classList.add('hem'), k * 90)); };
+    const rowOf = (p) => rows.find((r) => r.includes(p));
+    const finish = () => { if (isDone()) { hint.hidden = true; redo.hidden = false; } };
+
+    const stitchAnim = (p) => {
+      const x = p.offsetLeft, y = p.offsetTop, h = p.offsetHeight;
+      const zig = [0, 1, 2, 3, 4].flatMap((n) => [
+        { transform: `translate(${x - 4}px, ${y + h * (0.06 + n * 0.18) - h * 0.75}px) rotate(18deg)`, opacity: 1 },
+        { transform: `translate(${x + 4}px, ${y + h * (0.16 + n * 0.18) - h * 0.75}px) rotate(18deg)`, opacity: 1 },
+      ]);
+      zig[0].opacity = 0; zig[zig.length - 1].opacity = 0;
+      needle.animate(zig, { duration: 450, easing: 'linear' });
+    };
+
+    // Coudre la jointure à gauche d'un morceau (ou poser un morceau seul sur sa rangée)
+    const sew = (p) => {
+      const r = rowOf(p); const k = r.indexOf(p);
+      if (r.length === 1) { if (!p.classList.contains('set')) { p.classList.add('set'); hemRow(r); finish(); } return; }
+      const right = k === 0 ? r[1] : p; // la première d'une rangée se coud avec sa voisine
+      if (right.classList.contains('sewn')) return;
+      const left = r[r.indexOf(right) - 1];
+      left.classList.add('set'); right.classList.add('set');
+      setTimeout(() => { right.classList.add('sewn'); stitchAnim(right); }, 220);
+      setTimeout(() => { hemRow(r); finish(); }, 700);
+    };
+    const pending = () => pcs.filter((p) => {
+      const r = rowOf(p);
+      return r.length === 1 ? !p.classList.contains('set') : (r.indexOf(p) > 0 && !p.classList.contains('sewn'));
+    });
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const auto = (start, step) => { clear(); timers.push(setTimeout(function tick() { const n = pending()[0]; if (n) { sew(n); timers.push(setTimeout(tick, step)); } }, start)); };
+
+    // Passer le doigt ou la souris sur une couture
+    h1.addEventListener('pointermove', (e) => {
+      const b = h1.getBoundingClientRect();
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      for (const p of pending()) {
+        const sx = p.offsetLeft, top = p.offsetTop, h = p.offsetHeight;
+        const near = rowOf(p).length === 1 ? (x > sx && x < sx + p.offsetWidth) : Math.abs(x - sx) < h * 0.35;
+        if (near && y > top - h * 0.2 && y < top + h * 1.2) sew(p);
+      }
+    });
+    patch.addEventListener('click', (e) => { const p = e.target.closest('.pc'); if (p) sew(p); });
+    redo.addEventListener('click', () => {
+      clear();
+      pcs.forEach((p) => p.classList.remove('set', 'sewn', 'hem'));
+      hint.hidden = false; redo.hidden = true;
+      auto(2600, 450);
+    });
+    new ResizeObserver(layout).observe(h1);
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(() => { layout(); auto(2600, 450); }); io.disconnect(); } });
+    io.observe(h1);
+  }
+
+  // Apparition faufilée
+  const rv = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: 0.15 });
+    rv.forEach((el) => ro.observe(el));
+  } else rv.forEach((el) => el.classList.add('in'));
+}
+</script>
+</body>
+</html>

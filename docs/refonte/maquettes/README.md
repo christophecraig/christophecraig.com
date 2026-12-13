@@ -4,7 +4,13 @@
 
 Textes en français ; l'anglais arrive à l'intégration. Les visuels des projets sont des schémas provisoires, remplacés par les vraies captures à l'étape 4.
 
-## Piste C « Bulles en ordre » (fusion A + B, recommandée)
+## Piste C, deuxième version : « la reprise » (à valider, décembre 2026)
+
+Remplace les bulles, jugées enfantines par Christophe. « le code que personne n'ose toucher » est une bande de velours déchirée en morceaux dispersés ; une aiguille recoud chaque jointure en points de surjet citron, et les coutures restent visibles : le code est réparé, pas caché. Toutes les interactions du site passent de la bulle au textile (surpiqûres, ourlets, coup de fil sec). La page liste aussi tout ce que ce changement touche dans la charte et le code.
+
+[Page HTML](reprise.html) · [Version interactive sur Claude](https://claude.ai/artifact/Qs8LujuD8fuTfSXobFY3K3)
+
+## Piste C « Bulles en ordre » (fusion A + B, abandonnée le 13 décembre 2026)
 
 Les mots « le code que personne n'ose toucher » sont des bulles pastel en désordre. Touchée, une bulle éclate et le mot se remet à sa place ; sans rien toucher, elles éclatent toutes seules, une par une, au bout de 2,6 secondes. Un bouton « Remettre le désordre » relance le jeu. Avec « Réduire les animations » activé sur le téléphone, le titre s'affiche directement en ordre.
 

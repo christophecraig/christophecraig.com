@@ -116,6 +116,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 | 2026-12-08 | Jusqu'au 14 décembre 2026 inclus, les agents fusionnent directement dans `master` (règle ajoutée à AGENTS.md) | Christophe n'a pas d'environnement local, seulement son téléphone : il ne voit les changements qu'en production |
 | 2026-12-08 | Test d'accessibilité automatique (`pnpm test:a11y`, axe-core WCAG 2.2 A/AA + recalcul des contrastes sur fonds texturés) ajouté au déploiement, qui échoue s'il trouve un problème ; `color-scheme: only light` pour demander aux navigateurs de ne pas assombrir le site | Capture de Christophe sur iPhone : les courses apparaissaient repeintes en sombre, texte illisible. Aucun test ne vérifiait le rendu ; axe seul laissait 121 textes non vérifiés sur À propos |
 | 2026-12-08 | Pas de thème sombre (la charte reste inchangée) ; le rendu sombre illisible des courses venait du mode sombre adaptatif de Safari, qui repeint le site | Confirmé par Christophe ; `color-scheme: only light` est en place, son effet sur Safari n'est pas documenté par Apple |
+| 2026-12-13 | Le hero « bulles en ordre » est abandonné : nouvelle direction « la reprise » (couture), en maquette dans `docs/refonte/maquettes/reprise.html`, à valider avant de modifier la charte (v3.0.0) puis le site | Christophe : les bulles font enfantin, « audacieux sage » ; seule la piste couture retenue parmi cinq |
 
 ## Notes pour les étapes à venir
 
