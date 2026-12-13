@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piste C : la reprise</title>
-<meta name="claude:search" content="Maquette de direction artistique pour un site personnel de développeur : le titre de l'accueil arrive décousu et une aiguille le recoud, point par point. La page montre aussi les boutons, étiquettes, cartes, séparateurs et bandes de velours revus dans un vocabulaire de couture, puis la liste de ce que ce changement touche dans la charte et le code.">
+<meta name="claude:search" content="Maquette de direction artistique pour un site personnel de développeur, sur le thème de la couture et des écussons brodés : le titre de l'accueil arrive déchiré et se recoud point par point en surjet. Boutons, étiquettes, cartes, séparateurs et bandes de velours sont traités comme des patchs cousus, avec fil, reflets et bords surjetés. La page liste aussi tout ce que ce changement touche dans la charte et le code.">
 <meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
 <link rel="stylesheet" href="../../../design/tokens.css">
 <style>
-/* Maquette « la reprise ». Valeurs : tokens.css, sauf les tokens PROPOSÉS ci-dessous (à ajouter à tokens.json si validé). */
+/* Maquette « la reprise », 2e version. Valeurs : tokens.css, sauf les tokens PROPOSÉS ci-dessous (charte v3 si validé). */
 :root {
-  /* Proposés, charte v3 */
-  --stitch-width: 2px;          /* épaisseur d'un point */
-  --stitch-dash: 8px;           /* longueur d'un point */
-  --stitch-gap: 6px;            /* écart entre deux points */
-  --stitch-inset: 8px;          /* retrait de la surpiqûre depuis le bord */
-  --duration-stitch: 450ms;     /* une couture (5 points) */
+  --stitch-width: 2.5px;       /* épaisseur du fil d'un point droit */
+  --stitch-length: 9px;        /* pas d'un point (trou à trou) */
+  --stitch-gap: 5px;           /* écart entre deux points */
+  --merrow-width: 7px;         /* bord surjeté (point de bourdon) d'un écusson */
+  --thread-shade: rgba(20, 51, 38, 0.55);   /* ombre portée du fil */
+  --thread-sheen: rgba(255, 255, 255, 0.55);/* reflet du fil */
+  --thread-hole: rgba(20, 51, 38, 0.6);     /* trou d'aiguille */
+  --weave: repeating-linear-gradient(0deg, rgba(31, 77, 58, 0.03) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 2px); /* trame de toile */
+  --corduroy: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 9px);
+  --pile: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 45%, rgba(20, 51, 38, 0.28)); /* lustre du velours */
+  --duration-sew: 900ms;       /* tour complet d'une surpiqûre */
   --ease-tug: cubic-bezier(0.7, 0, 0.2, 1);  /* coup de fil sec : remplace ease-squish */
-  --shadow-quilt: inset 0 3px 0 rgba(255, 255, 255, 0.40), inset 0 -4px 0 rgba(31, 77, 58, 0.10), 0 2px 4px rgba(31, 77, 58, 0.08), 0 10px 22px rgba(31, 77, 58, 0.10); /* ex shadow-bubble, reflet adouci */
+  --shadow-patch: 0 1px 0 rgba(20, 51, 38, 0.25), 0 3px 6px rgba(31, 77, 58, 0.14), 0 12px 24px rgba(31, 77, 58, 0.10); /* écusson posé : remplace shadow-bubble */
 }
-@property --sew { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 html { color-scheme: only light; background: var(--surface); }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -29,7 +33,7 @@ body { margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/
 h1, h2, h3, p { margin: 0; }
 h2, h3 { text-wrap: balance; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-8); }
 @media (max-width: 640px) { .wrap { padding: 0 var(--space-4); } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -39,54 +43,43 @@ section { padding: var(--space-24) 0; }
 .sh { margin-bottom: var(--space-12); display: grid; gap: var(--space-4); }
 .sh p { max-width: 60ch; color: var(--ink-muted); }
 
-/* Point droit réutilisable : une ligne de points en dégradé, longueurs exactes des tokens */
-.stitch-x { background-image: repeating-linear-gradient(90deg, var(--st) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))); background-repeat: no-repeat; }
+/* Coutures : SVG posé par le script sur tout élément [data-sew] */
+[data-sew] { position: relative; isolation: isolate; }
+.stx { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: -1; }
+.stx .run { transform-box: view-box; transform-origin: center; transition: transform var(--duration-base) var(--ease-tug); }
+.dm { stroke-dasharray: 100 100; stroke-dashoffset: 100; transition: stroke-dashoffset var(--duration-sew) linear; }
+[data-draw]:hover .dm, [data-draw]:focus-visible .dm, .is-drawn .dm { stroke-dashoffset: 0; }
 
 /* En-tête */
 .hd .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: var(--space-6); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font: 600 19px/1 var(--font-display); letter-spacing: -0.02em; }
-.mono { width: 44px; height: 44px; border-radius: 14px; background: var(--surface-deep); box-shadow: var(--shadow-quilt); display: grid; place-items: center; color: var(--ink-inverse); font: 800 17px/1 var(--font-display); }
+.brand svg { width: 44px; height: 44px; border-radius: 14px; box-shadow: var(--shadow-patch); display: block; }
 .hd nav { font: 700 16px/1 var(--font-sans); }
-@media (max-width: 520px) { .hd nav { display: none; } }
 .hd nav a { color: var(--ink); text-decoration: none; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); }
-.hd nav a[aria-current] { background: var(--surface-deep); color: var(--ink-inverse); }
+@media (max-width: 520px) { .hd nav { display: none; } }
 
 /* ---------- Hero : la reprise ---------- */
 .hero { padding: var(--space-8) 0 var(--space-24); }
-.hero h1 { position: relative; max-width: 15ch; line-height: 1.34; touch-action: pan-y; }
-.pc { position: relative; display: inline-block; padding: 0.02em 0.26em 0.08em; margin: 0; color: var(--ink-inverse); background-color: var(--surface-deep);
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 9px);
-  transition: transform var(--duration-slow) var(--ease-tug); }
+.hero h1 { position: relative; max-width: 15ch; line-height: 1.36; touch-action: pan-y; }
+.pc { position: relative; display: inline-block; padding: 0.02em 0.28em 0.08em; color: var(--ink-inverse); background-color: var(--surface-deep); background-image: var(--pile), var(--corduroy);
+  box-shadow: 0 0.04em 0.1em rgba(20, 51, 38, 0.35); transition: transform var(--duration-slow) var(--ease-tug), box-shadow var(--duration-slow) var(--ease-out); }
 .pc.first { border-top-left-radius: var(--radius-sm); border-bottom-left-radius: var(--radius-sm); }
 .pc.last { border-top-right-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); }
-/* Ourlet : surpiqûre citron en haut et en bas de chaque bande */
-.pc::before { content: ""; position: absolute; left: 0; right: 0; top: 0.12em; bottom: 0.12em; pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap)));
-  background-size: 100% var(--stitch-width), 100% var(--stitch-width); background-position: 0 0, 0 100%; background-repeat: no-repeat; background-attachment: scroll;
-  transition: clip-path var(--duration-slow) var(--ease-out); clip-path: inset(0 0 0 0); }
-.pc.first::before { left: 0.3em; } .pc.last::before { right: 0.3em; }
-/* Effilochage : fils qui dépassent sur les bords déchirés */
-.pc::after { content: ""; position: absolute; top: 14%; bottom: 14%; right: -0.12em; width: 0.12em; opacity: 0; pointer-events: none;
-  background: repeating-linear-gradient(180deg, var(--surface-deep) 0 2px, transparent 2px 6px); transition: opacity var(--duration-base) var(--ease-out); }
-/* Couture entre deux morceaux : points de surjet en biais, citron */
-.seam { position: absolute; left: 0; top: 6%; bottom: 6%; width: 0.42em; translate: -50% 0; pointer-events: none; background: var(--accent-inverse);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3 L17 15' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 3 L17 15' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y;
-  clip-path: inset(0 0 0 0); transition: clip-path var(--duration-stitch) steps(5, end); }
-.pc.first .seam { display: none; }
-/* État décousu */
-.torn .pc { transform: translate(var(--x), var(--y)) rotate(var(--r)); cursor: pointer; }
-.torn .pc::before { clip-path: inset(0 100% 0 0); }
-.torn .pc:not(.last)::after, .torn .pc:not(.first) .fray { opacity: 1; }
-.torn .seam { clip-path: inset(0 0 100% 0); }
-.pc .fray { position: absolute; top: 14%; bottom: 14%; left: -0.12em; width: 0.12em; opacity: 0; pointer-events: none; background: repeating-linear-gradient(180deg, var(--surface-deep) 0 2px, transparent 2px 6px); transition: opacity var(--duration-base) var(--ease-out); }
-.torn .pc.set { transform: none; cursor: default; }
-.torn .pc.set:not(.last)::after { opacity: 0; } .torn .pc.set .fray { opacity: 0; }
-.torn .pc.sewn .seam { clip-path: inset(0 0 0 0); }
-.torn .pc.hem::before { clip-path: inset(0 0 0 0); }
-.torn .pc.set.first .fray, .torn .pc.set.last::after { opacity: 0; }
-/* Aiguille */
-.needle { position: absolute; left: 0; top: 0; width: 0.9em; height: auto; pointer-events: none; opacity: 0; z-index: 2; overflow: visible; }
+/* Effilochage des bords déchirés */
+.pc::before, .pc::after { content: ""; position: absolute; top: 10%; bottom: 10%; width: 0.16em; opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease-out);
+  background: repeating-linear-gradient(180deg, var(--surface-deep) 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(90deg, #000, transparent); mask: linear-gradient(90deg, #000, transparent); }
+.pc::after { right: -0.16em; }
+.pc::before { left: -0.16em; transform: scaleX(-1); }
+.torn .pc { transform: translate(var(--x), var(--y)) rotate(var(--r)); cursor: pointer; box-shadow: 0 0.08em 0.24em rgba(20, 51, 38, 0.35); }
+.torn .pc:not(.last)::after, .torn .pc:not(.first)::before { opacity: 1; }
+.torn .pc.set { transform: none; cursor: default; box-shadow: 0 0.04em 0.1em rgba(20, 51, 38, 0.35); }
+.torn .pc.set::before, .torn .pc.set::after { opacity: 0; }
+/* Calque des coutures du titre */
+.hx { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.hx .x { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.5) rotate(-12deg); transition: opacity 120ms linear, transform 260ms var(--ease-tug); }
+.hx .x.on { opacity: 1; transform: none; }
+.hx .tail { opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+.hx .tail.on { opacity: 1; }
 .hero .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-6); min-height: 48px; font: 700 16px/1.3 var(--font-sans); color: var(--ink-muted); }
 .hero .tools [hidden], .hero .tools[hidden] { display: none; }
 .hero .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); align-items: end; margin-top: var(--space-8); }
@@ -95,78 +88,70 @@ section { padding: var(--space-24) 0; }
 .ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
 
 /* Écusson brodé (ex-sticker) */
-.patch-badge { position: relative; width: 168px; aspect-ratio: 1; border-radius: 50%; background: var(--block-lilac); box-shadow: var(--shadow-quilt), inset 0 0 0 7px var(--surface-deep); transform: rotate(-8deg); display: grid; place-items: center; }
-.patch-badge::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; border: var(--stitch-width) dashed var(--accent); }
-.patch-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.patch-badge .mono { width: 60px; height: 60px; border-radius: 18px; font-size: 22px; box-shadow: var(--shadow-sm); }
-@media (max-width: 720px) { .hero .row { grid-template-columns: minmax(0, 1fr); } .patch-badge { width: 132px; justify-self: end; margin-top: calc(-1 * var(--space-8)); } .patch-badge .mono { width: 48px; height: 48px; font-size: 18px; } }
+.badge { --merrow: var(--accent); --merrow-w: 10; --thread: var(--accent); --run-inset: 18; width: 176px; aspect-ratio: 1; border-radius: 50%; background-color: var(--block-lilac); background-image: var(--weave); box-shadow: var(--shadow-patch); transform: rotate(-8deg); display: grid; place-items: center; }
+.badge > .ring-text { position: absolute; inset: 0; width: 100%; height: 100%; }
+.badge .m { width: 56px; height: 56px; border-radius: 17px; box-shadow: var(--shadow-sm); position: relative; }
+@media (max-width: 720px) { .hero .row { grid-template-columns: minmax(0, 1fr); } .hero .badge { width: 140px; justify-self: end; margin-top: calc(-1 * var(--space-8)); } .hero .badge .m { width: 44px; height: 44px; border-radius: 13px; } }
 
-/* ---------- Bouton cousu ---------- */
-.btn { --st: var(--accent-inverse); position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-pill); font: 800 17px/1.2 var(--font-sans); text-decoration: none; cursor: pointer; isolation: isolate;
-  transition: transform var(--duration-base) var(--ease-tug), box-shadow var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
-.btn::after { content: ""; position: absolute; inset: 5px; border-radius: inherit; border: var(--stitch-width) dashed var(--st); pointer-events: none; z-index: -1; transition: inset var(--duration-base) var(--ease-tug); }
+/* ---------- Bouton-patch ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-pill); font: 800 17px/1.2 var(--font-sans); text-decoration: none; cursor: pointer;
+  box-shadow: var(--shadow-patch); transition: transform var(--duration-base) var(--ease-tug), box-shadow var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out); }
 .btn:hover { transform: translateY(-2px); }
-.btn:hover::after { inset: 4px; }
 .btn:active { transform: translateY(1px); box-shadow: var(--shadow-press); }
-.btn:active::after { inset: 7px; }
-.btn--primary { background: var(--accent); color: var(--ink-inverse); box-shadow: var(--shadow-quilt); }
-.btn--primary:hover { background: var(--accent-strong); color: var(--ink-inverse); }
-.btn--secondary { --st: var(--line-strong); background: var(--surface-raised); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong), var(--shadow-sm); }
-.btn--secondary::after { inset: 6px; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out), inset var(--duration-base) var(--ease-tug); }
-.btn--secondary:hover::after { opacity: 1; inset: 6px; }
-.btn--secondary:active::after { inset: 8px; }
-.btn--lemon { --st: var(--accent); background: var(--block-lemon); color: var(--ink); box-shadow: var(--shadow-quilt); }
+.btn:active .stx .run { transform: scale(0.97); }
+.btn--primary { --merrow: var(--accent-strong); --merrow-w: 5; --thread: var(--accent-inverse); --run-inset: 9; background-color: var(--accent); background-image: var(--pile), var(--corduroy); color: var(--ink-inverse); }
+.btn--primary:hover { background-color: var(--accent-strong); color: var(--ink-inverse); }
+.btn--secondary { --merrow: var(--line-strong); --merrow-w: 4; --thread: var(--accent); --run-inset: 8; background-color: var(--surface-raised); background-image: var(--weave); color: var(--ink); }
+.btn--lemon { --merrow: var(--accent); --merrow-w: 5; --thread: var(--accent); --run-inset: 9; background-color: var(--block-lemon); background-image: var(--weave); color: var(--ink); }
 
 /* ---------- Étiquette tissée ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.tag { position: relative; display: inline-block; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); font: 700 14px/1.4 var(--font-sans); box-shadow: var(--shadow-sm); }
-.tag::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; border: 1.5px dashed var(--line-strong); pointer-events: none; }
+.tag { --thread: var(--line-strong); --run-inset: 4; --run-w: 1.6; --run-a: 5; --run-b: 3; display: inline-block; padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); background-color: var(--surface-raised); background-image: var(--weave); color: var(--ink); font: 700 14px/1.6 var(--font-sans); box-shadow: var(--shadow-sm); }
 
-/* ---------- Carte cousue ---------- */
+/* ---------- Carte-écusson ---------- */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
 @media (max-width: 800px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-.card { position: relative; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--case); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-quilt);
+.card { --merrow: var(--accent); --merrow-w: 8; --thread: var(--accent); --run-inset: 16; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-8); border-radius: var(--radius-lg); background-color: var(--case); background-image: var(--weave); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-patch);
   transition: transform var(--duration-base) var(--ease-tug), box-shadow var(--duration-base) var(--ease-out); }
-.card::after { content: ""; position: absolute; inset: var(--stitch-inset); border-radius: calc(var(--radius-lg) - var(--stitch-inset)); border: var(--stitch-width) dashed var(--accent); pointer-events: none;
-  --sew: 0deg; -webkit-mask: conic-gradient(from 200deg, #000 var(--sew), transparent 0); mask: conic-gradient(from 200deg, #000 var(--sew), transparent 0);
-  transition: --sew var(--duration-slow) linear; }
-.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-quilt), var(--shadow-lg); color: var(--ink); }
-.card:hover::after, .card:focus-visible::after, .card.demo::after { --sew: 360deg; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-patch), var(--shadow-lg); color: var(--ink); }
 .card:active { transform: none; box-shadow: var(--shadow-press); }
-.card:focus-visible { outline-offset: 3px; }
 .media { aspect-ratio: 16 / 9; border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: var(--shadow-md); display: grid; place-items: center; color: var(--ink-muted); font: 500 15px/1.45 var(--font-sans); padding: var(--space-4); text-align: center; }
-.card-body { display: grid; gap: var(--space-3); padding: 0 var(--space-2) var(--space-2); }
+.card-body { display: grid; gap: var(--space-3); }
 
 /* ---------- Séparateur : couture ondulée ---------- */
 .sep { display: block; width: 100%; height: 48px; margin-top: -1px; }
 
 /* ---------- Bande de velours ourlée ---------- */
-.velvet { position: relative; background-color: var(--surface-deep); color: var(--ink-inverse);
-  background-image: repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, var(--accent-inverse) 0 var(--stitch-dash), transparent var(--stitch-dash) calc(var(--stitch-dash) + var(--stitch-gap))), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 9px);
-  background-size: 100% var(--stitch-width), 100% var(--stitch-width), auto; background-position: 0 14px, 0 calc(100% - 14px), 0 0; background-repeat: no-repeat, no-repeat, repeat; }
-.proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); padding: var(--space-16) 0; list-style: none; margin: 0; }
+.velvet { --thread: var(--accent-inverse); background-color: var(--surface-deep); background-image: var(--corduroy); color: var(--ink-inverse); }
+.velvet .stx { z-index: 0; }
+.velvet > :not(.stx) { position: relative; z-index: 1; }
+.proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); padding: var(--space-16) var(--space-8); list-style: none; margin: 0 auto; }
 .proofs li { display: grid; gap: var(--space-2); align-content: start; }
 .proofs .stat { color: var(--accent-inverse); }
 .proofs .stat--word { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
 .proofs span:last-child { font: 600 17px/1.4 var(--font-sans); }
 @media (max-width: 900px) { .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .proofs { padding: var(--space-16) var(--space-4); } }
 
-/* ---------- Apparition faufilée ---------- */
+/* ---------- Apparition ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out); }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Démo et tableau d'impacts ---------- */
-.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }
-.spec { background: var(--surface-raised); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-md); display: grid; gap: var(--space-4); align-content: start; }
-.spec .h3 { margin: 0; }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-6); }
+.spec { background-color: var(--surface-raised); background-image: var(--weave); border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow-md); display: grid; gap: var(--space-4); align-content: start; }
 .spec .row-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; min-height: 64px; }
 .spec p { font-size: 16px; color: var(--ink-muted); }
+.spec code, .impacts code { font: 400 14px/1.5 var(--font-mono); background: var(--surface-sunk); border-radius: 8px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
+.monos { display: flex; gap: var(--space-8); align-items: end; }
+.monos figure { margin: 0; display: grid; gap: var(--space-2); justify-items: center; font: 700 14px/1.3 var(--font-sans); color: var(--ink-muted); text-align: center; }
+.monos .plain { width: 72px; height: 72px; border-radius: 22px; display: block; box-shadow: var(--shadow-patch); }
+.monos .emb { --merrow: var(--accent-strong); --merrow-w: 5; --thread: var(--accent-inverse); --run-inset: 9; --run-w: 2; --run-a: 6; --run-b: 4; width: 72px; height: 72px; border-radius: 22px; box-shadow: var(--shadow-patch); }
+.monos .emb > svg:not(.stx) { display: block; width: 100%; height: 100%; border-radius: inherit; position: relative; z-index: -2; }
 .impacts { width: 100%; border-collapse: collapse; font-size: 16px; }
 .impacts th, .impacts td { text-align: left; vertical-align: top; padding: var(--space-4); border-top: 2px dashed var(--line); }
 .impacts thead th { border-top: 0; font: 700 14px/1.2 var(--font-sans); color: var(--ink-muted); }
 .impacts td:first-child { font-weight: 800; }
-.impacts code { font: 400 14px/1.5 var(--font-mono); background: var(--surface-sunk); border-radius: 8px; padding: 0.1em 0.35em; overflow-wrap: anywhere; }
-.scroll { overflow-x: auto; }
 @media (max-width: 720px) {
   .impacts thead { display: none; }
   .impacts tr { display: grid; padding: var(--space-4) 0; border-top: 2px dashed var(--line); }
@@ -174,7 +159,7 @@ section { padding: var(--space-24) 0; }
   .impacts td::before { content: attr(data-l); display: block; font: 700 14px/1.3 var(--font-sans); color: var(--ink-muted); }
 }
 .questions { display: grid; gap: var(--space-4); max-width: 70ch; padding-left: var(--space-6); }
-footer { padding: var(--space-16) 0; }
+footer .wrap { padding-top: var(--space-16); padding-bottom: var(--space-16); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -186,28 +171,28 @@ footer { padding: var(--space-16) 0; }
 <body>
 
 <header class="hd"><div class="wrap">
-  <a class="brand" href="#"><span class="mono" aria-hidden="true">cc</span>Christophe Craig</a>
-  <nav aria-label="Principale"><a href="#" aria-current="page">Accueil</a> <a href="#impacts">Impacts</a></nav>
+  <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg>Christophe Craig</a>
+  <nav aria-label="Principale"><a href="#t-voc">Vocabulaire</a> <a href="#impacts">Impacts</a></nav>
 </div></header>
 
 <main>
 <section class="hero" aria-labelledby="t-hero">
   <div class="wrap">
     <h1 class="display" id="t-hero">Je transforme <span class="sr">le code que personne n'ose toucher</span><span id="patch" aria-hidden="true"></span> en produit qui avance.</h1>
-    <div class="tools" id="tools" aria-live="polite" hidden><span id="hint">Passez le doigt ou la souris sur les coutures pour recoudre le code.</span><button type="button" class="btn btn--secondary" id="redo" hidden>Tout découdre</button></div>
+    <div class="tools" id="tools" aria-live="polite" hidden><span id="hint">Passez le doigt ou la souris sur les coutures pour recoudre le code.</span><button type="button" class="btn btn--secondary" data-sew="satin run" data-draw id="redo" hidden>Tout découdre</button></div>
     <div class="row">
       <div>
         <p class="lead"><strong>Développeur full stack senior, orienté produit.</strong> Depuis 2015, je conçois et modernise des applications web, de la billetterie utilisée par plus de 350 structures aux outils sur mesure de commerces de quartier. Basé à Tours, je travaille en français et en anglais.</p>
-        <div class="ctas"><a class="btn btn--primary" href="#">M'écrire</a><a class="btn btn--secondary" href="#">Voir mon CV</a></div>
+        <div class="ctas"><a class="btn btn--primary" data-sew="satin run" href="#">M'écrire</a><a class="btn btn--secondary" data-sew="satin run" data-draw href="#">Voir mon CV</a></div>
       </div>
-      <div class="patch-badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="16" fill="var(--ink)"><textPath href="#circ" textLength="410" lengthAdjust="spacing">Tours · français · english · Tours · français · english · </textPath></text></svg><span class="mono">cc</span></div>
+      <div class="badge" data-sew="satin run" aria-hidden="true"><svg class="ring-text" viewBox="0 0 200 200"><defs><path id="circ" d="M100 100 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs><text font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="var(--ink)"><textPath href="#circ" textLength="374" lengthAdjust="spacing">Tours · français · english · Tours · français · english · </textPath></text></svg><svg class="m" viewBox="0 0 64 64"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg></div>
     </div>
   </div>
 </section>
 
-<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path d="M0 34 C 120 14, 240 14, 360 34 S 600 54, 720 34 S 960 14, 1080 34 S 1320 54, 1440 34" fill="none" stroke="var(--accent-inverse)" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/></svg>
-<div class="velvet">
-  <ul class="wrap proofs">
+<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path data-thread="var(--accent-inverse)" d="M0 33 C 120 13, 240 13, 360 33 S 600 53, 720 33 S 960 13, 1080 33 S 1320 53, 1440 33"/></svg>
+<div class="velvet" data-sew="hem" data-hem="bottom">
+  <ul class="proofs" style="max-width:var(--container)">
     <li><span class="stat">2015</span><span>Dans le web depuis</span></li>
     <li><span class="stat">350+</span><span>Clients sur le SaaS que je développe</span></li>
     <li><span class="stat">FR · EN</span><span>2 ans en Nouvelle-Zélande</span></li>
@@ -217,29 +202,32 @@ footer { padding: var(--space-16) 0; }
 
 <section aria-labelledby="t-voc">
   <div class="wrap">
-    <div class="sh reveal"><h2 class="h2" id="t-voc">Le vocabulaire couture</h2><p>Tout ce qui « faisait bulle » (relief brillant, écrasement, rebond, inclinaison au survol) passe au tissu : des surpiqûres, des ourlets, un fil qu'on tire. Survolez, pressez, tabulez.</p></div>
+    <div class="sh reveal"><h2 class="h2" id="t-voc">Tout devient écusson</h2><p>Chaque surface qu'on touche est un patch cousu : un bord surjeté au point de bourdon, une surpiqûre au point droit, un fil qui a une ombre, un reflet et des trous d'aiguille. Plus de relief brillant, plus d'écrasement, plus de rebond.</p></div>
     <div class="demo-grid reveal">
-      <div class="spec"><h3 class="h3">Boutons cousus</h3>
-        <div class="row-demo"><a class="btn btn--primary" href="#">M'écrire</a><a class="btn btn--secondary" href="#">Voir mon CV</a><a class="btn btn--lemon" href="#">Voir l'offre</a></div>
-        <p>Une surpiqûre intérieure. Au survol, le bouton monte de 2px et la couture s'élargit. Pressé, il s'enfonce d'1px, la couture se resserre et le geste se termine sur un coup de fil sec (<code>ease-tug</code>). Plus d'écrasement ni de rebond.</p></div>
+      <div class="spec"><h3 class="h3">Boutons-patchs</h3>
+        <div class="row-demo"><a class="btn btn--primary" data-sew="satin run" href="#">M'écrire</a><a class="btn btn--secondary" data-sew="satin run" data-draw href="#">Voir mon CV</a><a class="btn btn--lemon" data-sew="satin run" href="#">Voir l'offre</a></div>
+        <p>Bord surjeté et surpiqûre. Au survol, le patch monte de 2px ; le bouton secondaire se coud sous vos yeux. Pressé, il s'enfonce d'1px et la surpiqûre se resserre, comme un fil qu'on tire.</p></div>
       <div class="spec"><h3 class="h3">Étiquettes tissées</h3>
-        <ul class="tags"><li class="tag">Laravel</li><li class="tag">PHP</li><li class="tag">Front et back</li></ul>
-        <p>Une étiquette cousue sur le vêtement : une pilule avec un point fin sur le bord intérieur. Aucune animation.</p></div>
-      <div class="spec"><h3 class="h3">Écusson brodé</h3>
-        <div class="row-demo"><div class="patch-badge" style="width:120px;margin:var(--space-2) 0 0;justify-self:start" aria-hidden="true"><span class="mono" style="width:44px;height:44px;font-size:16px">cc</span></div></div>
-        <p>L'ancien sticker devient un écusson : bord brodé en velours et couronne de points. Il reste incliné, comme cousu un peu de travers, mais ne bouge pas.</p></div>
+        <ul class="tags"><li class="tag" data-sew="run">Laravel</li><li class="tag" data-sew="run">PHP</li><li class="tag" data-sew="run">Front et back</li></ul>
+        <p>Des étiquettes de vêtement : toile tissée et point fin. Aucune animation.</p></div>
+      <div class="spec"><h3 class="h3">Le monogramme</h3>
+        <div class="monos">
+          <figure><svg class="plain" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg><figcaption>A. Tel quel</figcaption></figure>
+          <figure><span class="emb" data-sew="satin run" style="display:block"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg></span><figcaption>B. Brodé autour</figcaption></figure>
+        </div>
+        <p>Le dessin des deux « c » ne change pas. La question est seulement : dans l'en-tête et sur l'écusson, le laisse-t-on lisse (A), ou lui ajoute-t-on un bord surjeté et une surpiqûre comme aux autres patchs (B) ? Le favicon reste lisse dans les deux cas.</p></div>
       <div class="spec"><h3 class="h3">Ourlets et coutures ondulées</h3>
-        <p>Les bandes de velours (preuves, pied de page) prennent un ourlet citron en haut et en bas. Le séparateur ondulé garde sa forme et gagne une couture qui suit la vague (voir au-dessus des chiffres). Toujours au plus deux par page.</p></div>
+        <p>Le séparateur ondulé prend une couture qui suit la vague, et les bandes de velours un ourlet citron là où il n'y a pas de vague : voir autour des chiffres. Au plus deux séparateurs par page, comme aujourd'hui.</p></div>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="t-cards" style="padding-top:0">
   <div class="wrap">
-    <div class="sh reveal"><h2 class="h2" id="t-cards">Cartes : la couture se fait au survol</h2><p>Au survol ou au focus clavier, une aiguille fait le tour de la carte et laisse une surpiqûre. La carte monte de 4px sans pencher. Sur mobile, sans survol, la seconde carte montre l'état final.</p></div>
+    <div class="sh reveal"><h2 class="h2" id="t-cards">Cartes-écussons</h2><p>Chaque projet est un écusson sur son pastel : toile, bord surjeté velours. Au survol ou au focus clavier, la surpiqûre intérieure se coud tout autour ; la carte monte de 4px sans pencher. Sur mobile, sans survol, la seconde carte montre l'état cousu.</p></div>
     <div class="cards reveal">
-      <a class="card" href="#" style="--case:var(--block-lemon)"><span class="media">Capture du projet sur son citron</span><span class="card-body"><span class="h3">Des cartes cadeaux, du comptoir à la boutique en ligne</span><span class="muted">Une branche ouverte depuis près d'un an, reprise, adaptée à la vente en ligne et livrée en production.</span><ul class="tags"><li class="tag">Laravel</li><li class="tag">PHP</li><li class="tag">Front et back</li></ul></span></a>
-      <a class="card demo" href="#" style="--case:var(--block-forest)"><span class="media">Capture du projet sur sa forêt</span><span class="card-body"><span class="h3">Faire passer un SaaS de PHP 7.2 à PHP 8.5</span><span class="muted">Une migration client par client, sans grand soir, sur un logiciel utilisé par plus de 350 clients.</span><ul class="tags"><li class="tag">PHP</li><li class="tag">Migration</li><li class="tag">Serveurs</li></ul></span></a>
+      <a class="card" data-sew="satin run" data-draw href="#" style="--case:var(--block-lemon)"><span class="media">Capture du projet sur son citron</span><span class="card-body"><span class="h3">Des cartes cadeaux, du comptoir à la boutique en ligne</span><span class="muted">Une branche ouverte depuis près d'un an, reprise, adaptée à la vente en ligne et livrée en production.</span><ul class="tags"><li class="tag" data-sew="run">Laravel</li><li class="tag" data-sew="run">PHP</li><li class="tag" data-sew="run">Front et back</li></ul></span></a>
+      <a class="card is-drawn" data-sew="satin run" data-draw href="#" style="--case:var(--block-forest)"><span class="media">Capture du projet sur sa forêt</span><span class="card-body"><span class="h3">Faire passer un SaaS de PHP 7.2 à PHP 8.5</span><span class="muted">Une migration client par client, sans grand soir, sur un logiciel utilisé par plus de 350 clients.</span><ul class="tags"><li class="tag" data-sew="run">PHP</li><li class="tag" data-sew="run">Migration</li><li class="tag" data-sew="run">Serveurs</li></ul></span></a>
     </div>
   </div>
 </section>
@@ -250,23 +238,22 @@ footer { padding: var(--space-16) 0; }
     <table class="impacts">
       <thead><tr><th>Élément</th><th>Aujourd'hui (bulle)</th><th>Avec la reprise</th><th>Fichiers touchés</th></tr></thead>
       <tbody>
-        <tr><td data-l="Élément">Hero de l'accueil</td><td data-l="Aujourd'hui">Mots en pastilles pastel penchées qui flottent, éclatent au toucher (<code>pop</code>) puis tout seuls après 2,6 s.</td><td data-l="Avec la reprise">La phrase est une bande de velours déchirée en morceaux effilochés et dispersés. Une aiguille recoud chaque jointure en cinq points de surjet citron ; le morceau se remet en place d'un coup sec, et l'ourlet de la bande se pique quand la ligne est complète. On recoud en passant le doigt ou la souris sur les coutures, ou d'un tap ; sinon tout se recoud seul après 2,6 s. Bouton « Tout découdre ». Les coutures restent visibles : le code est réparé, pas caché.</td><td data-l="Fichiers"><code>HeroBubbles.astro</code> (renommé <code>HeroReprise.astro</code>), <code>site.css</code> § hero, <code>home.ts</code> (textes d'aide FR/EN)</td></tr>
-        <tr><td data-l="Élément">Textes d'aide du hero</td><td data-l="Aujourd'hui">« Touchez une bulle pour remettre le code en ordre », « Remettre le désordre ».</td><td data-l="Avec la reprise">« Passez le doigt ou la souris sur les coutures pour recoudre le code », « Tout découdre ». Anglais à écrire : « Run your finger or mouse along the seams to stitch the code back together », « Unpick it all ».</td><td data-l="Fichiers"><code>src/data/home.ts</code></td></tr>
-        <tr><td data-l="Élément">Boutons</td><td data-l="Aujourd'hui">Relief bulle brillant, écrasement <code>scale(0.96)</code> et rebond <code>ease-squish</code>.</td><td data-l="Avec la reprise">Surpiqûre intérieure, montée de 2px, enfoncement d'1px au clic, coup de fil sec. Le bouton secondaire montre sa couture au survol seulement.</td><td data-l="Fichiers"><code>components/Button/</code>, <code>bundle.css</code></td></tr>
-        <tr><td data-l="Élément">Cartes de projet</td><td data-l="Aujourd'hui">Montent de 6px et penchent de 0,6° ; s'écrasent au clic.</td><td data-l="Avec la reprise">Montent de 4px sans pencher ; une surpiqûre se coud tout autour en 700 ms ; s'enfoncent au clic.</td><td data-l="Fichiers"><code>components/CaseCard/</code>, <code>bundle.css</code>, <code>.next</code> et <code>.offer</code> dans <code>site.css</code></td></tr>
-        <tr><td data-l="Élément">Étiquettes</td><td data-l="Aujourd'hui">Pilule lait, ombre légère.</td><td data-l="Avec la reprise">Même pilule, point fin sur le bord intérieur.</td><td data-l="Fichiers"><code>components/Tag/</code>, <code>bundle.css</code></td></tr>
-        <tr><td data-l="Élément">Apparition au défilement</td><td data-l="Aujourd'hui">Ressort : 32px, <code>scale(0.96)</code>, dépassement.</td><td data-l="Avec la reprise">Plus de ressort ni de zoom : 24px et fondu, sans dépassement.</td><td data-l="Fichiers"><code>bundle.css</code> (<code>cc-reveal</code>)</td></tr>
-        <tr><td data-l="Élément">Séparateur ondulé</td><td data-l="Aujourd'hui">Vague pleine.</td><td data-l="Avec la reprise">Même vague, avec une couture qui la suit (citron sur velours, velours sur pastel ou crème).</td><td data-l="Fichiers"><code>Wave.astro</code>, <code>components/Wave/</code></td></tr>
-        <tr><td data-l="Élément">Bandes de velours</td><td data-l="Aujourd'hui">Velours côtelé seul.</td><td data-l="Avec la reprise">Ourlet citron en haut et en bas.</td><td data-l="Fichiers"><code>site.css</code> (<code>.velvet</code>, pied de page, panneau des courses)</td></tr>
-        <tr><td data-l="Élément">Sticker du hero</td><td data-l="Aujourd'hui">Disque lilas penché, texte en cercle.</td><td data-l="Avec la reprise">Écusson brodé : bord velours, couronne de points.</td><td data-l="Fichiers"><code>site.css</code> (<code>.sticker</code>)</td></tr>
-        <tr><td data-l="Élément">Logo dans l'en-tête</td><td data-l="Aujourd'hui">Tourne de 8° et grossit au survol.</td><td data-l="Avec la reprise">Ne bouge plus. Le dessin du monogramme n'est pas touché.</td><td data-l="Fichiers"><code>site.css</code> (<code>.brand</code>)</td></tr>
-        <tr><td data-l="Élément">Dossards des courses</td><td data-l="Aujourd'hui">Épinglés de travers, se redressent au survol.</td><td data-l="Avec la reprise">Inchangés : épinglés sur du velours, ils sont déjà dans le thème textile. Seule l'ombre change de nom.</td><td data-l="Fichiers"><code>site.css</code> (<code>.bib</code>)</td></tr>
-        <tr><td data-l="Élément">Ombres en relief</td><td data-l="Aujourd'hui"><code>shadow-bubble</code> sur une vingtaine d'éléments.</td><td data-l="Avec la reprise">Renommée <code>shadow-quilt</code> (matelassé), reflet du haut adouci de 0,55 à 0,40.</td><td data-l="Fichiers"><code>tokens.json</code>, <code>site.css</code>, <code>bundle.css</code>, <code>build.mjs</code></td></tr>
-        <tr><td data-l="Élément">Tokens</td><td data-l="Aujourd'hui"><code>ease-squish</code>, <code>shadow-bubble</code>.</td><td data-l="Avec la reprise">Retirés ou renommés. Ajoutés : <code>stitch-width</code> 2px, <code>stitch-dash</code> 8px, <code>stitch-gap</code> 6px, <code>stitch-inset</code> 8px, <code>duration-stitch</code> 450ms, <code>ease-tug</code>, <code>shadow-quilt</code>. Charte en <strong>v3.0.0</strong> (version majeure).</td><td data-l="Fichiers"><code>tokens.json</code>, puis <code>pnpm design:build</code> (<code>tokens.css</code>, <code>gallery.html</code>), <code>CHANGELOG.md</code></td></tr>
-        <tr><td data-l="Élément">Règles de la charte</td><td data-l="Aujourd'hui">« Côté bulle », « bulle pressée », « piste C : bulles en ordre », au plus un bloc velours par page en plus du pied de page.</td><td data-l="Avec la reprise">Nouveau principe « la reprise » : on répare, et la réparation se voit. Les morceaux de velours du titre ne comptent pas comme un bloc. Nouvelles interdictions : pas de bulle, pas d'écrasement, pas de rebond, pas d'inclinaison au survol (sauf dossards et écusson).</td><td data-l="Fichiers"><code>design/README.md</code>, <code>docs/refonte/SPEC.md</code> § 10, <code>SUIVI.md</code></td></tr>
-        <tr><td data-l="Élément">Galerie et captures</td><td data-l="Aujourd'hui">Galerie et captures montrent les bulles.</td><td data-l="Avec la reprise">Galerie régénérée avec une section « Couture » ; captures de la charte et des maquettes refaites.</td><td data-l="Fichiers"><code>design/scripts/build.mjs</code>, <code>docs/refonte/charte/*.png</code>, <code>docs/refonte/maquettes/</code></td></tr>
-        <tr><td data-l="Élément">Accessibilité</td><td data-l="Aujourd'hui">Titre lisible sans JavaScript, animations coupées en mouvement réduit.</td><td data-l="Avec la reprise">Pareil. Le titre est lu d'un bloc par les lecteurs d'écran (texte masqué, morceaux décoratifs cachés). Texte crème sur velours : 8,8:1 en aplat, à recalculer par <code>pnpm test:a11y</code> sur la texture. Les coutures sont décoratives : aucune information ne passe par elles.</td><td data-l="Fichiers"><code>tests/</code> (vérifier le sélecteur du hero)</td></tr>
-        <tr><td data-l="Élément">Ce qui ne change pas</td><td data-l="Aujourd'hui" colspan="3">Palette, typographies, rayons, espacements, monogramme (dessin et fichier), images de partage (elles n'utilisent que le monogramme), focus violet, contenu des pages.</td></tr>
+        <tr><td data-l="Élément">Hero de l'accueil</td><td data-l="Aujourd'hui">Mots en pastilles pastel penchées qui flottent, éclatent au toucher puis tout seuls après 2,6 s.</td><td data-l="Avec la reprise">Bande de velours déchirée en morceaux effilochés et dispersés. Chaque jointure se recoud en deux points de croix citron qui se serrent d'un coup sec ; la ligne complète reçoit son bord surjeté, cousu tout autour. Un bout de fil dépasse à la fin. On recoud au doigt, à la souris ou d'un tap ; sinon tout se recoud seul après 2,6 s. Bouton « Tout découdre ». Les coutures restent : le code est réparé, pas caché. Plus d'aiguille.</td><td data-l="Fichiers"><code>HeroBubbles.astro</code> → <code>HeroReprise.astro</code>, <code>site.css</code> § hero</td></tr>
+        <tr><td data-l="Élément">Coutures (nouveau)</td><td data-l="Aujourd'hui">Rien.</td><td data-l="Avec la reprise">Un petit script dessine les coutures en SVG sur tout élément marqué <code>data-sew</code> (bord surjeté, surpiqûre, ourlet), à la bonne taille, et les redessine si l'élément change de taille. Sans JavaScript, les patchs restent propres, sans couture. Les coutures sont décoratives, cachées aux lecteurs d'écran.</td><td data-l="Fichiers">nouveau <code>src/scripts/stitches.ts</code>, composant de référence <code>design/components/Stitch/</code></td></tr>
+        <tr><td data-l="Élément">Textes d'aide du hero</td><td data-l="Aujourd'hui">« Touchez une bulle… », « Remettre le désordre ».</td><td data-l="Avec la reprise">FR « Passez le doigt ou la souris sur les coutures pour recoudre le code », « Tout découdre ». EN « Run your finger or mouse along the seams to stitch the code back together », « Unpick it all » (validés).</td><td data-l="Fichiers"><code>src/data/home.ts</code></td></tr>
+        <tr><td data-l="Élément">Boutons</td><td data-l="Aujourd'hui">Relief bulle brillant, écrasement et rebond.</td><td data-l="Avec la reprise">Patchs : velours ou toile, bord surjeté, surpiqûre. Montée de 2px, enfoncement d'1px, surpiqûre qui se resserre. Le secondaire se coud au survol. Hauteur 56px (52 aujourd'hui) pour loger les coutures.</td><td data-l="Fichiers"><code>components/Button/</code>, <code>bundle.css</code></td></tr>
+        <tr><td data-l="Élément">Cartes de projet, offre, « projet suivant »</td><td data-l="Aujourd'hui">Montent de 6px et penchent ; s'écrasent au clic.</td><td data-l="Avec la reprise">Écussons : toile, bord surjeté velours, surpiqûre cousue au survol et au focus. Montent de 4px sans pencher ; s'enfoncent au clic.</td><td data-l="Fichiers"><code>components/CaseCard/</code>, <code>bundle.css</code>, <code>.offer</code> et <code>.next</code> dans <code>site.css</code></td></tr>
+        <tr><td data-l="Élément">Étiquettes</td><td data-l="Aujourd'hui">Pilule lait, ombre légère.</td><td data-l="Avec la reprise">Étiquette tissée : toile et point fin.</td><td data-l="Fichiers"><code>components/Tag/</code>, <code>bundle.css</code></td></tr>
+        <tr><td data-l="Élément">Blocs pastel (étapes, contact, courses, À propos)</td><td data-l="Aujourd'hui">Relief bulle.</td><td data-l="Avec la reprise">Toile et ombre d'écusson posé ; bord surjeté sur les blocs cliquables seulement, pour ne pas tout coudre.</td><td data-l="Fichiers"><code>site.css</code> (une vingtaine de règles)</td></tr>
+        <tr><td data-l="Élément">Apparition au défilement</td><td data-l="Aujourd'hui">Ressort : 32px, zoom, dépassement.</td><td data-l="Avec la reprise">24px et fondu, sans ressort ni zoom.</td><td data-l="Fichiers"><code>bundle.css</code> (<code>cc-reveal</code>)</td></tr>
+        <tr><td data-l="Élément">Séparateur ondulé, bandes de velours</td><td data-l="Aujourd'hui">Vague pleine ; velours côtelé seul.</td><td data-l="Avec la reprise">Couture qui suit la vague ; ourlet citron en haut et en bas du velours (preuves, pied de page, panneau des courses).</td><td data-l="Fichiers"><code>Wave.astro</code>, <code>components/Wave/</code>, <code>site.css</code></td></tr>
+        <tr><td data-l="Élément">Sticker du hero, logo</td><td data-l="Aujourd'hui">Disque lilas ; le logo tourne au survol.</td><td data-l="Avec la reprise">Écusson brodé ; le logo ne bouge plus. Dessin du monogramme inchangé (question A ou B ci-dessous).</td><td data-l="Fichiers"><code>site.css</code> (<code>.sticker</code>, <code>.brand</code>)</td></tr>
+        <tr><td data-l="Élément">Dossards des courses</td><td data-l="Aujourd'hui">Épinglés de travers.</td><td data-l="Avec la reprise">Inchangés (déjà textiles) ; nouvelle ombre seulement.</td><td data-l="Fichiers"><code>site.css</code> (<code>.bib</code>)</td></tr>
+        <tr><td data-l="Élément">Tokens</td><td data-l="Aujourd'hui"><code>shadow-bubble</code>, <code>ease-squish</code>.</td><td data-l="Avec la reprise">Retirés. Ajoutés : <code>shadow-patch</code>, <code>ease-tug</code>, <code>duration-sew</code>, <code>stitch-width</code>, <code>stitch-length</code>, <code>stitch-gap</code>, <code>merrow-width</code>, <code>thread-shade</code>, <code>thread-sheen</code>, <code>thread-hole</code>, textures <code>weave</code> et <code>pile</code>. Charte en <strong>v3.0.0</strong>.</td><td data-l="Fichiers"><code>tokens.json</code>, <code>pnpm design:build</code>, <code>CHANGELOG.md</code></td></tr>
+        <tr><td data-l="Élément">Règles de la charte</td><td data-l="Aujourd'hui">« Côté bulle », « bulle pressée », « bulles en ordre ».</td><td data-l="Avec la reprise">Principe « la reprise » : on répare et ça se voit. Tout ce qu'on touche est un patch cousu. Interdits ajoutés : bulle, écrasement, rebond, inclinaison au survol (sauf dossards et écusson), couture sur du texte courant. Les morceaux de velours du titre ne comptent pas comme bloc velours.</td><td data-l="Fichiers"><code>design/README.md</code>, <code>SPEC.md</code> § 10, <code>SUIVI.md</code>, <code>AGENTS.md</code> (résumé des interdits)</td></tr>
+        <tr><td data-l="Élément">Galerie et captures</td><td data-l="Aujourd'hui">Montrent les bulles.</td><td data-l="Avec la reprise">Galerie régénérée avec une section « Coutures » ; captures de la charte et des maquettes refaites ; maquettes HTML existantes passées en couture.</td><td data-l="Fichiers"><code>design/scripts/build.mjs</code>, <code>docs/refonte/charte/</code>, <code>docs/refonte/maquettes/</code></td></tr>
+        <tr><td data-l="Élément">Accessibilité, performance</td><td data-l="Aujourd'hui">Titre lisible sans JavaScript, mouvement réduit respecté.</td><td data-l="Avec la reprise">Pareil ; le titre est lu d'un bloc. Crème sur velours 8,8:1 en aplat, recalculé par <code>pnpm test:a11y</code> sur la texture. Une quarantaine de petits SVG par page : à mesurer sur mobile.</td><td data-l="Fichiers"><code>tests/</code></td></tr>
+        <tr><td data-l="Élément">Ce qui ne change pas</td><td data-l="Aujourd'hui" colspan="3">Palette, typographies, rayons, espacements, dessin du monogramme et favicon, images de partage, focus violet, contenu des pages.</td></tr>
       </tbody>
     </table>
   </div>
@@ -274,126 +261,188 @@ footer { padding: var(--space-16) 0; }
 
 <section aria-labelledby="t-q">
   <div class="wrap">
-    <div class="sh"><h2 class="h2" id="t-q">À trancher avant de passer à la charte</h2></div>
+    <div class="sh"><h2 class="h2" id="t-q">À trancher</h2></div>
     <ol class="questions">
-      <li><strong>Le monogramme s'appelle « bulle ».</strong> Deux « c » qui se chevauchent « comme deux bulles ». Je n'y touche pas sans ta demande : on le garde tel quel, ou tu veux une version brodée plus tard ?</li>
-      <li><strong>Le chiffre du contraste crème sur velours</strong> (8,8:1) est calculé sur l'aplat sans texture ; il sera recalculé par le build de la charte.</li>
-      <li><strong>L'anglais des textes d'aide</strong> est une proposition à valider.</li>
+      <li><strong>Le monogramme</strong> : A (lisse) ou B (bord surjeté et surpiqûre autour) dans l'en-tête et sur l'écusson ? Voir « Le monogramme » plus haut. Son fichier s'appelle <code>cc-bulle.svg</code> : je propose de seulement corriger sa description dans la charte (« deux c qui se chevauchent »), sans toucher au dessin ni au nom du fichier.</li>
+      <li><strong>La densité de couture</strong> : est-ce qu'on coud aussi les grands blocs pastel non cliquables, ou seulement ce qu'on touche (proposition actuelle) ?</li>
     </ol>
   </div>
 </section>
 </main>
 
-<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path d="M0 34 C 120 14, 240 14, 360 34 S 600 54, 720 34 S 960 14, 1080 34 S 1320 54, 1440 34" fill="none" stroke="var(--accent-inverse)" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/></svg>
-<footer class="velvet"><div class="wrap"><p>Maquette de la piste C « la reprise », décembre 2026. Les captures de projets sont des emplacements.</p></div></footer>
+<svg class="sep" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 120 0, 240 0, 360 20 S 600 40, 720 20 S 960 0, 1080 20 S 1320 40, 1440 20 V48 H0Z" fill="var(--surface-deep)"/><path data-thread="var(--accent-inverse)" d="M0 33 C 120 13, 240 13, 360 33 S 600 53, 720 33 S 960 13, 1080 33 S 1320 53, 1440 33"/></svg>
+<footer class="velvet"><div class="wrap"><p>Maquette de la piste C « la reprise », 2e version, décembre 2026. Les captures de projets sont des emplacements.</p></div></footer>
 
 <script>
 {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const rr = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); return `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`; };
+  const SHADE = 'var(--thread-shade)', SHEEN = 'var(--thread-sheen)', HOLE = 'var(--thread-hole)';
+  const line = (g, d, a) => mk('path', Object.assign({ d, fill: 'none', 'stroke-linecap': 'round' }, a), g);
+
+  // Point droit : trous d'aiguille, ombre, fil, reflet
+  const run = (g, d, color, w = 2.5, a = 9, b = 5) => {
+    const dash = `${Math.max(a - w, 0.5)} ${b + w}`, off = -w / 2;
+    line(g, d, { stroke: HOLE, 'stroke-width': w * 0.95, 'stroke-dasharray': `0 ${a} 0 ${b}` });
+    line(g, d, { stroke: SHADE, 'stroke-width': w, 'stroke-dasharray': dash, 'stroke-dashoffset': off, transform: 'translate(0.4 1)' });
+    line(g, d, { stroke: color, 'stroke-width': w, 'stroke-dasharray': dash, 'stroke-dashoffset': off });
+    line(g, d, { stroke: SHEEN, 'stroke-width': w * 0.35, 'stroke-dasharray': dash, 'stroke-dashoffset': off, transform: 'translate(-0.3 -0.6)' });
+  };
+  // Bord surjeté (point de bourdon) : corps, fils serrés, reflet
+  const satin = (g, d, color, s) => {
+    mk('path', { d, fill: 'none', stroke: SHADE, 'stroke-width': s + 1.5, transform: 'translate(0 1.2)' }, g);
+    mk('path', { d, fill: 'none', stroke: color, 'stroke-width': s }, g);
+    mk('path', { d, fill: 'none', stroke: SHADE, 'stroke-width': s, 'stroke-dasharray': '0.6 1.6', opacity: 0.6 }, g);
+    mk('path', { d, fill: 'none', stroke: SHEEN, 'stroke-width': s * 0.35, 'stroke-dasharray': '1.6 0.6', transform: 'translate(0 -1)', opacity: 0.8 }, g);
+  };
+  // Point de croix
+  const cross = (g, cx, cy, sz, color, w) => {
+    const h = sz / 2, d = `M${cx - h} ${cy - h}L${cx + h} ${cy + h}M${cx + h} ${cy - h}L${cx - h} ${cy + h}`;
+    for (const [x, y] of [[-h, -h], [h, h], [h, -h], [-h, h]]) mk('circle', { cx: cx + x, cy: cy + y, r: w * 0.55, fill: HOLE }, g);
+    line(g, d, { stroke: SHADE, 'stroke-width': w, transform: 'translate(0.5 1.2)' });
+    line(g, d, { stroke: color, 'stroke-width': w });
+    line(g, d, { stroke: SHEEN, 'stroke-width': w * 0.35, transform: 'translate(-0.4 -0.7)' });
+  };
+
+  let uid = 0;
+  const dress = (host) => {
+    let svg = host.querySelector(':scope > svg.stx');
+    if (!svg) { svg = mk('svg', { class: 'stx', 'aria-hidden': 'true', focusable: 'false' }); host.appendChild(svg); }
+    const W = host.offsetWidth, H = host.offsetHeight;
+    if (!W || !H) return;
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+    const cs = getComputedStyle(host);
+    const v = (n, f) => cs.getPropertyValue(n).trim() || f;
+    const rs = cs.borderTopLeftRadius, R = (rs.endsWith('%') ? parseFloat(rs) / 100 * Math.min(W, H) : parseFloat(rs)) || 0;
+    const kinds = host.dataset.sew.split(' ');
+    if (kinds.includes('satin')) { const s = +v('--merrow-w', 7), o = s / 2; satin(mk('g', {}, svg), rr(o, o, W - s, H - s, R - o), v('--merrow', '#1F4D3A'), s); }
+    if (kinds.includes('run')) {
+      const i = +v('--run-inset', 8), d = rr(i, i, W - 2 * i, H - 2 * i, R - i);
+      const g = mk('g', { class: 'run' }, svg);
+      if (host.hasAttribute('data-draw')) {
+        const id = `sm${uid++}`, m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: -10, y: -10, width: W + 20, height: H + 20 }, svg);
+        mk('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 14, pathLength: 100, class: 'dm' }, m);
+        g.setAttribute('mask', `url(#${id})`);
+      }
+      run(g, d, v('--thread', '#1F4D3A'), +v('--run-w', 2.5), +v('--run-a', 9), +v('--run-b', 5));
+    }
+    if (kinds.includes('hem')) for (const y of (host.dataset.hem === 'bottom' ? [H - 14] : [14, H - 14])) run(mk('g', {}, svg), `M-4 ${y}H${W + 4}`, v('--thread', '#F5EC8E'));
+  };
+  const hosts = [...document.querySelectorAll('[data-sew]')];
+  const ro = new ResizeObserver((es) => es.forEach((e) => dress(e.target)));
+  hosts.forEach((h) => ro.observe(h));
+  // Coutures des séparateurs ondulés
+  document.querySelectorAll('path[data-thread]').forEach((p) => {
+    const g = mk('g', {}); p.replaceWith(g);
+    run(g, p.getAttribute('d'), p.dataset.thread);
+    g.querySelectorAll('path').forEach((q) => q.setAttribute('vector-effect', 'non-scaling-stroke'));
+  });
+
+  /* ---------- Hero ---------- */
   const words = "le code que personne n'ose toucher".split(' ');
-  // Désordre : décalage (em), rotation (deg). Écart horizontal ajouté par rangée au calcul.
-  const seeds = [[-0.06, 0.16, -6], [0.04, -0.2, 5], [-0.03, 0.12, 4], [0.05, -0.14, -7], [-0.05, 0.2, 5], [0.03, -0.12, -4]];
+  const seeds = [[-0.08, 0.2, -8], [0.06, -0.24, 7], [-0.04, 0.16, 5], [0.07, -0.18, -9], [-0.06, 0.24, 6], [0.04, -0.16, -5]];
   const patch = document.getElementById('patch');
   const h1 = document.getElementById('t-hero');
-  patch.innerHTML = words.map((w, i) => (i ? '<wbr>' : '') + `<span class="pc" data-i="${i}"><span class="fray"></span><span class="seam"></span>${w}</span>`).join('');
+  patch.innerHTML = words.map((w, i) => (i ? '<wbr>' : '') + `<span class="pc" data-i="${i}">${w}</span>`).join('');
   const pcs = [...patch.querySelectorAll('.pc')];
-  let rows = [];
-
-  const layout = () => {
-    rows = [];
-    pcs.forEach((p) => {
-      const last = rows[rows.length - 1];
-      if (last && last[0].offsetTop === p.offsetTop) last.push(p); else rows.push([p]);
-    });
-    rows.forEach((r) => r.forEach((p, k) => {
-      p.classList.toggle('first', k === 0);
-      p.classList.toggle('last', k === r.length - 1);
-      const s = seeds[+p.dataset.i % seeds.length];
-      const spread = (k - (r.length - 1) / 2) * 0.16;
-      p.style.setProperty('--x', `${s[0] + spread}em`);
-      p.style.setProperty('--y', `${s[1]}em`);
-      p.style.setProperty('--r', `${s[2]}deg`);
-    }));
-  };
-  layout();
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    const tools = document.getElementById('tools');
-    const hint = document.getElementById('hint');
-    const redo = document.getElementById('redo');
+  const hx = mk('svg', { class: 'hx', 'aria-hidden': 'true', focusable: 'false' });
+  h1.appendChild(hx);
+  let rows = [];
+  const rowOf = (p) => rows.find((r) => r.includes(p));
+  const rowDone = (r) => r.every((p) => p.classList.contains('set')) && r.slice(1).every((p) => p.classList.contains('sewn'));
+
+  const draw = () => {
+    rows = [];
+    pcs.forEach((p) => { const last = rows[rows.length - 1]; if (last && last[0].offsetTop === p.offsetTop) last.push(p); else rows.push([p]); });
+    rows.forEach((r) => r.forEach((p, k) => {
+      p.classList.toggle('first', k === 0); p.classList.toggle('last', k === r.length - 1);
+      const s = seeds[+p.dataset.i % seeds.length], spread = (k - (r.length - 1) / 2) * 0.2;
+      p.style.setProperty('--x', `${s[0] + spread}em`); p.style.setProperty('--y', `${s[1]}em`); p.style.setProperty('--r', `${s[2]}deg`);
+    }));
+    const W = h1.offsetWidth, H = h1.offsetHeight, fs = parseFloat(getComputedStyle(h1).fontSize);
+    hx.setAttribute('width', W); hx.setAttribute('height', H); hx.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    hx.replaceChildren();
+    const s = Math.max(6, fs * 0.1), tw = Math.max(2.6, fs * 0.05), R = 12;
+    rows.forEach((r, ri) => {
+      const a = r[0], z = r[r.length - 1];
+      const x = a.offsetLeft, y = a.offsetTop, w = z.offsetLeft + z.offsetWidth - x, h = a.offsetHeight;
+      const g = mk('g', { class: 'ring' + (rowDone(r) ? ' is-drawn' : '') }, hx);
+      const d = rr(x + s / 2, y + s / 2, w - s, h - s, R - s / 2);
+      const id = `hm${ri}`, m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, g);
+      mk('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': s * 3, pathLength: 100, class: 'dm' }, m);
+      satin(mk('g', { mask: `url(#${id})` }, g), d, 'var(--accent-inverse)', s);
+      r.slice(1).forEach((p) => {
+        [0.34, 0.68].forEach((t, j) => {
+          const xg = mk('g', { class: 'x' + (p.classList.contains('sewn') ? ' on' : ''), 'data-p': p.dataset.i, 'data-j': j }, hx);
+          cross(xg, p.offsetLeft, y + h * t, h * 0.2, 'var(--accent-inverse)', tw);
+        });
+      });
+    });
+    // Bout de fil qui dépasse à la fin de la dernière ligne
+    const lr = rows[rows.length - 1], lz = lr[lr.length - 1];
+    const ex = lz.offsetLeft + lz.offsetWidth - s * 0.6, ey = lz.offsetTop + lz.offsetHeight * 0.78, u = fs * 0.12;
+    const tail = mk('g', { class: 'tail' + (rowDone(lr) && pcs.every((p) => p.classList.contains('set')) ? ' on' : '') }, hx);
+    const td = `M${ex} ${ey}c${u} ${u * 0.2} ${u * 1.4} ${u * 1.2} ${u * 0.6} ${u * 1.9}s${-u * 0.2} ${u * 1.1} ${u * 0.9} ${u * 1.3}`;
+    line(tail, td, { stroke: SHADE, 'stroke-width': tw, transform: 'translate(0.5 1)' });
+    line(tail, td, { stroke: 'var(--accent-inverse)', 'stroke-width': tw });
+    line(tail, td, { stroke: SHEEN, 'stroke-width': tw * 0.35, transform: 'translate(-0.3 -0.6)' });
+  };
+
+  const tools = document.getElementById('tools'), hint = document.getElementById('hint'), redo = document.getElementById('redo');
+  let timers = [];
+  const later = (f, t) => timers.push(setTimeout(f, t));
+  const finish = () => {
+    rows.forEach((r, ri) => { if (rowDone(r)) hx.querySelectorAll('.ring')[ri].classList.add('is-drawn'); });
+    if (pcs.every((p) => p.classList.contains('set')) && rows.every(rowDone)) { later(() => hx.querySelector('.tail').classList.add('on'), 700); hint.hidden = true; redo.hidden = false; }
+  };
+  // Coudre la jointure à gauche d'un morceau (la première d'une ligne se coud avec sa voisine)
+  const sew = (p) => {
+    const r = rowOf(p);
+    if (r.length === 1) { if (!p.classList.contains('set')) { p.classList.add('set'); later(finish, 500); } return; }
+    const right = r.indexOf(p) === 0 ? r[1] : p;
+    if (right.classList.contains('sewn')) return;
+    const left = r[r.indexOf(right) - 1];
+    left.classList.add('set'); right.classList.add('set'); right.classList.add('sewn');
+    hx.querySelectorAll(`.x[data-p="${right.dataset.i}"]`).forEach((x, j) => later(() => x.classList.add('on'), 260 + j * 170));
+    later(finish, 650);
+  };
+  const pending = () => pcs.filter((p) => { const r = rowOf(p); return r.length === 1 ? !p.classList.contains('set') : (r.indexOf(p) > 0 && !p.classList.contains('sewn')); });
+  const auto = (start, step) => { timers.forEach(clearTimeout); timers = []; later(function tick() { const n = pending()[0]; if (n) { sew(n); later(tick, step); } }, start); };
+
+  draw();
+  if (reduce) {
+    pcs.forEach((p) => p.classList.add('set', 'sewn')); draw();
+  } else {
     tools.hidden = false;
     h1.classList.add('torn');
-
-    // Aiguille
-    const ns = 'http://www.w3.org/2000/svg';
-    const needle = document.createElementNS(ns, 'svg');
-    needle.setAttribute('viewBox', '0 0 20 80');
-    needle.classList.add('needle');
-    needle.innerHTML = '<path d="M10 2 C 13 2 13 8 12 12 L 10.6 76 L 9.4 76 L 8 12 C 7 8 7 2 10 2 Z" fill="var(--surface-raised)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="10" cy="8" rx="1.2" ry="3" fill="var(--ink)"/><path d="M10 8 C 18 14 2 22 10 30" fill="none" stroke="var(--accent-inverse)" stroke-width="1.6" stroke-linecap="round"/>';
-    h1.appendChild(needle);
-
-    let queue = [];
-    let timers = [];
-    const isDone = () => pcs.every((p) => p.classList.contains('set'));
-    const hemRow = (r) => { if (r.every((p) => p.classList.contains('set'))) r.forEach((p, k) => setTimeout(() => p.classList.add('hem'), k * 90)); };
-    const rowOf = (p) => rows.find((r) => r.includes(p));
-    const finish = () => { if (isDone()) { hint.hidden = true; redo.hidden = false; } };
-
-    const stitchAnim = (p) => {
-      const x = p.offsetLeft, y = p.offsetTop, h = p.offsetHeight;
-      const zig = [0, 1, 2, 3, 4].flatMap((n) => [
-        { transform: `translate(${x - 4}px, ${y + h * (0.06 + n * 0.18) - h * 0.75}px) rotate(18deg)`, opacity: 1 },
-        { transform: `translate(${x + 4}px, ${y + h * (0.16 + n * 0.18) - h * 0.75}px) rotate(18deg)`, opacity: 1 },
-      ]);
-      zig[0].opacity = 0; zig[zig.length - 1].opacity = 0;
-      needle.animate(zig, { duration: 450, easing: 'linear' });
-    };
-
-    // Coudre la jointure à gauche d'un morceau (ou poser un morceau seul sur sa rangée)
-    const sew = (p) => {
-      const r = rowOf(p); const k = r.indexOf(p);
-      if (r.length === 1) { if (!p.classList.contains('set')) { p.classList.add('set'); hemRow(r); finish(); } return; }
-      const right = k === 0 ? r[1] : p; // la première d'une rangée se coud avec sa voisine
-      if (right.classList.contains('sewn')) return;
-      const left = r[r.indexOf(right) - 1];
-      left.classList.add('set'); right.classList.add('set');
-      setTimeout(() => { right.classList.add('sewn'); stitchAnim(right); }, 220);
-      setTimeout(() => { hemRow(r); finish(); }, 700);
-    };
-    const pending = () => pcs.filter((p) => {
-      const r = rowOf(p);
-      return r.length === 1 ? !p.classList.contains('set') : (r.indexOf(p) > 0 && !p.classList.contains('sewn'));
-    });
-    const clear = () => { timers.forEach(clearTimeout); timers = []; };
-    const auto = (start, step) => { clear(); timers.push(setTimeout(function tick() { const n = pending()[0]; if (n) { sew(n); timers.push(setTimeout(tick, step)); } }, start)); };
-
-    // Passer le doigt ou la souris sur une couture
     h1.addEventListener('pointermove', (e) => {
-      const b = h1.getBoundingClientRect();
-      const x = e.clientX - b.left, y = e.clientY - b.top;
+      const b = h1.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
       for (const p of pending()) {
         const sx = p.offsetLeft, top = p.offsetTop, h = p.offsetHeight;
-        const near = rowOf(p).length === 1 ? (x > sx && x < sx + p.offsetWidth) : Math.abs(x - sx) < h * 0.35;
-        if (near && y > top - h * 0.2 && y < top + h * 1.2) sew(p);
+        const near = rowOf(p).length === 1 ? (x > sx && x < sx + p.offsetWidth) : Math.abs(x - sx) < h * 0.4;
+        if (near && y > top - h * 0.25 && y < top + h * 1.25) sew(p);
       }
     });
     patch.addEventListener('click', (e) => { const p = e.target.closest('.pc'); if (p) sew(p); });
     redo.addEventListener('click', () => {
-      clear();
-      pcs.forEach((p) => p.classList.remove('set', 'sewn', 'hem'));
-      hint.hidden = false; redo.hidden = true;
-      auto(2600, 450);
+      pcs.forEach((p) => p.classList.remove('set', 'sewn'));
+      draw(); hint.hidden = false; redo.hidden = true; auto(2600, 450);
     });
-    new ResizeObserver(layout).observe(h1);
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(() => { layout(); auto(2600, 450); }); io.disconnect(); } });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { document.fonts.ready.then(() => { draw(); auto(2600, 450); }); io.disconnect(); } });
     io.observe(h1);
   }
+  let lastW = 0;
+  new ResizeObserver(() => { if (h1.offsetWidth !== lastW) { lastW = h1.offsetWidth; draw(); } }).observe(h1);
+  document.fonts.ready.then(draw);
 
-  // Apparition faufilée
+  // Apparition
   const rv = document.querySelectorAll('.reveal');
   if (!reduce && 'IntersectionObserver' in window) {
-    const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: 0.15 });
-    rv.forEach((el) => ro.observe(el));
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: 0.15 });
+    rv.forEach((el) => io2.observe(el));
   } else rv.forEach((el) => el.classList.add('in'));
 }
 </script>
