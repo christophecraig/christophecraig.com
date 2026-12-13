@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood board : matière et toucher</title>
+<meta name="claude:search" content="Mood board de direction artistique pour un site personnel de développeur : trois directions construites autour d'une matière qu'on caresse du doigt, velours à rebrousse-poil, daim et feutre. Chaque direction montre un écran de téléphone vivant, sa palette, sa typographie, ses risques et les mots-clés retenus. Ressemble à une planche de tendances ou un nuancier de tissus interactif.">
+<meta name="color-scheme" content="only light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../../design/tokens.css">
+<style>
+html { color-scheme: only light; background: var(--surface); }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/1.6 var(--font-sans); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-8); }
+@media (max-width: 640px) { .wrap { padding: 0 var(--space-4); } }
+.muted { color: var(--ink-muted); }
+.small { font: 500 15px/1.45 var(--font-sans); }
+
+/* Intro */
+.intro { padding: var(--space-16) 0 var(--space-12); display: grid; gap: var(--space-6); }
+.intro .lead { max-width: 60ch; }
+.kw { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.kw li { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font: 700 14px/1.4 var(--font-sans); background: var(--surface-raised); box-shadow: var(--shadow-sm); }
+.kw .no { background: transparent; box-shadow: inset 0 0 0 2px var(--line); color: var(--ink-muted); text-decoration: line-through; }
+.kw .maybe { background: var(--surface-sunk); box-shadow: none; }
+.legend { display: grid; gap: var(--space-3); }
+.legend h2 { font: 700 15px/1.3 var(--font-sans); color: var(--ink-muted); }
+.nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.nav a { color: var(--ink); text-decoration: none; font: 800 16px/1 var(--font-sans); padding: var(--space-3) var(--space-4); border-radius: var(--radius-pill); background: var(--surface-raised); box-shadow: inset 0 0 0 2px var(--line-strong); min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Direction */
+.dir { padding: var(--space-16) 0; border-top: 2px solid var(--line); }
+.dir .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--space-12); align-items: start; }
+@media (max-width: 900px) { .dir .wrap { grid-template-columns: minmax(0, 1fr); } }
+.dir-text { display: grid; gap: var(--space-6); align-content: start; position: sticky; top: var(--space-8); }
+@media (max-width: 900px) { .dir-text { position: static; } }
+.dir-text .h1 { font-size: clamp(34px, 4.4vw, 56px); }
+.dir-text dl { display: grid; gap: var(--space-4); margin: 0; }
+.dir-text dt { font: 800 15px/1.3 var(--font-sans); }
+.dir-text dd { margin: var(--space-1) 0 0; font-size: 17px; }
+.chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.chips span { width: 44px; height: 44px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px rgba(31, 77, 58, 0.15); }
+.swatch-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.sw { position: relative; width: 96px; height: 96px; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); touch-action: pan-y; }
+.sw b { position: absolute; left: var(--space-2); bottom: var(--space-2); font: 700 13px/1.2 var(--font-sans); padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); pointer-events: none; }
+
+/* Téléphone */
+.phone { width: 100%; max-width: 400px; justify-self: center; border-radius: 44px; background: var(--surface); box-shadow: 0 0 0 10px var(--ink), var(--shadow-lg); overflow: hidden; }
+@media (max-width: 900px) { .phone { box-shadow: 0 0 0 6px var(--ink), var(--shadow-lg); border-radius: 36px; } }
+.ph-top { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-6) var(--space-4); font: 600 15px/1 var(--font-display); letter-spacing: -0.02em; }
+.ph-top svg { width: 32px; height: 32px; border-radius: 10px; }
+.ph-top .menu { margin-left: auto; font: 800 14px/1 var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--line-strong); }
+.ph-body { padding: 0 var(--space-4) var(--space-8); display: grid; gap: var(--space-6); }
+
+/* Matière : un canevas derrière le contenu */
+.fabric { position: relative; isolation: isolate; overflow: hidden; touch-action: pan-y; }
+.fabric > canvas { position: absolute; inset: 0; z-index: -1; display: block; }
+.hint { font: 700 13px/1.3 var(--font-sans); opacity: 0.85; }
+
+/* A. Caresse */
+.a-hero { border-radius: var(--radius-xl); color: var(--ink-inverse); padding: var(--space-8) var(--space-6) var(--space-6); min-height: 380px; display: grid; align-content: space-between; gap: var(--space-8); }
+.a-hero h3 { font: 700 34px/1.08 var(--font-display); letter-spacing: -0.035em; }
+.a-text { display: grid; gap: var(--space-4); padding: 0 var(--space-2); }
+.a-text p { font-size: 16px; line-height: 1.55; }
+.a-btns { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.a-btn { border: 0; border-radius: var(--radius-pill); min-height: 52px; padding: 0 var(--space-6); font: 800 16px/1 var(--font-sans); color: var(--ink-inverse); cursor: pointer; transition: transform var(--duration-slow) var(--ease-out); }
+.a-btn:active { transform: translateY(1px); }
+.a-btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line-strong); }
+.a-card { border-radius: var(--radius-lg); padding: var(--space-6); color: var(--ink); display: grid; gap: var(--space-2); min-height: 200px; align-content: end; }
+.a-card h4 { font: 600 20px/1.2 var(--font-display); letter-spacing: -0.015em; margin: 0; }
+.a-card p { font-size: 15px; line-height: 1.45; }
+.a-meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-6); padding: var(--space-4) var(--space-2) 0; border-top: 2px solid var(--line); font-size: 15px; }
+.a-meta b { display: block; font: 800 13px/1.3 var(--font-sans); color: var(--ink-muted); }
+
+/* B. Catalogue 92 */
+.b-head { display: grid; gap: var(--space-3); padding: var(--space-2) var(--space-2) 0; }
+.b-head .tag { justify-self: start; font: 800 13px/1 var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--surface-deep); color: var(--accent-inverse); }
+.b-head h3 { font: 900 36px/1.02 var(--font-display); letter-spacing: -0.045em; }
+.b-swatches { position: relative; height: 450px; }
+.b-sw { position: absolute; width: 74%; height: 170px; border-radius: var(--radius-md); box-shadow: 0 2px 4px rgba(31, 77, 58, 0.1), 0 14px 28px rgba(31, 77, 58, 0.16); padding: var(--space-12) var(--space-4) var(--space-4); display: grid; align-content: start; gap: var(--space-1); }
+.b-sw .stat { font: 800 32px/1 var(--font-display); letter-spacing: -0.04em; }
+.b-sw p { font: 700 14px/1.3 var(--font-sans); }
+.b-sw .label { position: absolute; top: var(--space-3); left: var(--space-3); font: 800 12px/1 var(--font-sans); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink); }
+.b-sw--1 { left: 0; top: 0; transform: rotate(-4deg); color: var(--ink-inverse); }
+.b-sw--1 .stat { color: var(--accent-inverse); }
+.b-sw--2 { right: 0; top: 136px; transform: rotate(3deg); z-index: 1; color: var(--ink); }
+.b-sw--3 { left: 6%; top: 276px; transform: rotate(-2deg); z-index: 2; color: var(--ink); }
+.b-spec { background: var(--surface-raised); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 3px var(--ink); padding: var(--space-6); display: grid; gap: var(--space-3); }
+.b-spec h4 { margin: 0; font: 800 18px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.b-spec dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); font-size: 15px; }
+.b-spec dt { font-weight: 800; }
+.b-spec dd { margin: 0; }
+.b-btn { justify-self: start; border: 0; border-radius: var(--radius-pill); min-height: 52px; padding: 0 var(--space-6); font: 900 16px/1 var(--font-sans); background: var(--block-lemon); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink), 4px 4px 0 var(--surface-deep); cursor: pointer; transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
+.b-btn:active { transform: translate(3px, 3px); box-shadow: inset 0 0 0 3px var(--ink), 1px 1px 0 var(--surface-deep); }
+
+/* C. Patchwork */
+.c-patch { position: relative; display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; grid-template-rows: 120px 96px 150px; gap: 3px; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-sunk); }
+.c-patch .fabric { box-shadow: inset 0 0 0 1px rgba(20, 51, 38, 0.08); }
+.c-p1 { grid-column: 1 / 3; } .c-p2 { grid-row: 1 / 3; grid-column: 3; } .c-p3 { grid-column: 1; grid-row: 2 / 4; } .c-p4 { grid-column: 2; grid-row: 2; } .c-p5 { grid-column: 2 / 4; grid-row: 3; }
+.c-title { position: absolute; inset: 0; padding: var(--space-6); display: grid; align-content: end; pointer-events: none; z-index: 2; }
+.c-title h3 { font: 800 33px/1.06 var(--font-display); letter-spacing: -0.04em; color: var(--ink); }
+.c-text { display: grid; gap: var(--space-4); padding: 0 var(--space-2); }
+.c-text p { font-size: 16px; line-height: 1.55; }
+.c-btn { justify-self: start; border: 0; border-radius: var(--radius-pill); min-height: 52px; padding: 0 var(--space-6); font: 800 16px/1 var(--font-sans); color: var(--ink-inverse); cursor: pointer; }
+.c-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-4); align-items: center; background: var(--surface-raised); border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow-md); }
+.c-card .fabric { height: 88px; border-radius: var(--radius-md); }
+.c-card h4 { margin: 0; font: 600 17px/1.25 var(--font-display); letter-spacing: -0.015em; }
+
+/* Suite */
+.next { padding: var(--space-16) 0 var(--space-24); border-top: 2px solid var(--line); }
+.next ol { display: grid; gap: var(--space-4); max-width: 66ch; padding-left: var(--space-6); margin: var(--space-6) 0 0; }
+</style>
+</head>
+<body>
+
+<main>
+<header class="intro wrap">
+  <h1 class="h1">Matière et toucher : trois directions</h1>
+  <p class="lead">Construites sur les mots-clés retenus. Les trois partagent une idée : le site est une matière qu'on caresse du doigt. Sur chaque écran de téléphone, passez le doigt (ou la souris) sur le velours et le daim : le poil se couche et la trace reste, comme sur un vrai tissu. Le feutre, lui, ne marque pas.</p>
+  <div class="legend">
+    <h2>Retenus</h2>
+    <ul class="kw"><li>velours à rebrousse-poil</li><li>caresser</li><li>tactile</li><li>calme luxe</li><li>sportswear années 90</li><li>daim</li><li>feutre</li><li>patchwork</li></ul>
+    <h2>À essayer avec prudence</h2>
+    <ul class="kw"><li class="maybe">maximaliste (sans kitsch)</li><li class="maybe">édition limitée, mais pas récente</li><li class="maybe">grille suisse</li><li class="maybe">collage</li></ul>
+    <h2>Écartés</h2>
+    <ul class="kw"><li class="no">éponge</li><li class="no">éditorial mode</li><li class="no">déformer</li><li class="no">défilement chorégraphié</li><li class="no">empiècements</li></ul>
+  </div>
+  <p class="small muted">Grille suisse : une mise en page sur des colonnes strictes, tout aligné au cordeau, beaucoup de vide, peu d'éléments. C'est la structure de la direction A. Palette, typographies et monogramme sont ceux de la charte actuelle, inchangés.</p>
+  <nav class="nav" aria-label="Directions"><a href="#a">A. Caresse</a><a href="#b">B. Catalogue 92</a><a href="#c">C. Patchwork</a></nav>
+</header>
+
+<!-- ================= A ================= -->
+<section class="dir" id="a" aria-labelledby="t-a">
+  <div class="wrap">
+    <div class="dir-text">
+      <h2 class="h1" id="t-a">A. Caresse</h2>
+      <p class="lead">Calme luxe. Presque rien à l'écran, et une seule chose qui se passe : la matière répond au doigt. Le titre est posé sur un grand pan de velours forêt ; chaque projet est un carré de velours de sa couleur.</p>
+      <dl>
+        <div><dt>Mots-clés</dt><dd>velours à rebrousse-poil, caresser, tactile, calme luxe, grille suisse</dd></div>
+        <div><dt>Interaction signature</dt><dd>On caresse le velours : dans le sens du poil il s'éclaircit, à rebrousse-poil il fonce, et la trace reste. Rien ne bouge tout seul, rien ne rebondit. Les boutons s'enfoncent d'1px, lentement.</dd></div>
+        <div><dt>Mise en page</dt><dd>Colonnes strictes, grands vides, petits textes alignés au cordeau, informations rangées en grille (dernier bloc de l'écran).</dd></div>
+        <div><dt>Risque</dt><dd>Trop sage si la matière n'est pas assez belle ; tout repose sur la qualité du rendu du velours.</dd></div>
+      </dl>
+      <div class="chips" aria-label="Palette"><span style="background:var(--surface)"></span><span style="background:var(--surface-deep)"></span><span style="background:var(--block-lemon)"></span><span style="background:var(--block-sky)"></span><span style="background:var(--ink)"></span></div>
+    </div>
+    <div class="phone">
+      <div class="ph-top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg>Christophe Craig<span class="menu">Menu</span></div>
+      <div class="ph-body">
+        <div class="a-hero fabric" data-fabric="velvet" data-color="--surface-deep"><h3>Je transforme le code que personne n'ose toucher en produit qui avance.</h3><span class="hint">Caressez le velours</span></div>
+        <div class="a-text"><p><strong>Développeur full stack senior, orienté produit.</strong> Depuis 2015, je conçois et modernise des applications web.</p>
+          <div class="a-btns"><button class="a-btn fabric" data-fabric="velvet" data-color="--accent" data-r="12">M'écrire</button><button class="a-btn a-btn--ghost">Voir mon CV</button></div></div>
+        <div class="a-card fabric" data-fabric="velvet" data-color="--block-lemon"><h4>Des cartes cadeaux, du comptoir à la boutique en ligne</h4><p>Une branche ouverte depuis près d'un an, reprise et livrée en production.</p></div>
+        <div class="a-meta"><div><b>Basé à</b>Tours</div><div><b>Langues</b>Français, anglais</div><div><b>Depuis</b>2015</div><div><b>Clients du SaaS</b>350+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="dir" id="b" aria-labelledby="t-b">
+  <div class="wrap">
+    <div class="dir-text">
+      <h2 class="h1" id="t-b">B. Catalogue 92</h2>
+      <p class="lead">Un catalogue de sportswear des années 90, version nuancier de matières. Les chiffres clés deviennent des échantillons de tissu posés en vrac (velours, daim, feutre) qu'on peut toucher ; le profil devient une fiche technique.</p>
+      <dl>
+        <div><dt>Mots-clés</dt><dd>sportswear années 90, édition limitée vintage, daim, feutre, collage léger, tactile</dd></div>
+        <div><dt>Interaction signature</dt><dd>On caresse les échantillons : le velours et le daim marquent, le feutre reste mat. Les boutons ont une ombre dure qui s'écrase d'un coup au clic, comme un bouton-pression.</dd></div>
+        <div><dt>Mise en page</dt><dd>Typo très grasse, étiquettes, fiche technique encadrée d'un trait d'encre. Le côté « collage » se limite aux échantillons posés de travers.</dd></div>
+        <div><dt>Risque</dt><dd>Glisser vers le pastiche rétro. À doser : une seule zone « catalogue » par page.</dd></div>
+      </dl>
+      <div class="chips" aria-label="Palette"><span style="background:var(--surface)"></span><span style="background:var(--surface-deep)"></span><span style="background:var(--block-pink)"></span><span style="background:var(--block-lemon)"></span><span style="background:var(--ink)"></span></div>
+    </div>
+    <div class="phone">
+      <div class="ph-top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg>Christophe Craig<span class="menu">Menu</span></div>
+      <div class="ph-body">
+        <div class="b-head"><span class="tag">Tours · depuis 2015</span><h3>Je transforme le code que personne n'ose toucher en produit qui avance.</h3></div>
+        <div class="b-swatches">
+          <div class="b-sw b-sw--1 fabric" data-fabric="corduroy" data-color="--surface-deep"><span class="label">Velours côtelé</span><span class="stat">2015</span><p>Dans le web depuis</p></div>
+          <div class="b-sw b-sw--2 fabric" data-fabric="suede" data-color="--block-pink"><span class="label">Daim</span><span class="stat">350+</span><p>Clients sur le SaaS que je développe</p></div>
+          <div class="b-sw b-sw--3 fabric" data-fabric="felt" data-color="--block-lemon"><span class="label">Feutre</span><span class="stat">FR · EN</span><p>2 ans en Nouvelle-Zélande</p></div>
+        </div>
+        <div class="b-spec"><h4>Fiche technique</h4><dl><dt>Poste</dt><dd>Développeur full stack senior, orienté produit</dd><dt>Basé à</dt><dd>Tours</dd><dt>Langues</dt><dd>Français, anglais</dd><dt>Dispo</dt><dd>Créneaux limités, en parallèle de mon poste</dd></dl></div>
+        <button class="b-btn">M'écrire</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="dir" id="c" aria-labelledby="t-c">
+  <div class="wrap">
+    <div class="dir-text">
+      <h2 class="h1" id="t-c">C. Patchwork</h2>
+      <p class="lead">Le maximaliste, mais tenu. Le titre est posé sur un patchwork de pièces pastel de matières différentes, assemblées bord à bord. Tout le reste de la page est calme ; chaque projet garde un petit carré de sa matière.</p>
+      <dl>
+        <div><dt>Mots-clés</dt><dd>patchwork, maximaliste, velours à rebrousse-poil, daim, feutre, caresser</dd></div>
+        <div><dt>Interaction signature</dt><dd>On caresse le patchwork : chaque pièce réagit selon sa matière et son propre sens du poil. Le même geste laisse des traces différentes d'une pièce à l'autre.</dd></div>
+        <div><dt>Mise en page</dt><dd>Un seul bloc riche en haut, puis du crème et des listes sobres. Les pièces sont jointes sans couture dessinée.</dd></div>
+        <div><dt>Risque</dt><dd>Le kitsch, si on multiplie les patchworks. La règle serait : un seul par page.</dd></div>
+      </dl>
+      <div class="chips" aria-label="Palette"><span style="background:var(--block-forest)"></span><span style="background:var(--block-sky)"></span><span style="background:var(--block-pink)"></span><span style="background:var(--block-lilac)"></span><span style="background:var(--block-lemon)"></span></div>
+    </div>
+    <div class="phone">
+      <div class="ph-top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#1F4D3A"/><path d="M30.5 22.6 A11 11 0 1 0 30.5 41.4" fill="none" stroke="#FBF4E4" stroke-width="7.5" stroke-linecap="round"/><path d="M47.5 22.6 A11 11 0 1 0 47.5 41.4" fill="none" stroke="#F5EC8E" stroke-width="7.5" stroke-linecap="round"/></svg>Christophe Craig<span class="menu">Menu</span></div>
+      <div class="ph-body">
+        <div class="c-patch">
+          <div class="c-p1 fabric" data-fabric="velvet" data-color="--block-sky" data-nap="-1,0.3"></div>
+          <div class="c-p2 fabric" data-fabric="felt" data-color="--block-lemon"></div>
+          <div class="c-p3 fabric" data-fabric="corduroy" data-color="--block-forest"></div>
+          <div class="c-p4 fabric" data-fabric="suede" data-color="--block-pink"></div>
+          <div class="c-p5 fabric" data-fabric="velvet" data-color="--block-lilac" data-nap="0.3,1"></div>
+          <div class="c-title"><h3>Je transforme le code que personne n'ose toucher en produit qui avance.</h3></div>
+        </div>
+        <div class="c-text"><p><strong>Développeur full stack senior, orienté produit.</strong> Depuis 2015, je conçois et modernise des applications web.</p><button class="c-btn fabric" data-fabric="velvet" data-color="--accent">M'écrire</button></div>
+        <div class="c-card"><div class="fabric" data-fabric="corduroy" data-color="--block-forest"></div><div><h4>Faire passer un SaaS de PHP 7.2 à PHP 8.5</h4><p class="small muted">Migration, client par client</p></div></div>
+        <div class="c-card"><div class="fabric" data-fabric="velvet" data-color="--block-lemon"></div><div><h4>Des cartes cadeaux, du comptoir à la boutique en ligne</h4><p class="small muted">Laravel, PHP</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-labelledby="t-n">
+  <div class="wrap">
+    <h2 class="h2" id="t-n">Pour la suite</h2>
+    <ol>
+      <li>Dis-moi quelle direction te parle, ou quoi prendre dans chacune (par exemple : le calme de A avec les échantillons de B).</li>
+      <li>Dis-moi si le rendu des matières te convient. C'est le cœur des trois directions : s'il ne te convainc pas, on règle ça avant tout le reste.</li>
+      <li>Ensuite seulement : maquette complète de la direction choisie, puis charte, puis site.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  // Bruit déterministe
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const css = getComputedStyle(document.documentElement);
+
+  // Texture fixe d'une matière, en gris centré sur 128 (appliquée en « overlay »)
+  const makeTex = (kind, w, h, dpr, nap) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    const img = x.createImageData(w, h), d = img.data;
+    const amp = { velvet: 22, corduroy: 18, suede: 30, felt: 26 }[kind];
+    const rib = 7 * dpr;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      let v = 128 + (rnd() - 0.5) * amp;
+      if (kind === 'corduroy') { const t = (i % rib) / rib; v += Math.sin(t * Math.PI) * 34 - 20; }
+      const k = (j * w + i) * 4; d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    if (kind === 'velvet' || kind === 'suede') {
+      // fibres couchées dans le sens du poil : on étire le bruit
+      x.globalAlpha = 0.28;
+      for (let k = 1; k <= 7; k++) x.drawImage(c, nap[0] * k * 1.4 * dpr, nap[1] * k * 1.4 * dpr);
+      x.globalAlpha = 1;
+    }
+    if (kind === 'suede' || kind === 'felt') {
+      // marbrure basse fréquence
+      const s = document.createElement('canvas'); s.width = Math.ceil(w / (14 * dpr)); s.height = Math.ceil(h / (14 * dpr));
+      const sx = s.getContext('2d'), si = sx.createImageData(s.width, s.height);
+      for (let k = 0; k < si.data.length; k += 4) { const v = 128 + (rnd() - 0.5) * (kind === 'felt' ? 40 : 30); si.data[k] = si.data[k + 1] = si.data[k + 2] = v; si.data[k + 3] = 255; }
+      sx.putImageData(si, 0, 0);
+      x.globalCompositeOperation = 'overlay'; x.imageSmoothingEnabled = true; x.drawImage(s, 0, 0, w, h);
+    }
+    if (kind === 'felt') {
+      // fibres emmêlées
+      x.globalCompositeOperation = 'source-over'; x.lineCap = 'round';
+      const n = (w * h) / (90 * dpr * dpr);
+      for (let k = 0; k < n; k++) {
+        const px = rnd() * w, py = rnd() * h, a = rnd() * Math.PI * 2, L = (5 + rnd() * 12) * dpr;
+        x.strokeStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.16)' : 'rgba(60,60,60,0.12)';
+        x.lineWidth = (0.5 + rnd() * 0.6) * dpr;
+        x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a + 1) * L * 0.6, py + Math.sin(a + 1) * L * 0.6, px + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke();
+      }
+    }
+    return c;
+  };
+
+  const S = 6; // une cellule de la carte du poil = 6px
+  const fabric = (host) => {
+    const kind = host.dataset.fabric;
+    const nap = (host.dataset.nap || '1,0.35').split(',').map(Number);
+    const nl = Math.hypot(nap[0], nap[1]); nap[0] /= nl; nap[1] /= nl;
+    const brushes = kind === 'velvet' || kind === 'corduroy' || kind === 'suede';
+    const R = kind === 'suede' ? 16 : 26; // rayon du doigt, en px
+    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+    host.prepend(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, tex, map, m, last = null, dirty = false;
+    const color = () => css.getPropertyValue(host.dataset.color).trim();
+
+    const mottle = () => {
+      // velours écrasé naturel : quelques zones plus claires ou plus foncées
+      const n = Math.max(3, Math.round((W * H) / 18000));
+      for (let k = 0; k < n; k++) {
+        const x = rnd() * map.width, y = rnd() * map.height, r = (30 + rnd() * 70) / S;
+        const g = m.createRadialGradient(x, y, 0, x, y, r);
+        const c = rnd() > 0.5 ? '255,255,255' : '0,0,0';
+        g.addColorStop(0, `rgba(${c},${brushes ? 0.12 : 0.06})`); g.addColorStop(1, `rgba(${c},0)`);
+        m.fillStyle = g; m.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+    };
+    const build = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h || (w === W && h === H)) return;
+      W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      tex = makeTex(kind, cv.width, cv.height, dpr, nap);
+      const old = map;
+      map = document.createElement('canvas'); map.width = Math.ceil(W / S) + 2; map.height = Math.ceil(H / S) + 2; m = map.getContext('2d');
+      m.fillStyle = 'rgb(128,128,128)'; m.fillRect(0, 0, map.width, map.height);
+      if (old) m.drawImage(old, 0, 0); else mottle();
+      draw();
+    };
+    const draw = () => {
+      dirty = false;
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      ctx.fillStyle = color(); ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = 0.3; ctx.drawImage(map, 0, 0, map.width * S * dpr, map.height * S * dpr);
+      ctx.globalAlpha = 0.9; ctx.drawImage(tex, 0, 0);
+      // lustre : le velours capte la lumière en haut, plus sourd en bas
+      if (kind !== 'felt') {
+        ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 1;
+        const g = ctx.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, 'rgba(255,255,255,0.18)'); g.addColorStop(1, 'rgba(0,0,0,0.18)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    };
+    const stamp = (x, y, dot) => {
+      const r = R / S, gx = x / S, gy = y / S, a = Math.min(0.5, Math.abs(dot) * 0.45);
+      const c = dot > 0 ? '255,255,255' : '0,0,0';
+      const g = m.createRadialGradient(gx, gy, 0, gx, gy, r);
+      g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(0.7, `rgba(${c},${a * 0.85})`); g.addColorStop(1, `rgba(${c},0)`);
+      m.fillStyle = g; m.fillRect(gx - r, gy - r, r * 2, r * 2);
+    };
+    if (brushes) {
+      host.addEventListener('pointermove', (e) => {
+        const b = host.getBoundingClientRect();
+        const p = { x: (e.clientX - b.left) * (W / b.width), y: (e.clientY - b.top) * (H / b.height) };
+        if (last) {
+          const dx = p.x - last.x, dy = p.y - last.y, len = Math.hypot(dx, dy);
+          if (len < 1) return;
+          const dot = (dx * nap[0] + dy * nap[1]) / len;
+          const steps = Math.ceil(len / (R / 3));
+          for (let k = 1; k <= steps; k++) stamp(last.x + (dx * k) / steps, last.y + (dy * k) / steps, dot);
+          if (!dirty) { dirty = true; requestAnimationFrame(draw); }
+        }
+        last = p;
+      });
+      host.addEventListener('pointerleave', () => { last = null; });
+      host.addEventListener('pointerup', () => { last = null; });
+      host.addEventListener('pointercancel', () => { last = null; });
+    }
+    new ResizeObserver(build).observe(host);
+  };
+  document.querySelectorAll('[data-fabric]').forEach(fabric);
+}
+</script>
+</body>
+</html>

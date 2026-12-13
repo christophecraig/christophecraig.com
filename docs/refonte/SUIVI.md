@@ -118,6 +118,7 @@ _Aucune pour l'instant._ Réponses de la recette (7 déc.) dans le journal des d
 | 2026-12-08 | Pas de thème sombre (la charte reste inchangée) ; le rendu sombre illisible des courses venait du mode sombre adaptatif de Safari, qui repeint le site | Confirmé par Christophe ; `color-scheme: only light` est en place, son effet sur Safari n'est pas documenté par Apple |
 | 2026-12-13 | Le hero « bulles en ordre » est abandonné : nouvelle direction « la reprise » (couture), en maquette dans `docs/refonte/maquettes/reprise.html`, à valider avant de modifier la charte (v3.0.0) puis le site | Christophe : les bulles font enfantin, « audacieux sage » ; seule la piste couture retenue parmi cinq |
 | 2026-12-13 | Maquette « la reprise » v2 : tout ce qu'on touche devient un patch cousu (bord surjeté, surpiqûre, fil avec ombre, reflet et trous d'aiguille, toile) ; aiguille animée retirée ; textes d'aide anglais validés | Christophe : « pas encore assez cousu », l'aiguille faisait cheap |
+| 2026-12-13 | « La reprise » (couture) abandonnée ; monogramme conservé tel quel ; mood board « matière et toucher » (`docs/refonte/maquettes/moodboard.html`) : 3 directions, A Caresse, B Catalogue 92, C Patchwork, toutes autour du velours qu'on caresse | Christophe : le rendu cousu ne convainc pas ; mots-clés retenus : velours à rebrousse-poil, caresser, tactile, calme luxe, sportswear 90, daim, feutre, patchwork |
 
 ## Notes pour les étapes à venir
 
