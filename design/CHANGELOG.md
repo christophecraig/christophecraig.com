@@ -3,6 +3,11 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [SemVer](https://semver.org/lang/fr/) :
 MAJEUR quand on retire ou renomme un token, MINEUR quand on ajoute un token ou un composant, CORRECTIF quand on ajuste une valeur ou un texte.
 
+## [2.1.2] · 2026-12-17
+
+### Modifié
+- Images : la règle « pas d'illustration générée » est retirée à la demande de Christophe. Les illustrations peuvent être dessinées à la main ou générées, y compris par une IA, tant qu'elles suivent la charte. Les images de banque restent exclues.
+
 ## [2.1.1] · 2026-12-07
 
 ### Modifié

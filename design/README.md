@@ -1,6 +1,6 @@
 # Charte graphique v2 : crème, pastel et velours
 
-> Version 2.1.1 · validée par Christophe le 7 décembre 2026. Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
+> Version 2.1.2 · validée par Christophe le 7 décembre 2026, règle des illustrations assouplie le 17 décembre 2026. Source de vérité visuelle de christophecraig.com. Historique : [`CHANGELOG.md`](CHANGELOG.md). Vue d'ensemble : [`gallery.html`](gallery.html) (captures dans [`docs/refonte/charte/`](../docs/refonte/charte/)).
 > Remplace la charte « Entre deux rives » (v1.0.3), abandonnée à la demande de Christophe. Cadre : [`docs/refonte/SPEC.md`](../docs/refonte/SPEC.md) § 10.
 
 Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image de départ : une basket en velours côtelé, avec une empeigne en pastels (vert forêt, bleu, rose, violet, jaune citron) et une semelle crème. On en garde les couleurs, les coutures, les ondulations et le côté « bulle » ; **jamais la marque** : aucune mention de Nike ni de chaussure sur le site.
@@ -91,7 +91,7 @@ Un site **joyeux et assumé**, qui reste celui d'un développeur senior. L'image
 
 - Captures en haute définition, mises en scène dans un cadre de navigateur ou de téléphone sur le pastel du projet, composées pour leur emplacement (SPEC § 11).
 - Photos de Christophe (`src/assets/photos/`) : emplacement neutre en `surface-sunk` avec un rayon `radius-lg` tant que le fichier n'existe pas.
-- Pas d'image de banque, pas d'illustration générée.
+- Pas d'image de banque. Les illustrations peuvent être dessinées à la main ou générées (par une IA comprise), du moment qu'elles suivent la charte.
 
 ## Composants
 
